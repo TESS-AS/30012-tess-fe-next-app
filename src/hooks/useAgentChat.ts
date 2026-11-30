@@ -7,7 +7,7 @@ import {
 	streamAgentMessage,
 } from "@/services/agent.service";
 import type {
-	AgentContentBlock,
+	AgentMessage,
 	AgentSseEvent,
 	ChatTimelineItem,
 } from "@/types/agent.types";
@@ -43,35 +43,37 @@ function nextId(prefix: string): string {
 	return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-/** Collapse a stored content-block array into a FE timeline. Mirrors the
- *  live-stream reducer so loading an old conversation produces visually the
- *  same chat the user saw originally. Keeps chart replay opt-in — the stored
- *  `tool_result` text summary is enough for v1; wiring the chart requires us
- *  to re-fetch datasets BE no longer necessarily has (30-day TTL on
- *  agent_dataset). */
-function historyToTimeline(
-	messages: { role: "user" | "assistant"; content: AgentContentBlock[] }[],
-): ChatTimelineItem[] {
+/** Collapse BE's conversation payload into the FE timeline. BE already
+ *  flattens its raw storage into `{text, charts, tools}` per message and
+ *  embeds `data.values` in each chart's spec — so replay is self-contained:
+ *  no dataset cache lookup needed, every chart ships its own rows. */
+function historyToTimeline(messages: AgentMessage[]): ChatTimelineItem[] {
 	const out: ChatTimelineItem[] = [];
 	messages.forEach((msg, msgIdx) => {
-		msg.content.forEach((block, blockIdx) => {
-			const baseId = `history-${msgIdx}-${blockIdx}`;
-			if (block.type === "text") {
-				out.push(
-					msg.role === "user"
-						? { kind: "user-text", id: baseId, text: block.text }
-						: { kind: "assistant-text", id: baseId, text: block.text },
-				);
-			} else if (block.type === "tool_use") {
-				out.push({
-					kind: "tool",
-					id: baseId,
-					tool: block.name,
-					status: "done",
-				});
-			}
-			// tool_result blocks aren't shown — the next assistant text usually
-			// summarises them anyway.
+		const text = (msg.text ?? "").trim();
+		if (text) {
+			out.push(
+				msg.role === "user"
+					? { kind: "user-text", id: `h-${msgIdx}-text`, text }
+					: { kind: "assistant-text", id: `h-${msgIdx}-text`, text },
+			);
+		}
+		(msg.tools ?? []).forEach((tool, toolIdx) => {
+			out.push({
+				kind: "tool",
+				id: `h-${msgIdx}-tool-${toolIdx}`,
+				tool,
+				status: "done",
+			});
+		});
+		(msg.charts ?? []).forEach((chart, chartIdx) => {
+			out.push({
+				kind: "chart",
+				id: `h-${msgIdx}-chart-${chartIdx}`,
+				datasetId: chart.datasetId,
+				title: chart.title,
+				spec: chart.spec,
+			});
 		});
 	});
 	return out;

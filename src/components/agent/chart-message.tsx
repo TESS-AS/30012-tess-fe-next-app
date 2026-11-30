@@ -11,28 +11,42 @@ interface ChartMessageProps {
 }
 
 /**
- * Renders a vega-lite chart from a BE-sanitised spec + the dataset rows
- * (looked up from the useAgentChat `datasets` map by datasetId).
+ * Renders a vega-lite chart from a BE-sanitised spec.
  *
- * BE strips every `data` / `url` / `loader` field from the spec before it
- * leaves the server — we re-inject the rows here as `data.values`. This
- * boundary is why the chart can be trusted even though vega-lite can in
- * theory reference remote URLs.
+ * Two data sources, in order:
+ *   1. If the spec already carries `data.values` (history replay — BE embeds
+ *      the dataset in each chart on `GET /agent/conversations/:id`), use it
+ *      as-is. The chart is self-contained; no cache lookup needed.
+ *   2. Otherwise (live stream — the SSE `render_chart` tool strips `data`
+ *      from the spec and ships rows separately in a `dataset` event), look
+ *      up the rows in the useAgentChat `datasets` map by `datasetId` and
+ *      inject as `data.values`.
  *
  * `VegaEmbed` auto-detects the spec flavour from `$schema` — BE's prepareSpec
  * sets it to vega-lite v5, so we don't have to pass a mode flag.
  */
 export function ChartMessage({ title, spec, rows }: ChartMessageProps) {
-	const resolvedSpec = useMemo(
-		() => ({
+	const resolvedSpec = useMemo(() => {
+		const existingData = (spec as { data?: { values?: unknown[] } }).data;
+		const hasEmbeddedRows =
+			!!existingData &&
+			Array.isArray(existingData.values) &&
+			existingData.values.length > 0;
+		return {
 			...spec,
-			data: { values: rows ?? [] },
 			width: "container",
-		}),
-		[spec, rows],
-	) as Record<string, unknown>;
+			// Only override data when the spec didn't bring its own. This keeps
+			// live-stream specs (empty / absent data) working via the rows prop,
+			// and history-replay specs (data.values embedded by BE) untouched.
+			...(hasEmbeddedRows ? {} : { data: { values: rows ?? [] } }),
+		} as Record<string, unknown>;
+	}, [spec, rows]);
 
-	if (!rows || rows.length === 0) {
+	const specHasRows = Array.isArray(
+		(resolvedSpec as { data?: { values?: unknown[] } }).data?.values,
+	) &&
+		((resolvedSpec as { data: { values: unknown[] } }).data.values.length > 0);
+	if (!specHasRows) {
 		return (
 			<div className="rounded-md border border-[#E8EAE9] bg-[#F8F9F8] p-4 text-sm text-[#5A615D]">
 				Ingen data å vise i grafen.

@@ -28,12 +28,20 @@ export interface AgentConversation {
 	updatedAt: string;
 }
 
+/** Shape of each message in `GET /agent/conversations/:id`. BE flattens the
+ *  raw storage (Claude-style content blocks) into FE-friendly fields:
+ *  - `text` — the user-visible string for this message (empty if the turn
+ *    was tool-only or chart-only).
+ *  - `charts` — one entry per vega-lite chart generated this turn. Each
+ *    entry's `spec` already carries its own `data.values` so history
+ *    replay doesn't need to re-fetch the dataset.
+ *  - `tools` — list of tool names invoked this turn (just the names, no
+ *    args or results — enough to render a "ran tool X" chip). */
 export interface AgentMessage {
-	messageId: number;
-	conversationId: number;
 	role: AgentRole;
-	content: AgentContentBlock[];
-	createdAt: string;
+	text: string;
+	charts: AgentChart[];
+	tools: string[];
 }
 
 /** Vega-lite chart spec shipped by the `render_chart` tool via a toolCall
