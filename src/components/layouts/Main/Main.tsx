@@ -2,6 +2,7 @@
 
 import React, { ReactNode, useEffect, useMemo } from "react";
 
+import { FloatingAgentButton } from "@/components/agent/floating-agent-button";
 import { Footer } from "@/components/layouts/Footer/Footer";
 import Header from "@/components/layouts/Header/Header";
 import { ScrollRestoreOnRoute } from "@/components/navigation/scroll-restore-on-route";
@@ -65,6 +66,7 @@ export default function Main({ children }: { children?: ReactNode }) {
 					setOnboardingCompleted(true);
 				}}
 			/>
+			<FloatingAgentButton />
 		</div>
 	);
 }

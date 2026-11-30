@@ -32,6 +32,7 @@ import {
 	LogOut,
 	List,
 	BookOpen,
+	Sparkles,
 	type LucideProps,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -73,6 +74,13 @@ const AvvikendeOrdreDetail = dynamic(
 const Dimensions = dynamic(() => import("./(components)/dimensions"), {
 	ssr: false,
 });
+// Dynamic-import the agent tab so the ~300 KB vega bundle only loads when an
+// admin actually opens it. Also keeps it out of SSR where vega has a hard
+// dependency on browser APIs.
+const AiAgent = dynamic(
+	() => import("./(components)/ai-agent").then((m) => m.AiAgent),
+	{ ssr: false },
+);
 const HoseDetailsPage = dynamic(
 	() => import("./(components)/hose-details-page"),
 	{ ssr: false },
@@ -701,6 +709,15 @@ export default function ProfilePage() {
 														},
 													]
 												: []),
+											...(profile?.role === USER_ROLES.ADMIN
+												? [
+														{
+															href: "ai-agent",
+															label: "AI-assistent",
+															icon: Sparkles,
+														},
+													]
+												: []),
 											...commonBottomItems,
 										]
 									: activeMode === "tess-edi"
@@ -992,6 +1009,18 @@ export default function ProfilePage() {
 							className="mt-0">
 							<p className="text-muted-foreground">Your reviews and ratings.</p>
 						</TabsContent>
+
+						{/* Admin-only AI assistant tab. Sidebar entry still TODO —
+						    for now reach it via `?tab=ai-agent`. Gate here is a
+						    second line of defence; sidebar wiring in a follow-up
+						    PR will own the admin-only visibility. */}
+						{profile?.role === USER_ROLES.ADMIN && (
+							<TabsContent
+								value="ai-agent"
+								className="mt-0">
+								<AiAgent />
+							</TabsContent>
+						)}
 					</div>
 				</Tabs>
 			</div>
