@@ -32,6 +32,7 @@ import {
 	LogOut,
 	List,
 	BookOpen,
+	Sparkles,
 	type LucideProps,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -705,6 +706,15 @@ export default function ProfilePage() {
 																	label: "Administrer KSU",
 																},
 															],
+														},
+													]
+												: []),
+											...(profile?.role === USER_ROLES.ADMIN
+												? [
+														{
+															href: "ai-agent",
+															label: "AI-assistent",
+															icon: Sparkles,
 														},
 													]
 												: []),

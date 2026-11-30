@@ -6,11 +6,18 @@ import { ConversationList } from "@/components/agent/conversation-list";
 import { MessageInput } from "@/components/agent/message-input";
 import { MessageList } from "@/components/agent/message-list";
 import { useAgentChat } from "@/hooks/useAgentChat";
+import { cn } from "@/lib/utils";
 import {
 	deleteAgentConversation,
 	listAgentConversations,
 } from "@/services/agent.service";
 import type { AgentConversation } from "@/types/agent.types";
+
+interface AiAgentProps {
+	/** Hide the left conversation list and shrink the layout. Used by the
+	 *  floating-button drawer where there's no room for the sidebar. */
+	compact?: boolean;
+}
 
 /**
  * Admin-only AI assistant tab. Gate at the parent (profile/page.tsx) via
@@ -25,7 +32,7 @@ import type { AgentConversation } from "@/types/agent.types";
  *   DELETE /agent/conversations/:id       soft delete
  */
 
-export function AiAgent() {
+export function AiAgent({ compact = false }: AiAgentProps = {}) {
 	const [conversations, setConversations] = useState<AgentConversation[]>([]);
 	const [isLoadingConversations, setIsLoadingConversations] = useState(false);
 	const [sidebarError, setSidebarError] = useState<string | null>(null);
@@ -33,6 +40,7 @@ export function AiAgent() {
 	const chat = useAgentChat();
 
 	const refreshConversations = useCallback(async () => {
+		if (compact) return; // No sidebar → no need to fetch.
 		setIsLoadingConversations(true);
 		setSidebarError(null);
 		try {
@@ -44,7 +52,7 @@ export function AiAgent() {
 		} finally {
 			setIsLoadingConversations(false);
 		}
-	}, []);
+	}, [compact]);
 
 	useEffect(() => {
 		void refreshConversations();
@@ -91,18 +99,26 @@ export function AiAgent() {
 	);
 
 	return (
-		<div className="flex h-[calc(100vh-200px)] min-h-[500px] overflow-hidden rounded-md border border-[#C1C4C2] bg-white">
-			<ConversationList
-				conversations={conversations}
-				activeId={chat.conversationId}
-				isLoading={isLoadingConversations}
-				onSelect={handleSelect}
-				onNew={handleNew}
-				onDelete={handleDelete}
-			/>
+		<div
+			className={cn(
+				"flex overflow-hidden bg-white",
+				compact
+					? "h-full"
+					: "h-[calc(100vh-200px)] min-h-[500px] rounded-md border border-[#C1C4C2]",
+			)}>
+			{!compact && (
+				<ConversationList
+					conversations={conversations}
+					activeId={chat.conversationId}
+					isLoading={isLoadingConversations}
+					onSelect={handleSelect}
+					onNew={handleNew}
+					onDelete={handleDelete}
+				/>
+			)}
 
 			<div className="flex min-w-0 flex-1 flex-col">
-				{sidebarError && (
+				{sidebarError && !compact && (
 					<div className="border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-700">
 						Kunne ikke laste samtaler: {sidebarError}
 					</div>
