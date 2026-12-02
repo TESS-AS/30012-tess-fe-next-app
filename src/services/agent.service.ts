@@ -139,3 +139,16 @@ export async function deleteAgentConversation(
 ): Promise<void> {
 	await axiosClient.delete(`/agent/conversations/${conversationId}`);
 }
+
+/** Approve a write-tool action the model proposed via a `confirmRequired`
+ *  SSE event. BE has the full args + context cached in the
+ *  `agent_pending_action` row keyed by `actionId` (5-min TTL from issue). */
+export async function confirmAgentAction(actionId: number): Promise<void> {
+	await axiosClient.post(`/agent/actions/${actionId}/confirm`);
+}
+
+/** Reject a proposed write-tool action. BE drops the pending row and the
+ *  model is informed on the next turn. */
+export async function cancelAgentAction(actionId: number): Promise<void> {
+	await axiosClient.post(`/agent/actions/${actionId}/cancel`);
+}

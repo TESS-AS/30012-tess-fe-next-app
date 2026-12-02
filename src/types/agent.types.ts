@@ -121,6 +121,18 @@ export type ChatTimelineItem =
 			tool: string;
 			preview: Record<string, unknown>;
 			expiresAt: string;
+			/** Resolution lifecycle for the confirm/cancel buttons. Starts
+			 *  "pending", moves to "confirming"/"cancelling" during the POST,
+			 *  settles at "confirmed"/"cancelled" on success or "error" with
+			 *  `errorMessage` if the POST failed. */
+			resolution?:
+				| "pending"
+				| "confirming"
+				| "confirmed"
+				| "cancelling"
+				| "cancelled"
+				| "error";
+			errorMessage?: string;
 	  }
 	| { kind: "error"; id: string; message: string };
 

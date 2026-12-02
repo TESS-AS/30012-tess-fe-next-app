@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ChatTimelineItem } from "@/types/agent.types";
 import {
@@ -19,12 +20,16 @@ interface MessageListProps {
 	timeline: ChatTimelineItem[];
 	datasets: Record<number, Record<string, unknown>[]>;
 	isStreaming: boolean;
+	onConfirmAction?: (confirmItemId: string, actionId: number) => void;
+	onCancelAction?: (confirmItemId: string, actionId: number) => void;
 }
 
 export function MessageList({
 	timeline,
 	datasets,
 	isStreaming,
+	onConfirmAction,
+	onCancelAction,
 }: MessageListProps) {
 	const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -117,7 +122,11 @@ export function MessageList({
 							</div>
 						);
 
-					case "confirm":
+					case "confirm": {
+						const resolution = item.resolution ?? "pending";
+						const isPending = resolution === "pending" || resolution === "error";
+						const isBusy =
+							resolution === "confirming" || resolution === "cancelling";
 						return (
 							<div
 								key={item.id}
@@ -132,11 +141,59 @@ export function MessageList({
 									</pre>
 									<p className="mt-2 text-xs text-[#5A615D]">
 										Utløper {new Date(item.expiresAt).toLocaleString("nb-NO")}
-										{" · Godkjenn/avvis-knapper kommer i neste iterasjon."}
 									</p>
+
+									{resolution === "confirmed" && (
+										<div className="mt-3 inline-flex items-center gap-1 rounded-md bg-[#DCF7E0] px-2 py-1 text-xs font-medium text-[#005222]">
+											<Check className="h-3 w-3" />
+											Godkjent
+										</div>
+									)}
+									{resolution === "cancelled" && (
+										<div className="mt-3 inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-[#5A615D]">
+											<XCircle className="h-3 w-3" />
+											Avbrutt
+										</div>
+									)}
+									{isPending && (
+										<div className="mt-3 flex items-center gap-2">
+											<Button
+												type="button"
+												variant="default"
+												size="sm"
+												disabled={!onConfirmAction}
+												onClick={() =>
+													onConfirmAction?.(item.id, item.actionId)
+												}>
+												Godkjenn
+											</Button>
+											<Button
+												type="button"
+												variant="outline"
+												size="sm"
+												disabled={!onCancelAction}
+												onClick={() =>
+													onCancelAction?.(item.id, item.actionId)
+												}>
+												Avbryt
+											</Button>
+											{resolution === "error" && item.errorMessage && (
+												<span className="text-xs text-red-700">
+													{item.errorMessage}
+												</span>
+											)}
+										</div>
+									)}
+									{isBusy && (
+										<div className="mt-3 inline-flex items-center gap-2 text-xs text-[#5A615D]">
+											<Loader2 className="h-3 w-3 animate-spin" />
+											{resolution === "confirming" ? "Godkjenner…" : "Avbryter…"}
+										</div>
+									)}
 								</div>
 							</div>
 						);
+					}
 
 					case "error":
 						return (

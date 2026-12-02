@@ -128,6 +128,12 @@ export function AiAgent({ compact = false }: AiAgentProps = {}) {
 						timeline={chat.timeline}
 						datasets={chat.datasets}
 						isStreaming={chat.isStreaming}
+						onConfirmAction={(itemId, actionId) =>
+							void chat.confirmAction(itemId, actionId)
+						}
+						onCancelAction={(itemId, actionId) =>
+							void chat.cancelAction(itemId, actionId)
+						}
 					/>
 				</div>
 				<MessageInput

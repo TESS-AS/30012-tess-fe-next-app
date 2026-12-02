@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
+	cancelAgentAction,
+	confirmAgentAction,
 	getAgentConversation,
 	streamAgentMessage,
 } from "@/services/agent.service";
@@ -37,6 +39,8 @@ interface UseAgentChatResult {
 	stop: () => void;
 	loadConversation: (id: number) => Promise<void>;
 	reset: () => void;
+	confirmAction: (confirmItemId: string, actionId: number) => Promise<void>;
+	cancelAction: (confirmItemId: string, actionId: number) => Promise<void>;
 }
 
 function nextId(prefix: string): string {
@@ -179,6 +183,7 @@ export function useAgentChat(
 						tool: event.data.tool,
 						preview: event.data.preview,
 						expiresAt: event.data.expiresAt,
+						resolution: "pending",
 					},
 				]);
 				break;
@@ -259,6 +264,63 @@ export function useAgentChat(
 		setError(null);
 	}, []);
 
+	/** Shared confirm/cancel runner — differs only in which service call it
+	 *  makes and which resolution state it transitions through. Updates the
+	 *  specific confirm timeline item in-place so multiple confirmations in
+	 *  the same thread don't step on each other. */
+	const runActionResolution = useCallback(
+		async (
+			confirmItemId: string,
+			actionId: number,
+			mode: "confirm" | "cancel",
+		) => {
+			const pendingState = mode === "confirm" ? "confirming" : "cancelling";
+			const doneState = mode === "confirm" ? "confirmed" : "cancelled";
+
+			setTimeline((prev) =>
+				prev.map((item) =>
+					item.kind === "confirm" && item.id === confirmItemId
+						? { ...item, resolution: pendingState, errorMessage: undefined }
+						: item,
+				),
+			);
+
+			try {
+				if (mode === "confirm") await confirmAgentAction(actionId);
+				else await cancelAgentAction(actionId);
+				setTimeline((prev) =>
+					prev.map((item) =>
+						item.kind === "confirm" && item.id === confirmItemId
+							? { ...item, resolution: doneState }
+							: item,
+					),
+				);
+			} catch (e) {
+				const message = e instanceof Error ? e.message : String(e);
+				setTimeline((prev) =>
+					prev.map((item) =>
+						item.kind === "confirm" && item.id === confirmItemId
+							? { ...item, resolution: "error", errorMessage: message }
+							: item,
+					),
+				);
+			}
+		},
+		[],
+	);
+
+	const confirmAction = useCallback(
+		(confirmItemId: string, actionId: number) =>
+			runActionResolution(confirmItemId, actionId, "confirm"),
+		[runActionResolution],
+	);
+
+	const cancelAction = useCallback(
+		(confirmItemId: string, actionId: number) =>
+			runActionResolution(confirmItemId, actionId, "cancel"),
+		[runActionResolution],
+	);
+
 	const reset = useCallback(() => {
 		abortRef.current?.abort();
 		setConversationId(null);
@@ -285,5 +347,7 @@ export function useAgentChat(
 		stop,
 		loadConversation,
 		reset,
+		confirmAction,
+		cancelAction,
 	};
 }
