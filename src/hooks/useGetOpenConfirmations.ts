@@ -55,11 +55,18 @@ function transformOrderData(
 
 	// Use supplierNumber as supplier identifier
 	const supplier = `Leverandør ${rawOrder.supplierNumber}`;
+	// Resolved supplier name lives on the nested OrderInput — surface it as
+	// a first-class field so the table can render a dedicated column without
+	// reaching into `input.order` at the view layer. Falls back to the id
+	// string when BE didn't populate it (e.g. older confirmations).
+	const supplierName =
+		rawOrder.input?.order?.supplierName?.trim() || supplier;
 
 	return {
 		orderId: String(rawOrder.orderNumber),
 		openConfirmationId: rawOrder.openConfirmationId,
 		supplier,
+		supplierName,
 		date,
 		deviation: totalDifferences,
 		status,
