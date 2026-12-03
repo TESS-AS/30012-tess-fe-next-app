@@ -121,6 +121,10 @@ export function AvvikendeOrdre({
 				aValue = a.supplier.toLowerCase();
 				bValue = b.supplier.toLowerCase();
 				break;
+			case "supplierName":
+				aValue = a.supplierName.toLowerCase();
+				bValue = b.supplierName.toLowerCase();
+				break;
 			case "date":
 				// Parse date string (DD.MM.YYYY, HH:mm format)
 				const parseDate = (dateStr: string) => {
@@ -193,6 +197,14 @@ export function AvvikendeOrdre({
 			key: "supplier",
 			header: "LEVERANDØR",
 			cell: (order: OpenOrderConfirmation) => <span>{order.supplier}</span>,
+			sortable: true,
+		},
+		{
+			key: "supplierName",
+			header: "LEVERANDØRNAVN",
+			cell: (order: OpenOrderConfirmation) => (
+				<span>{order.supplierName}</span>
+			),
 			sortable: true,
 		},
 		{
