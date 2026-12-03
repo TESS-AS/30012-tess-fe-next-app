@@ -50,6 +50,11 @@ interface SendOrderConfirmationEmailParams {
 	 *  leave this undefined so the approver (buyer) receives the confirmation
 	 *  as usual. */
 	requisitionId?: number;
+	/** Placer reference to render as "Referanse" on the email. Sourced from
+	 *  the submitted order's `salesOrderLines[0].accountPart4` (set to the
+	 *  placer's userId in useCheckoutOrderData). Empty string is treated as
+	 *  "no reference" and the row is omitted. */
+	reference?: string;
 }
 
 /**
@@ -124,6 +129,7 @@ export async function sendOrderConfirmationEmail({
 	warehouseNumber,
 	companyNumber,
 	requisitionId,
+	reference,
 }: SendOrderConfirmationEmailParams): Promise<void> {
 	const recipient = contactPerson.email?.trim();
 	if (!recipient) return;
@@ -157,27 +163,40 @@ export async function sendOrderConfirmationEmail({
 			: fallbackAddressLines
 	).filter((l) => !!l && l.trim().length > 0);
 
-	const cartLineRows = (cartItems?.cart ?? []).map((item) => ({
-		itemNumber: item.itemNumber,
-		// Prefer the parent product name (what the customer recognises in the
-		// store), then the variant name, then fall back to the product number
-		// so the row is never empty.
-		itemName:
-			item.productName || item.itemName || item.productNumber || item.itemNumber,
-		quantity: item.quantity,
-		totalPrice: calculatedPrices[item.itemNumber] ?? 0,
-		// First media URL from the cart line. May be undefined for items
-		// without a PIM image; the template hides the thumbnail column then.
-		imageUrl: item.mediaId?.[0]?.url ?? item.mediaId?.[0]?.thumbnail_url,
-	}));
+	const cartLineRows = (cartItems?.cart ?? []).map((item) => {
+		const totalPrice = calculatedPrices[item.itemNumber] ?? 0;
+		const qty = item.quantity || 1;
+		return {
+			itemNumber: item.itemNumber,
+			// Prefer the parent product name (what the customer recognises in the
+			// store), then the variant name, then fall back to the product number
+			// so the row is never empty.
+			itemName:
+				item.productName || item.itemName || item.productNumber || item.itemNumber,
+			quantity: item.quantity,
+			// Per-unit price derived from the line total / quantity. `calculatedPrices`
+			// already holds the line total (unit × qty). Dividing here keeps the
+			// template dumb and avoids us plumbing a second price map through.
+			unitPrice: qty > 0 ? totalPrice / qty : totalPrice,
+			totalPrice,
+			// First media URL from the cart line. May be undefined for items
+			// without a PIM image; the template hides the thumbnail column then.
+			imageUrl: item.mediaId?.[0]?.url ?? item.mediaId?.[0]?.thumbnail_url,
+		};
+	});
 
-	const cartKitRows = (cartItems?.cartKit ?? []).map((kit) => ({
-		itemNumber: kit.hose.itemNumber,
-		itemName: `${kit.hose.itemDescription || kit.hose.itemName || ""} (ID ${kit.hexagonId})`.trim(),
-		quantity: kit.hose.quantity || 1,
-		totalPrice: cartKitTotals?.[kit.hexagonId] ?? 0,
-		// Kit (hose) lines don't carry a mediaId — leave imageUrl undefined.
-	}));
+	const cartKitRows = (cartItems?.cartKit ?? []).map((kit) => {
+		const totalPrice = cartKitTotals?.[kit.hexagonId] ?? 0;
+		const qty = kit.hose.quantity || 1;
+		return {
+			itemNumber: kit.hose.itemNumber,
+			itemName: `${kit.hose.itemDescription || kit.hose.itemName || ""} (ID ${kit.hexagonId})`.trim(),
+			quantity: qty,
+			unitPrice: qty > 0 ? totalPrice / qty : totalPrice,
+			totalPrice,
+			// Kit (hose) lines don't carry a mediaId — leave imageUrl undefined.
+		};
+	});
 
 	const lines = [...cartLineRows, ...cartKitRows];
 
@@ -196,12 +215,12 @@ export async function sendOrderConfirmationEmail({
 		addressLines,
 		phone: contactPerson.phone,
 		email: contactPerson.email,
+		reference,
 		lines,
 		totals: {
 			originalPrice: totals.totalPrice,
 			discounts: totals.rabatterTotalPrice,
 			sumAfterDiscount,
-			deliverySurcharge: totals.surChargeTotalPrice,
 			vat,
 			totalIncVat,
 			showVat,

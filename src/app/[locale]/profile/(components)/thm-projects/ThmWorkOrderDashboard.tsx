@@ -42,8 +42,14 @@ const DAY_LABELS: Record<string, string> = {
 	sunday: "Sun",
 };
 
+// LOCAL date, not UTC. Previously used toISOString() which shifts to UTC
+// and between midnight and 01:00/02:00 (Oslo) returned yesterday's date,
+// so the default range started a day behind.
 function toIsoDate(date: Date): string {
-	return date.toISOString().slice(0, 10);
+	const y = date.getFullYear();
+	const m = String(date.getMonth() + 1).padStart(2, "0");
+	const d = String(date.getDate()).padStart(2, "0");
+	return `${y}-${m}-${d}`;
 }
 
 function defaultRange() {
@@ -51,6 +57,42 @@ function defaultRange() {
 	const start = new Date();
 	start.setDate(end.getDate() - 6);
 	return { startDate: toIsoDate(start), endDate: toIsoDate(end) };
+}
+
+/** Parse a `YYYY-MM-DD` string as a local-midnight Date. `new Date("YYYY-MM-DD")`
+ *  without a time parses as UTC which drifts by the local TZ offset — bad for
+ *  day-of-week math. */
+function parseLocalDate(iso: string): Date {
+	const [y, m, d] = iso.split("-").map((n) => parseInt(n, 10));
+	return new Date(y, (m ?? 1) - 1, d ?? 1);
+}
+
+/** Build the chronological list of day buckets covering the selected range,
+ *  one entry per day in order (oldest → newest). Each entry carries both the
+ *  BE weekday key (to look up the count in `activity`) and the concrete
+ *  date (for the bar label like "Fri 28.11"). Range > 7 days still returns
+ *  one entry per day but BE's weekday-bucketed response can't distinguish
+ *  which week each count belongs to, so the dashboard caller should keep
+ *  the picker to 7 days for the labels to make sense. */
+function buildDaySeries(
+	startIso: string,
+	endIso: string,
+): { key: keyof Omit<ThmDashboardDailyActivity, "total">; date: Date }[] {
+	const start = parseLocalDate(startIso);
+	const end = parseLocalDate(endIso);
+	const out: {
+		key: keyof Omit<ThmDashboardDailyActivity, "total">;
+		date: Date;
+	}[] = [];
+	const cursor = new Date(start);
+	while (cursor.getTime() <= end.getTime()) {
+		// JS getDay(): 0 = Sunday … 6 = Saturday. DAY_KEYS is Mon-first.
+		const jsDow = cursor.getDay();
+		const mondayFirstIdx = (jsDow + 6) % 7;
+		out.push({ key: DAY_KEYS[mondayFirstIdx], date: new Date(cursor) });
+		cursor.setDate(cursor.getDate() + 1);
+	}
+	return out;
 }
 
 export function ThmWorkOrderDashboard({
@@ -74,9 +116,18 @@ export function ThmWorkOrderDashboard({
 		if (data?.s1Name) onS1NameResolved?.(data.s1Name);
 	}, [data?.s1Name, onS1NameResolved]);
 
-	const todayKey = DAY_KEYS[(new Date().getDay() + 6) % 7];
+	const todayIso = toIsoDate(new Date());
 
 	const activity = data?.dateRangeActivity ?? null;
+
+	// Bars ordered by the actual calendar dates in the range, newest last.
+	// Fixes "friday looks like this week" when the range ends on Tuesday —
+	// previously we drew Mon→Sun regardless of what the range covered, so
+	// Wed-Sun were last week's days.
+	const daySeries = useMemo(
+		() => buildDaySeries(range.startDate, range.endDate),
+		[range.startDate, range.endDate],
+	);
 
 	// Drive the grow-in animation. Bars are only mounted once `!isLoading &&
 	// activity` is true, so we must reset chartReady AFTER that flip (not on
@@ -99,6 +150,11 @@ export function ThmWorkOrderDashboard({
 			...DAY_KEYS.map((k) => activity[k] ?? 0),
 		);
 	}, [activity]);
+
+	const dayDateFmt = useMemo(
+		() => new Intl.DateTimeFormat("nb-NO", { day: "2-digit", month: "2-digit" }),
+		[],
+	);
 
 	const progressPct =
 		data && data.totalRegistrations > 0
@@ -254,16 +310,16 @@ export function ThmWorkOrderDashboard({
 							{activity.total} registrations in selected timeframe
 						</p>
 						<div className="flex items-end gap-3">
-							{DAY_KEYS.map((day) => {
-								const value = activity[day] ?? 0;
+							{daySeries.map(({ key, date }, idx) => {
+								const value = activity[key] ?? 0;
 								const MAX_BAR_PX = 160;
 								const targetPx =
 									maxDay > 0 ? Math.max(4, (value / maxDay) * MAX_BAR_PX) : 4;
 								const heightPx = chartReady ? targetPx : 0;
-								const isToday = day === todayKey;
+								const isToday = toIsoDate(date) === todayIso;
 								return (
 									<div
-										key={day}
+										key={`${toIsoDate(date)}-${idx}`}
 										className="flex flex-1 flex-col items-center justify-end gap-2">
 										<span className="text-xs font-medium text-[#0F1912]">
 											{value}
@@ -274,7 +330,7 @@ export function ThmWorkOrderDashboard({
 										/>
 										<span
 											className={`text-xs ${isToday ? "font-semibold text-[#1C6D2C]" : "text-[#5A615D]"}`}>
-											{DAY_LABELS[day]}
+											{DAY_LABELS[key]} {dayDateFmt.format(date)}
 										</span>
 									</div>
 								);

@@ -307,6 +307,12 @@ export default function CheckoutPage() {
 						warehouseNumber: profile?.defaultWarehouseNumber,
 						companyNumber: profile?.defaultCompanyNumber,
 						requisitionId: requisitionPlacerInfo?.requisitionId,
+						// All submitted lines carry the same accountPart4 (set to the
+						// placer's userId in useCheckoutOrderData), so reading it off
+						// line 0 is enough. Fall back to empty — the template omits
+						// the row when empty.
+						reference:
+							orderData.salesOrderLines?.[0]?.accountPart4 ?? "",
 					});
 				}
 			} catch (error) {

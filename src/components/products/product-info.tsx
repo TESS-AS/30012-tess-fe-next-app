@@ -14,6 +14,7 @@ import {
 import { SAP_CUSTOMER } from "@/constants/checkout";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { useAppContext } from "@/lib/appContext";
+import { priceBoxFromPrice } from "@/lib/priceBoxFromPrice";
 import { resolveProductUnit } from "@/lib/product-unit";
 import {
 	buildWarehouseOptions,
@@ -22,20 +23,13 @@ import {
 } from "@/lib/warehouse";
 import { addToCart, getCart } from "@/services/carts.service";
 import { calculateItemPrice } from "@/services/product.service";
-import { formatNorwegianCurrency } from "@/utils/formatCurrency";
-import {
-	Files,
-	ShoppingCart,
-	Loader2,
-	CheckCircle,
-	ChevronDown,
-	Info,
-} from "lucide-react";
+import type { PriceResponse } from "@/types/search.types";
+import { Files, CheckCircle, ChevronDown, Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
+import { PriceBox } from "./price-box";
 import { ProductDocumentsDrawer } from "./product-documents-drawer";
-import QuantityButtons from "../ui/quantity-buttons";
 
 interface ProductInfoProps {
 	name: string;
@@ -94,6 +88,12 @@ export function ProductInfo({
 	// Unit price is cached separately so quantity changes don't briefly render
 	// `oldCalculatedPrice / newQuantity` while the refetch is in flight.
 	const [unitPrice, setUnitPrice] = useState<number | null>(null);
+	// Full response is retained alongside bestPrice/unitPrice so the new
+	// PriceBox (4415) can render discount + surcharge breakdowns without
+	// another trip to the price endpoint. Null until the first load lands.
+	const [priceResponse, setPriceResponse] = useState<PriceResponse | null>(
+		null,
+	);
 	const [loadingPrice, setLoadingPrice] = useState(false);
 	const [adding, setAdding] = useState(false);
 
@@ -327,12 +327,15 @@ export function ProductInfo({
 				);
 
 				if (result?.[0]) {
-					const bestPrice = result[0].bestPrice || 0;
+					const pr = result[0] as PriceResponse;
+					const bestPrice = pr.bestPrice || 0;
+					setPriceResponse(pr);
 					setCalculatedPrice(bestPrice);
 					setUnitPrice(bestPrice / Math.max(effectiveQuantity, 1));
 				}
 			} catch (err) {
 				console.error("Failed to load price", err);
+				setPriceResponse(null);
 				setCalculatedPrice(null);
 				setUnitPrice(null);
 			} finally {
@@ -533,7 +536,9 @@ export function ProductInfo({
 																String(profile.defaultCompanyNumber ?? ""),
 															);
 															if (result?.[0]) {
-																const bestPrice = result[0].bestPrice || 0;
+																const pr = result[0] as PriceResponse;
+																const bestPrice = pr.bestPrice || 0;
+																setPriceResponse(pr);
 																setCalculatedPrice(bestPrice);
 																setUnitPrice(bestPrice / Math.max(quantity, 1));
 															}
@@ -623,49 +628,36 @@ export function ProductInfo({
 						</div>
 					</div>
 
-					{/* Price + quantity + total + buy card (4 equal columns, divider between price and qty) */}
-					<div
-						className="flex flex-col gap-4 overflow-hidden rounded-lg border bg-white sm:flex-row sm:items-stretch sm:gap-0"
-						style={{ borderColor: "#C1C4C2" }}>
-						{/* Unit price */}
-						<div className="flex flex-1 flex-col justify-center px-4 py-3">
-							{profile ? (
-								<>
-									<span className="text-xl leading-none font-semibold text-black">
-										{unitPrice !== null
-											? `${formatNorwegianCurrency(unitPrice)}/${unit.toLowerCase()}`
-											: loadingPrice
-												? t("loadingPrice")
-												: "-"}
-									</span>
-									<span className="mt-2 text-sm font-normal text-gray-500">
-										{locale === "no" ? "Pris eks. mva" : t("excludingVat")}
-									</span>
-								</>
-							) : (
-								<p className="text-sm text-gray-500">
-									<button
-										type="button"
-										className="text-[#009640] underline hover:text-[#005522]"
-										onClick={() => setIsAuthOpen(true)}>
-										Logg inn
-									</button>{" "}
-									for pris
-								</p>
-							)}
-						</div>
-
-						{/* Quantity selector (only for logged-in users) */}
-						{profile && (
-							<div
-								className="flex flex-1 items-center justify-center border-l px-4 py-3"
-								style={{ borderColor: "#C1C4C2" }}>
-								<QuantityButtons
+					{/* Price box (DevOps 4415 "Discounts visible") — shows gross,
+						discount, surcharge and net per unit when the logged-in
+						customer has a discount or the item has a surcharge.
+						Falls back to the plain one-price layout otherwise, so
+						items without either look exactly as before. */}
+					{profile ? (
+						(() => {
+							const figures = priceBoxFromPrice(
+								priceResponse,
+								effectiveQuantity,
+							);
+							// Price not loaded yet: render the box with gross=0 so
+							// layout doesn't jump; `loading` hides the number.
+							const grossPricePerUnit =
+								figures?.grossPrice ?? unitPrice ?? 0;
+							const netPricePerUnit =
+								figures?.netPricePerUnit ?? unitPrice ?? 0;
+							return (
+								<PriceBox
+									grossPricePerUnit={grossPricePerUnit}
+									netPricePerUnit={netPricePerUnit}
+									discountPercent={figures?.discountPercent ?? 0}
+									discountPerUnit={figures?.discountPerUnit ?? 0}
+									surchargePerUnit={figures?.surchargePerUnit ?? 0}
+									surchargeCode={figures?.surchargeCode}
+									surchargeDescription={figures?.surchargeDescription}
+									unit={unit}
 									quantity={effectiveQuantity}
-									allowInput
 									step={multiple}
 									min={multiple}
-									unit={unit}
 									onQuantityChange={(next) => {
 										setQuantity(next);
 										if (selectedItemNumber && onQuantityChange) {
@@ -689,46 +681,37 @@ export function ProductInfo({
 											onQuantityChange(selectedItemNumber, next);
 										}
 									}}
+									onAddToCart={handleAddToCart}
+									adding={adding}
+									loading={loadingPrice}
+									addToCartDisabled={!selectedItemNumber}
+									addToCartLabel={t("addToCart")}
+									addingLabel={t("adding")}
+									loadingPriceLabel={t("loadingPrice")}
+									totalLabel={
+										locale === "no"
+											? "Totalpris eks. mva"
+											: "Total excl. VAT"
+									}
+									locale={locale}
 								/>
-							</div>
-						)}
-
-						{/* Total price + Legg til (grouped, tinted background) */}
-						{profile && (
-							<div
-								className="flex flex-[1.5] items-center justify-between gap-3 border-l px-4 py-3"
-								style={{ borderColor: "#C1C4C2", backgroundColor: "#F8F9F8" }}>
-								<div className="flex flex-col">
-									<span className="text-xl leading-none font-semibold text-black">
-										{loadingPrice
-											? t("loadingPrice")
-											: calculatedPrice !== null
-												? formatNorwegianCurrency(calculatedPrice)
-												: "-"}
-									</span>
-									<span className="mt-2 text-sm font-normal text-gray-500">
-										{locale === "no" ? "Totalpris eks. mva" : "Total excl. VAT"}
-									</span>
-								</div>
-								<Button
-									disabled={adding || !selectedItemNumber}
-									className="min-w-0 rounded-lg border-0 px-4 font-light hover:opacity-90 disabled:opacity-60"
-									onClick={handleAddToCart}>
-									{adding ? (
-										<>
-											<Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-											{t("adding")}
-										</>
-									) : (
-										<>
-											<ShoppingCart className="mr-1.5 h-4 w-4" />
-											{t("addToCart")}
-										</>
-									)}
-								</Button>
-							</div>
-						)}
-					</div>
+							);
+						})()
+					) : (
+						<div
+							className="flex items-center justify-center rounded-lg border bg-white px-4 py-6"
+							style={{ borderColor: "#C1C4C2" }}>
+							<p className="text-sm text-gray-500">
+								<button
+									type="button"
+									className="text-[#009640] underline hover:text-[#005522]"
+									onClick={() => setIsAuthOpen(true)}>
+									Logg inn
+								</button>{" "}
+								for pris
+							</p>
+						</div>
+					)}
 
 					{contentDescription && (
 						<div

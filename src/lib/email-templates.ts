@@ -208,6 +208,9 @@ interface OrderConfirmationEmailLine {
 	itemNumber: string;
 	itemName: string;
 	quantity: number;
+	/** Per-unit price. Rendered next to the total so the recipient can see
+	 *  both the unit cost and the line total. */
+	unitPrice: number;
 	totalPrice: number;
 	/** Absolute URL to a product thumbnail. Optional — kit lines won't have one. */
 	imageUrl?: string;
@@ -217,7 +220,6 @@ interface OrderConfirmationEmailTotals {
 	originalPrice: number;
 	discounts: number;
 	sumAfterDiscount: number;
-	deliverySurcharge: number;
 	vat: number;
 	totalIncVat: number;
 	showVat: boolean;
@@ -232,6 +234,10 @@ interface OrderConfirmationEmailParams {
 	addressLines: string[];
 	phone: string;
 	email: string;
+	/** Placer reference — sourced from the submitted order's
+	 *  `salesOrderLines[0].accountPart4` (the placer's user id). Rendered as
+	 *  "Referanse" in the info block. Omitted when empty. */
+	reference?: string;
 	lines: OrderConfirmationEmailLine[];
 	totals: OrderConfirmationEmailTotals;
 }
@@ -262,12 +268,17 @@ export function buildOrderConfirmationEmailHtml({
 	addressLines,
 	phone,
 	email,
+	reference,
 	lines,
 	totals,
 }: OrderConfirmationEmailParams): string {
+	const trimmedReference = reference?.trim();
 	const infoRows = [
 		infoRow("Ordrenummer", `#${escapeHtml(orderNumber)}`),
 		infoRow("Dato", escapeHtml(date)),
+		...(trimmedReference
+			? [infoRow("Referanse", escapeHtml(trimmedReference))]
+			: []),
 		infoRow("Betalingsmåte", escapeHtml(paymentMethod)),
 		infoRow("Navn", escapeHtml(name)),
 		...(company ? [infoRow("Firma", escapeHtml(company))] : []),
@@ -308,17 +319,19 @@ export function buildOrderConfirmationEmailHtml({
 				<tr>
 					${renderVareCell(l)}
 					<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7e6; text-align: right; color: #1a1a1a; vertical-align: top;">${l.quantity}</td>
+					<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7e6; text-align: right; color: #1a1a1a; white-space: nowrap; vertical-align: top;">${formatCurrencyForEmail(l.unitPrice)}</td>
 					<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7e6; text-align: right; color: #1a1a1a; white-space: nowrap; vertical-align: top;">${formatCurrencyForEmail(l.totalPrice)}</td>
 				</tr>
 			`,
 		)
 		.join("");
 
+	// Frakttillegg deliberately omitted — surcharge is still added into the
+	// total (`totalIncVat` below), but not shown as a separate summary line.
 	const totalsRows = [
 		`<tr><td style="padding: 6px 12px; color: #5A615D;">Pris</td><td style="padding: 6px 12px; text-align: right; color: #1a1a1a;">${formatCurrencyForEmail(totals.originalPrice)}</td></tr>`,
 		`<tr><td style="padding: 6px 12px; color: #5A615D;">Rabatter</td><td style="padding: 6px 12px; text-align: right; color: #1a1a1a;">${formatCurrencyForEmail(totals.discounts)}</td></tr>`,
 		`<tr><td style="padding: 6px 12px; color: #5A615D;">Sum etter rabatt</td><td style="padding: 6px 12px; text-align: right; color: #1a1a1a;">${formatCurrencyForEmail(totals.sumAfterDiscount)}</td></tr>`,
-		`<tr><td style="padding: 6px 12px; color: #5A615D;">Frakttillegg</td><td style="padding: 6px 12px; text-align: right; color: #1a1a1a;">${formatCurrencyForEmail(totals.deliverySurcharge)}</td></tr>`,
 		...(totals.showVat
 			? [
 					`<tr><td style="padding: 6px 12px; color: #5A615D;">MVA</td><td style="padding: 6px 12px; text-align: right; color: #1a1a1a;">${formatCurrencyForEmail(totals.vat)}</td></tr>`,
@@ -344,7 +357,8 @@ export function buildOrderConfirmationEmailHtml({
 							<tr style="background-color: #f9fafb;">
 								<th style="padding: 8px 12px; text-align: left; color: #374151;">Vare</th>
 								<th style="padding: 8px 12px; text-align: right; color: #374151;">Antall</th>
-								<th style="padding: 8px 12px; text-align: right; color: #374151;">Pris</th>
+								<th style="padding: 8px 12px; text-align: right; color: #374151;">Enhetspris</th>
+								<th style="padding: 8px 12px; text-align: right; color: #374151;">Total</th>
 							</tr>
 						</thead>
 						<tbody>${lineRows}</tbody>

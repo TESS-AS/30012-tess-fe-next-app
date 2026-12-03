@@ -195,6 +195,10 @@ export interface OpenOrderConfirmation {
 	orderId: string;
 	openConfirmationId: number;
 	supplier: string;
+	/** Resolved supplier display name — sourced from the nested
+	 *  `OrderInput.order.supplierName` on the raw payload. Falls back to the
+	 *  `supplier` id string if BE didn't populate it. */
+	supplierName: string;
 	date: string;
 	deviation: number;
 	status: OrderConfirmationStatus;

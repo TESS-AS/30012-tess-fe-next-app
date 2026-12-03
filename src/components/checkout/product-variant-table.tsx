@@ -508,6 +508,11 @@ export default function ProductVariantTable({
 				...prev,
 				[variant.itemNumber]: 1,
 			}));
+			// Price must be recalculated for qty=1 too, otherwise the row
+			// still displays the total from the quantity that was just added
+			// to the cart (e.g. "710,00 kr" at qty=10 after reset to qty=1).
+			// The manual quantity-change handlers recompute; this path missed it.
+			void calculatePriceForVariant(variant, 1);
 
 			await getCart();
 		} catch (err) {
