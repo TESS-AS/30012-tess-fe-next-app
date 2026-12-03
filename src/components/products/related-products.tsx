@@ -14,7 +14,7 @@ import "keen-slider/keen-slider.min.css";
 import { Button } from "@/components/ui/button";
 
 // eslint-disable-next-line import/order
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 // eslint-disable-next-line import/order
 import { useGetProfileData } from "@/hooks/useGetProfileData";
@@ -81,6 +81,24 @@ export function RelatedProducts({ products, category }: RelatedProductsProps) {
 			setCurrentSlide(slider.track.details.rel);
 		},
 	});
+
+	// When the list of related products changes (variant switch keeps this
+	// component mounted — only the input list changes), keen-slider holds
+	// onto the widths it measured for the previous list and the new cards
+	// render narrow / squished in the middle. Re-measuring on the next
+	// frame after React has painted the new DOM fixes it, and resetting
+	// `currentSlide` keeps the prev/next arrow disabled state correct for
+	// the fresh track.
+	const productNumbersKey = productNumbers.join("|");
+	useEffect(() => {
+		const id = requestAnimationFrame(() => {
+			instanceRef.current?.update(undefined, 0);
+			setCurrentSlide(0);
+		});
+		return () => cancelAnimationFrame(id);
+		// instanceRef is a stable ref; depend only on the content changing.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [productNumbersKey]);
 
 	function getPerView(): number {
 		const slidesOpt = instanceRef.current?.options.slides;

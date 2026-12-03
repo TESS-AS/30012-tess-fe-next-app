@@ -48,6 +48,10 @@ interface BeWorkOrder {
 	customerName?: string;
 	dateCreated?: string;
 	numberOfIds?: number;
+	/** Alternate aggregate name — the sort key `numberOfHoses` is already in
+	 *  use for the list sort, and some BE responses attach the count under
+	 *  this name instead of `numberOfIds`. Checked as a fallback. */
+	numberOfHoses?: number;
 	createdBy?: string;
 	assignedTo?: string;
 }
@@ -127,18 +131,92 @@ function groupByWorkOrder(beRows: BeWorkOrder[]): ThmWorkOrder[] {
 		}
 	}
 
-	return Array.from(groups.values()).map(({ rep }) => ({
-		workOrderNumber: String(rep.workOrderNumber),
-		description: rep.description ?? "",
-		customerNumber: rep.customerNumber ?? "",
-		customerName: rep.customerName ?? "",
-		s1PlantVesselUnit: rep.s1Name ?? "",
-		dateCreated: isoFromBeDate(rep.dateCreated),
-		numberOfIds: rep.numberOfIds ?? 0,
-		createdBy: rep.createdBy ?? "",
-		assignedTo: rep.assignedTo ?? "",
-		status: mapStatus(rep.status),
-	}));
+	return Array.from(groups.values()).map(({ rep, count }) => {
+		// Prefer BE's own aggregate when it ships a usable one (>0). Accepts
+		// either name — `numberOfIds` or `numberOfHoses` — since BE has been
+		// inconsistent on this. Falls back to the client-side grouped `count`
+		// so a WO with 201 hoses renders "201" today instead of "0" (or just
+		// the per-page fragment that happens to be on the first BE page).
+		const beCount = rep.numberOfIds ?? rep.numberOfHoses ?? 0;
+		return {
+			workOrderNumber: String(rep.workOrderNumber),
+			description: rep.description ?? "",
+			customerNumber: rep.customerNumber ?? "",
+			customerName: rep.customerName ?? "",
+			s1PlantVesselUnit: rep.s1Name ?? "",
+			dateCreated: isoFromBeDate(rep.dateCreated),
+			numberOfIds: beCount > 0 ? beCount : count,
+			createdBy: rep.createdBy ?? "",
+			assignedTo: rep.assignedTo ?? "",
+			status: mapStatus(rep.status),
+		};
+	});
+}
+
+// Numeric columns are parsed as floats and sorted numerically; everything
+// else uses a Norwegian collator with numeric-aware ordering so e.g.
+// "WO-10" sorts after "WO-2". Empty strings / NaN are pushed to the end
+// in BOTH directions (ascending and descending) — a design choice so an
+// unpopulated BE field never drowns the first page when the user asc-sorts
+// by it. Sort keys are BE's column names (what SORT_KEY_MAP in the page
+// already emits) so call-site code doesn't change.
+const NUMERIC_SORT_KEYS = new Set([
+	"workordernumber",
+	"customernumber",
+	"numberofhoses",
+]);
+
+const SORT_KEY_TO_FIELD: Record<string, keyof ThmWorkOrder> = {
+	workordernumber: "workOrderNumber",
+	description: "description",
+	customernumber: "customerNumber",
+	customername: "customerName",
+	s1name: "s1PlantVesselUnit",
+	createddate: "dateCreated",
+	numberofhoses: "numberOfIds",
+	assignedto: "assignedTo",
+	status: "status",
+};
+
+const nbCollator = new Intl.Collator("nb", {
+	numeric: true,
+	sensitivity: "base",
+});
+
+function sortWorkOrders(
+	rows: ThmWorkOrder[],
+	sort: string | undefined,
+	sortDir: "ASC" | "DESC" | undefined,
+): ThmWorkOrder[] {
+	if (!sort) return rows;
+	const field = SORT_KEY_TO_FIELD[sort.toLowerCase()];
+	if (!field) return rows;
+	const dir = sortDir === "DESC" ? -1 : 1;
+	const isNumeric = NUMERIC_SORT_KEYS.has(sort.toLowerCase());
+
+	// Returns true when the value should be treated as "missing" for sort
+	// purposes — empty string, nullish, or (for numeric fields) non-parseable.
+	const isMissing = (v: unknown): boolean => {
+		if (v == null) return true;
+		if (typeof v === "string" && v.trim() === "") return true;
+		if (isNumeric && Number.isNaN(Number(v))) return true;
+		return false;
+	};
+
+	return [...rows].sort((a, b) => {
+		const av = a[field];
+		const bv = b[field];
+		const aMissing = isMissing(av);
+		const bMissing = isMissing(bv);
+		// Empty values go last regardless of direction.
+		if (aMissing && bMissing) return 0;
+		if (aMissing) return 1;
+		if (bMissing) return -1;
+		if (isNumeric) {
+			return (Number(av) - Number(bv)) * dir;
+		}
+		return nbCollator.compare(String(av), String(bv)) * dir;
+	});
 }
 
 function matchesSearch(row: ThmWorkOrder, search: string | undefined): boolean {
@@ -162,7 +240,12 @@ export async function getThmActiveProjects(
 
 	// Fetch all BE pages (up to MAX_PAGES_TO_FETCH) so the client-side
 	// group-by sees every hexagonId per WO and reports the correct count.
-	// Sort is forwarded to BE so page ordering is server-authoritative.
+	// Sort is NOT forwarded to BE anymore — BE sorts the ungrouped hose rows
+	// which doesn't order WOs sensibly (sorting by numberofhoses on hose
+	// rows doesn't produce WOs ordered by hose-count; customernumber from
+	// BE returns empty). Since we already have every row on the client for
+	// the group-by, sorting the grouped list client-side is both correct
+	// and lets every column be sortable without BE changes.
 	const allRows: BeWorkOrder[] = [];
 	for (let fetchPage = 1; fetchPage <= MAX_PAGES_TO_FETCH; fetchPage++) {
 		const { data: beList } = await axiosClient.get<BeGetWorkOrderResponse>(
@@ -172,8 +255,6 @@ export async function getThmActiveProjects(
 					workOrderType: "MR",
 					page: fetchPage,
 					pageSize: FETCH_ALL_PAGE_SIZE,
-					...(params.sort ? { sort: params.sort } : {}),
-					...(params.sortDir ? { sortDir: params.sortDir } : {}),
 				},
 			},
 		);
@@ -184,11 +265,12 @@ export async function getThmActiveProjects(
 
 	const grouped = groupByWorkOrder(allRows);
 	const filtered = grouped.filter((row) => matchesSearch(row, params.search));
+	const sorted = sortWorkOrders(filtered, params.sort, params.sortDir);
 
-	const totalItems = filtered.length;
+	const totalItems = sorted.length;
 	const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 	const start = (page - 1) * pageSize;
-	const slice = filtered.slice(start, start + pageSize);
+	const slice = sorted.slice(start, start + pageSize);
 
 	return {
 		data: slice,

@@ -45,21 +45,42 @@ function rewriteProductUrls(request: NextRequest): NextResponse | null {
 	// CASE 2: /locale/category[/subcategory]/productId (only if ID looks valid)
 	if (rest.length === 2 || rest.length === 3) {
 		const maybeProductId = rest.at(-1);
-		const isProductId = maybeProductId
+		// Detect SEO-slugged product IDs like
+		// `P_AV101029xØreklokkeHellbergXstreamLD` emitted by BE's search
+		// redirect — the real ID is only the `P_<letters><digits>` prefix,
+		// everything after is a product name baked into the URL. Strip it
+		// so the product page receives the clean ID that /columnAttributes
+		// can resolve. The Norwegian `Ø` in the slug previously made this
+		// URL fail the plain `[A-Za-z0-9_-]+` check and fall through to
+		// the category page (empty render).
+		const seoSluggedMatch = maybeProductId?.match(/^(P_[A-Za-z]*\d+)/);
+		const cleanedProductId =
+			seoSluggedMatch && seoSluggedMatch[1] !== maybeProductId
+				? seoSluggedMatch[1]
+				: maybeProductId;
+
+		const isProductId = cleanedProductId
 			? // P_ prefixed IDs with alphanumeric and special chars
-				/^P_[A-Za-z0-9_-]+$/.test(maybeProductId) ||
+				/^P_[A-Za-z0-9_-]+$/.test(cleanedProductId) ||
 				// Pure numeric IDs
-				/^\d+$/.test(maybeProductId) ||
+				/^\d+$/.test(cleanedProductId) ||
 				// Prefixed IDs with optional hyphenated suffixes
 				/^(AT|TR|VH|VS|US|GW|KN|KF|CW|GK|AV|JB|AU|AS|AK|VM|ZS)\d+(?:-[A-Za-z0-9]+)?$/i.test(
-					maybeProductId,
+					cleanedProductId,
 				) ||
 				// Special p_rw format
-				/^p_rw\d+$/i.test(maybeProductId)
+				/^p_rw\d+$/i.test(cleanedProductId) ||
+				// Digits + underscore + suffix (e.g. "1015_flenser"). BE's
+				// search redirect for products like AV1010293 points at the
+				// 3-segment category URL and uses this format for the leaf
+				// slug. Without this pattern the URL falls through to the
+				// category page and /columnAttributes is never called.
+				/^\d+_[A-Za-z0-9_-]+$/.test(cleanedProductId)
 			: false;
 
-		if (isProductId) {
+		if (isProductId && cleanedProductId) {
 			const filled = [...rest];
+			filled[filled.length - 1] = cleanedProductId; // strip SEO slug if present
 			while (filled.length < 4) {
 				filled.splice(filled.length - 1, 0, "__default");
 			}
