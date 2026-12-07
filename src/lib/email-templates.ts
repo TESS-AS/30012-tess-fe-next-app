@@ -63,6 +63,15 @@ interface UserFeedbackEmailParams {
 	userId?: string | number;
 	feedbackType: string;
 	message: string;
+	/** Where the user triggered the feedback from (e.g. "Handlekurv" at
+	 *  `/cart`). Rendered as a dedicated info row so triage sees it
+	 *  without reading the raw message. */
+	originLabel?: string;
+	originPath?: string;
+	/** Count of images the user attached. Actual files ride in the
+	 *  multipart body via BE's multer `attachments` field; the email
+	 *  notes the count so support knows to look. */
+	attachmentCount?: number;
 }
 
 function wrapEmailLayout(heading: string, content: string): string {
@@ -171,12 +180,21 @@ export function buildUserFeedbackEmailHtml({
 	userId,
 	feedbackType,
 	message,
+	originLabel,
+	originPath,
+	attachmentCount,
 }: UserFeedbackEmailParams): string {
 	const escapedMessage = message
 		.replace(/&/g, "&amp;")
 		.replace(/</g, "&lt;")
 		.replace(/>/g, "&gt;")
 		.replace(/\n/g, "<br />");
+
+	const originValue = originLabel
+		? originPath
+			? `${originLabel} (<code>${originPath}</code>)`
+			: originLabel
+		: null;
 
 	const rows = [
 		infoRow("Bruker", userName),
@@ -185,6 +203,15 @@ export function buildUserFeedbackEmailHtml({
 			? [infoRow("Bruker-ID", String(userId))]
 			: []),
 		infoRow("Type tilbakemelding", feedbackType),
+		...(originValue ? [infoRow("Sendt fra", originValue)] : []),
+		...(attachmentCount && attachmentCount > 0
+			? [
+					infoRow(
+						"Vedlegg",
+						`${attachmentCount} bilde${attachmentCount === 1 ? "" : "r"} (se vedlegg)`,
+					),
+				]
+			: []),
 		infoRow("Melding", escapedMessage),
 	];
 
