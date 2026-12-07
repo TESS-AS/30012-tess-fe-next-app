@@ -220,6 +220,8 @@ export default function ProfilePage() {
 	const [selectedAvvikendeOrdre, setSelectedAvvikendeOrdre] = useState<{
 		orderId: string;
 		openConfirmationId: number;
+		supplier: string;
+		supplierName: string;
 	} | null>(null);
 	// Populated by ThmWorkOrderList / ThmWorkOrderDashboard once BE returns
 	// the s1Name for the current WO. Used as the breadcrumb label instead of
@@ -871,6 +873,8 @@ export default function ProfilePage() {
 									<AvvikendeOrdreDetail
 										orderId={selectedAvvikendeOrdre.orderId}
 										openConfirmationId={selectedAvvikendeOrdre.openConfirmationId}
+										supplier={selectedAvvikendeOrdre.supplier}
+										supplierName={selectedAvvikendeOrdre.supplierName}
 										onBack={() => setSelectedAvvikendeOrdre(null)}
 									/>
 								) : (

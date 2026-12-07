@@ -24,10 +24,14 @@ import { toast } from "react-toastify";
 export function AvvikendeOrdreDetail({
 	orderId,
 	openConfirmationId,
+	supplier,
+	supplierName,
 	onBack,
 }: {
 	orderId: string;
 	openConfirmationId: number;
+	supplier?: string;
+	supplierName?: string;
 	onBack: () => void;
 }) {
 	const [expandedLines, setExpandedLines] = useState<string[]>([]);
@@ -129,14 +133,19 @@ export function AvvikendeOrdreDetail({
 					<div>
 						<p className="text-base font-normal text-gray-500">Leverandør</p>
 						<p className="text-base font-medium text-[#0F1912]">
-							{order.supplier}
+							{supplier ?? order.supplier}
+						</p>
+					</div>
+					<div>
+						<p className="text-base font-normal text-gray-500">Leverandørnavn</p>
+						<p className="text-base font-medium text-[#0F1912]">
+							{supplierName ?? supplier ?? order.supplier}
 						</p>
 					</div>
 					<div className="mr-[-1px] text-left">
 						<p className="text-base font-normal text-gray-500">Dato</p>
 						<p className="text-base font-medium text-[#0F1912]">{order.date}</p>
 					</div>
-					<div></div>
 				</div>
 			</div>
 
