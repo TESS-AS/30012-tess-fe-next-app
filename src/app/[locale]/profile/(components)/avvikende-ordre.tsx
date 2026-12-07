@@ -20,6 +20,8 @@ export function AvvikendeOrdre({
 	onOrderSelect?: (order: {
 		orderId: string;
 		openConfirmationId: number;
+		supplier: string;
+		supplierName: string;
 	}) => void;
 }) {
 	const [searchQuery, setSearchQuery] = useState("");
@@ -335,6 +337,8 @@ export function AvvikendeOrdre({
 						onOrderSelect?.({
 							orderId: row.orderId,
 							openConfirmationId: row.openConfirmationId,
+							supplier: row.supplier,
+							supplierName: row.supplierName,
 						});
 					}}
 					sortColumn={sortColumn}
