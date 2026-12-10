@@ -736,8 +736,14 @@ const CartPage = () => {
 		</>
 	);
 
+	// Hidden for now: after a THM hose is added, skip the extra
+	// "Se over og bekreft" details step and open the cart directly.
+	const showThmReviewStep = false;
 	const showReview =
-		!isLoading && (cartItems?.cartKit?.length ?? 0) > 0 && !reviewComplete;
+		showThmReviewStep &&
+		!isLoading &&
+		(cartItems?.cartKit?.length ?? 0) > 0 &&
+		!reviewComplete;
 
 	return (
 		<main className="container min-h-screen px-4 py-6 md:px-0 md:py-10">
