@@ -245,3 +245,56 @@
 	font-size: 1.375rem;
 	line-height: 1.875rem;
 }
+
+/* MSL (THM) wide mode
+ *
+ * The app's Main wrapper is a Tailwind .container that caps page content
+ * at ~1280/1400px. MSL tables run up to 150 columns and need the whole
+ * browser width.
+ *
+ * profile/page.tsx tags <main> with .msl-wide while a thm-* tab is active.
+ * The selector keys off :has() scoped to the .container itself, so we lift
+ * the cap on precisely the one .container that wraps our <main> —
+ * Main.tsx's content wrapper — and leave the Header's two internal
+ * .container strips (top nav + category nav) at their design widths.
+ * Widening the Header strips spreads the nav items with awkward gaps on
+ * ultrawide, so that's a separate call if we want it later.
+ *
+ * CSS-only, so resize is reactive with no reload and no JS.
+ *
+ * :has() support: Chrome 105+, Safari 15.4+, Firefox 121+. */
+.container:has(main.msl-wide) {
+	max-width: none;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+/* MSL table scroll viewport
+ *
+ * The horizontal scrollbar needs to be reachable without scrolling to the
+ * end of a 10k-row dataset — so cap the table viewport to the browser
+ * height and make the hbar sit at a fixed bottom edge.
+ *
+ * Scrollbars force-visible on macOS (defeats hover-only overlay bars) so
+ * users always see them when content overflows. */
+.msl-table-scroll {
+	max-height: calc(100dvh - 240px);
+	overflow: auto;
+	scrollbar-gutter: stable;
+}
+.msl-table-scroll::-webkit-scrollbar {
+	-webkit-appearance: none;
+	width: 10px;
+	height: 10px;
+}
+.msl-table-scroll::-webkit-scrollbar-track {
+	background: #f3f4f3;
+}
+.msl-table-scroll::-webkit-scrollbar-thumb {
+	background: #b8bdba;
+	border-radius: 6px;
+	border: 2px solid #f3f4f3;
+}
+.msl-table-scroll::-webkit-scrollbar-thumb:hover {
+	background: #8a908d;
+}

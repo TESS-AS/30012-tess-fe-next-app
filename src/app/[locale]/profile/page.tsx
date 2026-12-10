@@ -599,13 +599,23 @@ export default function ProfilePage() {
 		},
 	];
 
+	// MSL (THM) tabs host tables that can run to 150+ columns. In this mode
+	// the whole page shell lifts its centred-container cap so the sidebar
+	// sits flush-left and the content panel claims every available pixel —
+	// see .container:has(main.msl-wide) in globals.css.
+	const isMslWide = !!activeTab?.startsWith("thm-");
+
 	return (
-		<main className="my-6 min-h-screen">
+		<main className={cn("my-6 min-h-screen", isMslWide && "msl-wide")}>
 			<Breadcrumb
 				items={getBreadcrumbItems()}
 				showHome
 			/>
-			<div className="mx-auto flex gap-3 pt-4">
+			<div
+				className={cn(
+					"flex gap-3 pt-4",
+					isMslWide ? "w-full" : "mx-auto",
+				)}>
 				<Tabs
 					value={activeTab}
 					className="flex w-full gap-3">
