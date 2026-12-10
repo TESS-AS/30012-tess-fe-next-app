@@ -248,18 +248,22 @@
 
 /* MSL (THM) wide mode
  *
- * The app's chrome (Main wrapper + both Header strips) all live inside the
- * Tailwind .container, which caps the layout at ~1280/1400px. MSL tables
- * run up to 150 columns and need the whole browser width.
+ * The app's Main wrapper is a Tailwind .container that caps page content
+ * at ~1280/1400px. MSL tables run up to 150 columns and need the whole
+ * browser width.
  *
  * profile/page.tsx tags <main> with .msl-wide while a thm-* tab is active.
- * These rules key off :has() from an ancestor, so every .container inside
- * the same document tree — top nav, secondary nav strip, main content —
- * loses its cap at the same time. CSS-only, so resize is reactive with
- * no reload and no JS.
+ * The selector keys off :has() scoped to the .container itself, so we lift
+ * the cap on precisely the one .container that wraps our <main> —
+ * Main.tsx's content wrapper — and leave the Header's two internal
+ * .container strips (top nav + category nav) at their design widths.
+ * Widening the Header strips spreads the nav items with awkward gaps on
+ * ultrawide, so that's a separate call if we want it later.
+ *
+ * CSS-only, so resize is reactive with no reload and no JS.
  *
  * :has() support: Chrome 105+, Safari 15.4+, Firefox 121+. */
-html:has(main.msl-wide) .container {
+.container:has(main.msl-wide) {
 	max-width: none;
 	padding-left: 1rem;
 	padding-right: 1rem;
