@@ -960,7 +960,7 @@ export function ThmWorkOrderList({
 				</Button>
 			</div>
 
-			<div className="overflow-x-auto rounded-md border border-[#C1C4C2] bg-white">
+			<div className="msl-table-scroll rounded-md border border-[#C1C4C2] bg-white">
 				<table className="w-full min-w-max border-collapse text-sm">
 					<thead>
 						<tr className="border-b border-[#E5E7E6] bg-white">
