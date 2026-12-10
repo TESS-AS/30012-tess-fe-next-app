@@ -59,7 +59,6 @@ import {
 	CircleX,
 	Maximize2,
 	Minimize2,
-	Minus,
 	RotateCcw,
 	Search,
 	X,
@@ -222,31 +221,6 @@ export function TilpassKatalogDrawer({
 							<X className="h-4 w-4" />
 						</button>
 					</div>
-				</div>
-
-				{/* ---------------- Legend banner ---------------- */}
-				<div className="border-b border-[#E5E7E6] bg-[#EFF9F1] px-5 py-3 text-xs">
-					<p className="mb-2 font-medium text-[#0F1912]">
-						Alle kategorier er valgt i KSU-et. Fjern dem du ikke vil ha.
-					</p>
-					<ul className="space-y-1.5 text-[#1C6D2C]">
-						<li className="flex items-center gap-2">
-							<span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-[#009640] text-white">
-								<Check className="h-3 w-3" />
-							</span>
-							Alle kategorier er valgt.
-						</li>
-						<li className="flex items-center gap-2">
-							<span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border border-[#8A8F8C] bg-white" />
-							Fjern kategorier du ikke vil ha.
-						</li>
-						<li className="flex items-center gap-2">
-							<span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-[#009640] text-white">
-								<Minus className="h-3 w-3" />
-							</span>
-							Delvis valgt, med underkategorier er fjernet.
-						</li>
-					</ul>
 				</div>
 
 				{/* ---------------- Toolbar card (actions + checkboxes) ----------
