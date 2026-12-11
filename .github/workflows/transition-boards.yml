@@ -1,9 +1,11 @@
-# Auto-transitions Azure Boards work items when a PR merges.
+# Auto-transitions Azure Boards work items to Done when a PR merges to main.
 #
-# Parses AB#\d+ references out of the PR title + body, then PATCHes each
-# referenced work item's State based on the base branch:
-#   development → Committed  (shows in "Review - (Til testing)" column)
-#   main        → Done
+# Only handles main merges (= prod releases). The development path has its
+# own transition step inside deploy-dev.yml, gated on build+deploy success,
+# so a broken build doesn't advance tickets prematurely.
+#
+# Parses AB#\d+ references from the PR title + body and PATCHes each
+# referenced work item's State to Done.
 #
 # The Marketplace integration already creates bidirectional PR ↔ work-item
 # links — this workflow adds the state-transition half that integration
@@ -14,12 +16,12 @@
 #   Create at https://dev.azure.com/tess-no/_usersSettings/tokens
 #   Store as repo secret: Settings → Secrets and variables → Actions → Secrets.
 
-name: Transition Azure Boards tickets on merge
+name: Transition Azure Boards tickets on release
 
 on:
   pull_request:
     types: [closed]
-    branches: [development, main]
+    branches: [main]
 
 permissions:
   pull-requests: read
@@ -32,23 +34,8 @@ jobs:
       AZDO_ORG: https://dev.azure.com/tess-no
       PR_TITLE: ${{ github.event.pull_request.title }}
       PR_BODY: ${{ github.event.pull_request.body }}
-      BASE_REF: ${{ github.event.pull_request.base.ref }}
 
     steps:
-      - name: Determine target state from base branch
-        id: state
-        run: |
-          case "$BASE_REF" in
-            development) target="Committed" ;;
-            main)        target="Done" ;;
-            *)
-              echo "::warning::Unhandled base branch '$BASE_REF' — skipping state transition"
-              target=""
-              ;;
-          esac
-          echo "target=$target" >> "$GITHUB_OUTPUT"
-          echo "Target state: $target"
-
       - name: Parse AB# references from PR title + body
         id: parse
         run: |
@@ -65,11 +52,10 @@ jobs:
             echo "Found work item IDs: $ids"
           fi
 
-      - name: Transition work items
-        if: steps.parse.outputs.ids != '' && steps.state.outputs.target != ''
+      - name: Transition work items to Done
+        if: steps.parse.outputs.ids != ''
         env:
           AZDO_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
-          TARGET_STATE: ${{ steps.state.outputs.target }}
           WORK_ITEM_IDS: ${{ steps.parse.outputs.ids }}
         run: |
           set -eu
@@ -78,12 +64,12 @@ jobs:
             exit 1
           fi
           for id in $WORK_ITEM_IDS; do
-            echo "→ Transitioning AB#$id → $TARGET_STATE"
+            echo "→ Transitioning AB#$id → Done"
             response=$(curl -sS -w '\n%{http_code}' \
               -X PATCH "$AZDO_ORG/_apis/wit/workitems/${id}?api-version=7.1-preview.3" \
               -u ":${AZDO_PAT}" \
               -H "Content-Type: application/json-patch+json" \
-              -d "[{\"op\":\"add\",\"path\":\"/fields/System.State\",\"value\":\"${TARGET_STATE}\"}]")
+              -d '[{"op":"add","path":"/fields/System.State","value":"Done"}]')
             body=$(echo "$response" | sed '$d')
             status=$(echo "$response" | tail -n1)
             if [ "$status" != "200" ]; then
