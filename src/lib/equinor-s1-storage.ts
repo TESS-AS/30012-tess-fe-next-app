@@ -166,6 +166,23 @@ function writeStorage(key: string, value: string) {
 	}
 }
 
+/**
+ * Forget the plant from any previous PunchOut session (4697). Called at the
+ * start of every new session so the plant always comes from the current
+ * PunchOut request; if the new request has no usable plant, the selector
+ * falls back to the default instead of the previous session's plant.
+ */
+export function clearPunchoutS1() {
+	if (typeof window === "undefined") return;
+	try {
+		window.localStorage.removeItem(PUNCHOUT_S1_STORAGE_KEY);
+		window.localStorage.removeItem(SELECTED_S1_STORAGE_KEY);
+	} catch {
+		/* ignore */
+	}
+	window.dispatchEvent(new Event("equinor-s1-changed"));
+}
+
 /** Persist S1 from punchout login and sync the location selector key. */
 export function rememberPunchoutS1(raw?: string | null): string | null {
 	if (!raw || isBlankPlantNumber(raw)) return null;
