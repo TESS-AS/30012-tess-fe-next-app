@@ -115,9 +115,7 @@ const styles = StyleSheet.create({
 	},
 	productImage: {
 		width: 150,
-		maxWidth: 150,
-		height: "auto",
-		maxHeight: 250,
+		height: 150,
 		objectFit: "contain",
 		marginTop: 0,
 	},
@@ -380,45 +378,74 @@ const ProductPdfDocument = ({ data }: { data: ProductPdfData }) => {
 	);
 };
 
+function resolveAbsoluteUrl(src: string): string {
+	if (src.startsWith("//")) {
+		return `https:${src}`;
+	}
+	if (src.startsWith("http://") || src.startsWith("https://")) {
+		return src;
+	}
+	if (typeof window !== "undefined") {
+		return new URL(src, window.location.origin).toString();
+	}
+	return src;
+}
+
+async function blobToDataUrl(blob: Blob): Promise<string> {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onloadend = () => resolve(reader.result as string);
+		reader.onerror = reject;
+		reader.readAsDataURL(blob);
+	});
+}
+
 async function imageToDataUrl(imagePath: string): Promise<string> {
+	const response = await fetch(imagePath);
+	if (!response.ok) {
+		throw new Error(
+			`Failed to fetch image: ${response.status} ${response.statusText}`,
+		);
+	}
+	return blobToDataUrl(await response.blob());
+}
+
+/**
+ * Embed product images as data URLs. Remote Bluestone URLs are fetched via
+ * /api/pdf-image so CORS does not blank the image in @react-pdf/renderer.
+ */
+async function resolvePdfImageSrc(
+	src: string | undefined,
+): Promise<string | undefined> {
+	if (!src) return undefined;
+	if (src.startsWith("data:")) return src;
+	const absolute = resolveAbsoluteUrl(src);
+
 	try {
-		const response = await fetch(imagePath);
-		if (!response.ok) {
-			throw new Error(
-				`Failed to fetch image: ${response.status} ${response.statusText}`,
-			);
-		}
-		const blob = await response.blob();
-		return new Promise((resolve, reject) => {
-			const reader = new FileReader();
-			reader.onloadend = () => resolve(reader.result as string);
-			reader.onerror = reject;
-			reader.readAsDataURL(blob);
-		});
-	} catch (error) {
-		console.error("Feil ved konvertering av bilde til data URL:", error);
-		throw error;
+		return await imageToDataUrl(absolute);
+	} catch (directError) {
+		console.warn("Direct image fetch failed, trying pdf-image proxy", directError);
+	}
+
+	try {
+		const proxyUrl = `/api/pdf-image?url=${encodeURIComponent(absolute)}`;
+		return await imageToDataUrl(proxyUrl);
+	} catch (proxyError) {
+		console.warn("Kunne ikke konvertere produktbilde:", proxyError);
+		return undefined;
 	}
 }
 
 export async function generateProductPdf(data: ProductPdfData) {
 	const { pdf } = await import("@react-pdf/renderer");
 
-	let convertedImageUrl = data.imageUrl;
-	if (
-		data.imageUrl &&
-		(data.imageUrl.startsWith("/") || !data.imageUrl.startsWith("http"))
-	) {
-		try {
-			convertedImageUrl = await imageToDataUrl(data.imageUrl);
-		} catch (error) {
-			console.warn("Kunne ikke konvertere produktbilde:", error);
-		}
-	}
+	const convertedImageUrl = await resolvePdfImageSrc(data.imageUrl);
 
 	let logoDataUrl: string | undefined;
 	try {
-		logoDataUrl = await imageToDataUrl("/images/tess-logo.png");
+		logoDataUrl = await imageToDataUrl(
+			resolveAbsoluteUrl("/images/tess-logo.png"),
+		);
 	} catch (error) {
 		console.warn("Kunne ikke laste logo fra /images/tess-logo.png:", error);
 	}
