@@ -70,9 +70,10 @@ jobs:
       # Parses AB# refs from the squash-merge commit message (the repo
       # squashes PR title into the commit title and commit bodies into
       # the commit body, so AB# refs in either land in head_commit.message).
-      - name: Transition Azure Boards tickets to Committed
+      - name: Transition Azure Boards tickets to Committed + top of Review
         env:
           AZDO_ORG: https://dev.azure.com/tess-no
+          AZDO_PROJECT: IT Development Department TESS
           AZDO_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
@@ -92,13 +93,39 @@ jobs:
             exit 0
           fi
           echo "Found work item IDs: $ids"
+
+          # Find the current minimum StackRank among Committed items in the
+          # project. New ticket's rank goes below that so it lands at the top
+          # of the Review column. Azure Boards orders ascending — lower rank
+          # = higher on the board.
+          project_enc=$(python3 -c "import urllib.parse,os; print(urllib.parse.quote(os.environ['AZDO_PROJECT']))")
+          wiql_body='{"query":"SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.State] = '"'"'Committed'"'"' ORDER BY [Microsoft.VSTS.Common.StackRank] ASC"}'
+          wiql_resp=$(curl -sS -X POST "$AZDO_ORG/${project_enc}/_apis/wit/wiql?\$top=1&api-version=7.1-preview.2" \
+            -u ":${AZDO_PAT}" \
+            -H "Content-Type: application/json" \
+            -d "$wiql_body")
+          top_id=$(echo "$wiql_resp" | python3 -c "import json,sys; d=json.load(sys.stdin); items=d.get('workItems',[]); print(items[0]['id'] if items else '')")
+
+          if [ -n "$top_id" ]; then
+            rank_resp=$(curl -sS "$AZDO_ORG/_apis/wit/workitems/${top_id}?fields=Microsoft.VSTS.Common.StackRank&api-version=7.1-preview.3" -u ":${AZDO_PAT}")
+            current_min=$(echo "$rank_resp" | python3 -c "import json,sys; print(json.load(sys.stdin).get('fields',{}).get('Microsoft.VSTS.Common.StackRank', 1000000000))")
+            new_rank=$(python3 -c "print(float('$current_min') - 1000)")
+            echo "Current top of Review: AB#$top_id @ StackRank=$current_min → new rank $new_rank"
+          else
+            new_rank=1000000000
+            echo "Review column is empty — defaulting new rank to $new_rank"
+          fi
+
           for id in $ids; do
-            echo "→ Transitioning AB#$id → Committed"
+            echo "→ Transitioning AB#$id → Committed (StackRank $new_rank)"
             response=$(curl -sS -w '\n%{http_code}' \
               -X PATCH "$AZDO_ORG/_apis/wit/workitems/${id}?api-version=7.1-preview.3" \
               -u ":${AZDO_PAT}" \
               -H "Content-Type: application/json-patch+json" \
-              -d '[{"op":"add","path":"/fields/System.State","value":"Committed"}]')
+              -d "[
+                {\"op\":\"add\",\"path\":\"/fields/System.State\",\"value\":\"Committed\"},
+                {\"op\":\"add\",\"path\":\"/fields/Microsoft.VSTS.Common.StackRank\",\"value\":${new_rank}}
+              ]")
             body=$(echo "$response" | sed '$d')
             status=$(echo "$response" | tail -n1)
             if [ "$status" != "200" ]; then
@@ -107,4 +134,8 @@ jobs:
             fi
             new_state=$(echo "$body" | python3 -c "import json,sys; print(json.load(sys.stdin).get('fields',{}).get('System.State','?'))")
             echo "  AB#$id now in state: $new_state"
+            # Decrement rank by 1 for each subsequent ticket in this run so
+            # they don't all collide at the same StackRank (would break
+            # ordering within a multi-ticket PR).
+            new_rank=$(python3 -c "print(float('$new_rank') - 1)")
           done
