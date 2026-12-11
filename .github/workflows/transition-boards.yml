@@ -1,0 +1,95 @@
+# Auto-transitions Azure Boards work items when a PR merges.
+#
+# Parses AB#\d+ references out of the PR title + body, then PATCHes each
+# referenced work item's State based on the base branch:
+#   development → Committed  (shows in "Review - (Til testing)" column)
+#   main        → Done
+#
+# The Marketplace integration already creates bidirectional PR ↔ work-item
+# links — this workflow adds the state-transition half that integration
+# doesn't do on the TESS Scrumban process template.
+#
+# Secret required — AZURE_DEVOPS_PAT:
+#   Azure DevOps PAT scoped to "Work Items (Read & Write)".
+#   Create at https://dev.azure.com/tess-no/_usersSettings/tokens
+#   Store as repo secret: Settings → Secrets and variables → Actions → Secrets.
+
+name: Transition Azure Boards tickets on merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [development, main]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  transition:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      AZDO_ORG: https://dev.azure.com/tess-no
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+
+    steps:
+      - name: Determine target state from base branch
+        id: state
+        run: |
+          case "$BASE_REF" in
+            development) target="Committed" ;;
+            main)        target="Done" ;;
+            *)
+              echo "::warning::Unhandled base branch '$BASE_REF' — skipping state transition"
+              target=""
+              ;;
+          esac
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "Target state: $target"
+
+      - name: Parse AB# references from PR title + body
+        id: parse
+        run: |
+          ids=$(printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" \
+            | grep -oE 'AB#[0-9]+' \
+            | sed 's/AB#//' \
+            | sort -u \
+            | tr '\n' ' ' \
+            | sed 's/ *$//')
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          if [ -z "$ids" ]; then
+            echo "::notice::No AB# references found in PR title or body — nothing to transition"
+          else
+            echo "Found work item IDs: $ids"
+          fi
+
+      - name: Transition work items
+        if: steps.parse.outputs.ids != '' && steps.state.outputs.target != ''
+        env:
+          AZDO_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
+          TARGET_STATE: ${{ steps.state.outputs.target }}
+          WORK_ITEM_IDS: ${{ steps.parse.outputs.ids }}
+        run: |
+          set -eu
+          if [ -z "${AZDO_PAT:-}" ]; then
+            echo "::error::AZURE_DEVOPS_PAT secret not set — see workflow header for setup steps"
+            exit 1
+          fi
+          for id in $WORK_ITEM_IDS; do
+            echo "→ Transitioning AB#$id → $TARGET_STATE"
+            response=$(curl -sS -w '\n%{http_code}' \
+              -X PATCH "$AZDO_ORG/_apis/wit/workitems/${id}?api-version=7.1-preview.3" \
+              -u ":${AZDO_PAT}" \
+              -H "Content-Type: application/json-patch+json" \
+              -d "[{\"op\":\"add\",\"path\":\"/fields/System.State\",\"value\":\"${TARGET_STATE}\"}]")
+            body=$(echo "$response" | sed '$d')
+            status=$(echo "$response" | tail -n1)
+            if [ "$status" != "200" ]; then
+              echo "::error::Failed to update AB#$id (HTTP $status): $body"
+              exit 1
+            fi
+            new_state=$(echo "$body" | python3 -c "import json,sys; print(json.load(sys.stdin).get('fields',{}).get('System.State','?'))")
+            echo "  AB#$id now in state: $new_state"
+          done
