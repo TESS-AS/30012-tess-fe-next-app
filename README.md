@@ -29,8 +29,10 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Dev deploys happen automatically on every push to `development` via the GitHub Actions workflow in `.github/workflows/deploy-dev.yml`. The runner builds the dev Docker image, pushes it to `tesscontainerregistry0.azurecr.io/tessfe:latest` and `:dev-<sha>`, and restarts the `tess-b2bFrontend-30011-dev` App Service. Auth is OIDC against the `github-tess-fe-dev-deploy` Azure AD service principal — no stored secrets.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Prod deploys are triggered by merging `development` into `main` and running `./build-prod.sh <version>` locally (see the script for the manual release steps).
+
+To deploy dev manually without a push, run `./build-dev.sh` or use the **Actions → Deploy to dev → Run workflow** button on GitHub.
