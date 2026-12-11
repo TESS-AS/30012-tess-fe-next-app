@@ -826,7 +826,7 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 													)}
 												</>
 											)}
-											{isTessEmployee && (
+											{isTessEmployee && !profile?.punchout && (
 												<>
 													<DropdownMenuSeparator />
 													<DropdownMenuItem
@@ -842,13 +842,18 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 													</DropdownMenuItem>
 												</>
 											)}
-											<DropdownMenuSeparator />
-											<DropdownMenuItem
-												onClick={handleLogout}
-												className="text-red-700">
-												<LogOut className="mr-2 h-4 w-4 text-red-700" />
-												Logg ut
-											</DropdownMenuItem>
+											{/* 4698: no log out / log back in during a PunchOut session */}
+											{!profile?.punchout && (
+												<>
+													<DropdownMenuSeparator />
+													<DropdownMenuItem
+														onClick={handleLogout}
+														className="text-red-700">
+														<LogOut className="mr-2 h-4 w-4 text-red-700" />
+														Logg ut
+													</DropdownMenuItem>
+												</>
+											)}
 										</>
 										{/* )} */}
 									</DropdownMenuContent>
@@ -1096,7 +1101,7 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 										)}
 									</>
 								)}
-								{isTessEmployee && (
+								{isTessEmployee && !profile?.punchout && (
 									<button
 										type="button"
 										onClick={() => {
@@ -1113,20 +1118,22 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 									</button>
 								)}
 
-								{/* Logg ut */}
-								<button
-									type="button"
-									onClick={() => {
-										handleLogout();
-										setIsMobileProfileOpen(false);
-									}}
-									className="flex min-h-[53px] w-full items-center justify-between border-t border-[#c1c4c2] px-4 text-left text-sm text-red-700">
-									<span className="flex items-center gap-2">
-										<LogOut className="h-4 w-4" />
-										Logg ut
-									</span>
-									<ChevronRight className="h-4 w-4 shrink-0 text-red-700" />
-								</button>
+								{/* Logg ut (hidden in PunchOut, 4698) */}
+								{!profile?.punchout && (
+									<button
+										type="button"
+										onClick={() => {
+											handleLogout();
+											setIsMobileProfileOpen(false);
+										}}
+										className="flex min-h-[53px] w-full items-center justify-between border-t border-[#c1c4c2] px-4 text-left text-sm text-red-700">
+										<span className="flex items-center gap-2">
+											<LogOut className="h-4 w-4" />
+											Logg ut
+										</span>
+										<ChevronRight className="h-4 w-4 shrink-0 text-red-700" />
+									</button>
+								)}
 							</nav>
 						)}
 					</div>
