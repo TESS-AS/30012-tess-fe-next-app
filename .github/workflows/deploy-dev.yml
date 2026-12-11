@@ -1,3 +1,11 @@
+# Builds the dev Docker image and restarts the dev App Service.
+# Replaces the local ./build-dev.sh loop. Auth is OIDC against the
+# github-tess-fe-dev-deploy SP — no stored secrets.
+#
+# Only fires on pushes to `development`. Main is the default branch for
+# Azure Boards state-transition purposes; production releases merge
+# development -> main.
+
 name: Deploy to dev
 
 on:
