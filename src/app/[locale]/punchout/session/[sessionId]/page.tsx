@@ -10,6 +10,7 @@ import {
 } from "@/hooks/usePunchoutProfile";
 import { useCategories } from "@/lib/CategoriesProvider";
 import {
+	clearPunchoutS1,
 	extractS1FromUnknownPayload,
 	rememberPunchoutS1,
 } from "@/lib/equinor-s1-storage";
@@ -51,6 +52,8 @@ export default function PunchoutSessionPage() {
 				}
 
 				localStorage.removeItem("hosesAndEquipments_page");
+				// New session: drop the plant remembered from the previous one (4697).
+				clearPunchoutS1();
 
 				clearPunchoutProfile();
 				queryClient.invalidateQueries({
