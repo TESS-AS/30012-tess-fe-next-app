@@ -1,5 +1,9 @@
 "use client";
 
+// 4648: moved under the (help) group so it shares the Hjelp og vilkår sidebar.
+// Content is unchanged (existing i18n "Kjopsbetingelser" + InfoPage), so the
+// approved e-handel terms text is preserved rather than replaced by the
+// terms template.
 import { InfoPage } from "@/components/info-page";
 import { useTranslations } from "next-intl";
 

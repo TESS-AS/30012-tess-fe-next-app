@@ -481,9 +481,7 @@ export function ProductInfo({
 													<>
 														Dette produktet er ikke på lager.{" "}
 														<a
-															href="https://www.tess.no/kontakt-oss"
-															target="_blank"
-															rel="noopener noreferrer"
+															href="/kontakt-oss"
 															className="text-[#009640] underline hover:text-[#005522]">
 															Kontakt oss
 														</a>{" "}
@@ -493,9 +491,7 @@ export function ProductInfo({
 													<>
 														This product is out of stock.{" "}
 														<a
-															href="https://www.tess.no/kontakt-oss"
-															target="_blank"
-															rel="noopener noreferrer"
+															href="/kontakt-oss"
 															className="text-[#009640] underline hover:text-[#005522]">
 															Contact us
 														</a>{" "}

@@ -1,19 +1,20 @@
 "use client";
-import { Facebook, Instagram, Linkedin, Mail, Phone } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { ExternalLink, Linkedin, Mail, Phone } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
-const footerLinks = {
+type FooterLinkItem = { label: string; href: string; external?: boolean };
+
+const footerLinks: Record<string, FooterLinkItem[]> = {
+	// 4648: footer pages now live inside Tessix.
 	hjelp: [
-		{ label: "Kontakt oss", href: "https://www.tess.no/kontakt-oss" },
-		/*{ label: "Vanlige spørsmål", href: "/faq" },*/
-		{
-			label: "Kjøpsbetingelser(e-handel)",
-			href: "https://www.tess.no/contentassets/4aa7934af5954974ac3a623fbe7faa61/salgsvilkar-for-varer.pdf",
-		},
+		{ label: "Kontakt oss", href: "/kontakt-oss" },
+		{ label: "Vanlige spørsmål", href: "/faq" },
+		{ label: "Kjøpsbetingelser(e-handel)", href: "/kjopsbetingelser" },
 		{
 			label: "Slangehåndbok",
 			href: "https://viewer.ipaper.io/tess-as/slangehaandbok-2025-2026/",
+			external: true,
 		},
 		{
 			label: "Salgs- og leveringsbetingelser",
@@ -21,22 +22,53 @@ const footerLinks = {
 		},
 		{ label: "Personvernerklæring", href: "/personvern" },
 	],
+	// 4648: service links open tess.no in a new tab with a clear external icon
+	// (one solution for all four – see ticket).
 	tjenester: [
-		{ label: "Slangekontroll THM", href: "https://www.tess.no/thm" },
+		{ label: "Slangekontroll THM", href: "https://www.tess.no/thm", external: true },
 		{
 			label: "Integrerte forsyningsløsninger",
 			href: "https://www.tess.no/forsyningslosninger",
+			external: true,
 		},
-		{ label: "Mobilservice", href: "https://www.tess.no/mobilservice" },
-		{ label: "Slangevakt 02018", href: "https://www.tess.no/slangevakt" },
+		{ label: "Mobilservice", href: "https://www.tess.no/mobilservice", external: true },
+		{ label: "Slangevakt 02018", href: "https://www.tess.no/slangevakt", external: true },
 	],
 	detteErTess: [
-		{ label: "Om oss", href: "https://www.tess.no/om-oss" },
-		{ label: "Bærekraft", href: "https://www.tess.no/barekraft" },
-		{ label: "Sertifiseringer", href: "https://www.tess.no/sertifiseringer" },
-		{ label: "Jobb og karriere", href: "https://www.tess.no/karriere" },
+		{ label: "Om oss", href: "https://www.tess.no/om-oss", external: true },
+		{ label: "Bærekraft", href: "https://www.tess.no/barekraft", external: true },
+		{
+			label: "Sertifiseringer",
+			href: "https://www.tess.no/sertifiseringer",
+			external: true,
+		},
+		{ label: "Jobb og karriere", href: "https://www.tess.no/karriere", external: true },
 	],
 };
+
+function FooterLink({ link }: { link: FooterLinkItem }) {
+	const className =
+		"inline-flex items-center gap-1.5 text-base font-light text-[#C1C4C2] transition-colors hover:text-white";
+	if (link.external) {
+		return (
+			<a
+				href={link.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				className={className}>
+				{link.label}
+				<ExternalLink className="h-3.5 w-3.5" />
+			</a>
+		);
+	}
+	return (
+		<Link
+			href={link.href}
+			className={className}>
+			{link.label}
+		</Link>
+	);
+}
 
 const socialLinks = [
 	{
@@ -122,11 +154,7 @@ export function Footer() {
 						<ul className="space-y-3">
 							{footerLinks.hjelp.map((link) => (
 								<li key={link.href}>
-									<Link
-										href={link.href}
-										className="text-base font-light text-[#C1C4C2] transition-colors hover:text-white">
-										{link.label}
-									</Link>
+									<FooterLink link={link} />
 								</li>
 							))}
 						</ul>
@@ -140,11 +168,7 @@ export function Footer() {
 						<ul className="space-y-3">
 							{footerLinks.tjenester.map((link) => (
 								<li key={link.href}>
-									<Link
-										href={link.href}
-										className="text-base font-light text-[#C1C4C2] transition-colors hover:text-white">
-										{link.label}
-									</Link>
+									<FooterLink link={link} />
 								</li>
 							))}
 						</ul>
@@ -158,11 +182,7 @@ export function Footer() {
 						<ul className="space-y-3">
 							{footerLinks.detteErTess.map((link) => (
 								<li key={link.href}>
-									<Link
-										href={link.href}
-										className="text-base font-light text-gray-300 transition-colors hover:text-white">
-										{link.label}
-									</Link>
+									<FooterLink link={link} />
 								</li>
 							))}
 						</ul>
