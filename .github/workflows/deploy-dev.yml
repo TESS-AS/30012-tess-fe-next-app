@@ -64,3 +64,47 @@ jobs:
 
       - name: Restart dev App Service
         run: az webapp restart --name ${{ env.WEBAPP_NAME }} --resource-group ${{ env.RESOURCE_GROUP }}
+
+      # Only reached when build + push + restart all succeed — gating by
+      # job-step order so a failing build never advances a ticket.
+      # Parses AB# refs from the squash-merge commit message (the repo
+      # squashes PR title into the commit title and commit bodies into
+      # the commit body, so AB# refs in either land in head_commit.message).
+      - name: Transition Azure Boards tickets to Committed
+        env:
+          AZDO_ORG: https://dev.azure.com/tess-no
+          AZDO_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -eu
+          if [ -z "${AZDO_PAT:-}" ]; then
+            echo "::error::AZURE_DEVOPS_PAT secret not set"
+            exit 1
+          fi
+          ids=$(printf '%s' "$COMMIT_MESSAGE" \
+            | grep -oE 'AB#[0-9]+' \
+            | sed 's/AB#//' \
+            | sort -u \
+            | tr '\n' ' ' \
+            | sed 's/ *$//')
+          if [ -z "$ids" ]; then
+            echo "::notice::No AB# references in commit message — nothing to transition"
+            exit 0
+          fi
+          echo "Found work item IDs: $ids"
+          for id in $ids; do
+            echo "→ Transitioning AB#$id → Committed"
+            response=$(curl -sS -w '\n%{http_code}' \
+              -X PATCH "$AZDO_ORG/_apis/wit/workitems/${id}?api-version=7.1-preview.3" \
+              -u ":${AZDO_PAT}" \
+              -H "Content-Type: application/json-patch+json" \
+              -d '[{"op":"add","path":"/fields/System.State","value":"Committed"}]')
+            body=$(echo "$response" | sed '$d')
+            status=$(echo "$response" | tail -n1)
+            if [ "$status" != "200" ]; then
+              echo "::error::Failed to update AB#$id (HTTP $status): $body"
+              exit 1
+            fi
+            new_state=$(echo "$body" | python3 -c "import json,sys; print(json.load(sys.stdin).get('fields',{}).get('System.State','?'))")
+            echo "  AB#$id now in state: $new_state"
+          done
