@@ -8,10 +8,10 @@ import Header from "@/components/layouts/Header/Header";
 import { ScrollRestoreOnRoute } from "@/components/navigation/scroll-restore-on-route";
 import { OnboardingModal } from "@/components/ui/dialogs/onboarding-modal";
 import { UserStateBanner } from "@/components/user-state-banner";
+import { SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER } from "@/constants/checkout";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { isTessEmployeeEmail } from "@/lib/user";
 import { cn } from "@/lib/utils";
-import { SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER } from "@/constants/checkout";
 import { useNavMenuStore } from "@/stores/useNavMenuStore";
 import { usePathname, useRouter } from "next/navigation";
 
