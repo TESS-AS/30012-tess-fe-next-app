@@ -1768,5 +1768,217 @@
 		"customerAccessLabel": "Kundetilgang:",
 		"tessCompanyLabel": "TESS firma:",
 		"catalogLabel": "Kundekatalog:"
+	},
+	"ThmTerms": {
+		"titles": {
+			"workOrderHoses": {
+				"label": "Slanger i survey-arbeidsordre:"
+			}
+		},
+		"posId": {
+			"label": "POS-ID"
+		},
+		"s2": {
+			"label": "S2"
+		},
+		"status": {
+			"label": "Status"
+		},
+		"uploaded": {
+			"label": "Lastet opp"
+		},
+		"synced": {
+			"label": "Synkronisert"
+		},
+		"bildestatus": {
+			"label": "Bildestatus"
+		},
+		"hoseStd": {
+			"label": "Slangestandard"
+		},
+		"hoseDim": {
+			"label": "Slangedimensjon"
+		},
+		"itemDescription": {
+			"label": "Varebeskrivelse"
+		},
+		"s1Code": {
+			"label": "S1-kode"
+		},
+		"s1Name": {
+			"label": "S1-navn"
+		},
+		"s2Code": {
+			"label": "S2-kode"
+		},
+		"s2Name": {
+			"label": "S2-navn"
+		},
+		"equipmentSubunit": {
+			"label": "Utstyr, underenhet"
+		},
+		"customerEq": {
+			"label": "Kundens utstyr"
+		},
+		"customerNumber": {
+			"label": "Kundenr.",
+			"help": "Kundenummeret hos TESS."
+		},
+		"numberOfHoses": {
+			"label": "Antall slanger"
+		},
+		"genericHoseTypeName": {
+			"label": "Generisk slangetype"
+		},
+		"generalCommentPtc": {
+			"label": "Generell kommentar"
+		},
+		"originalHoseComment": {
+			"label": "Opprinnelig slangekommentar"
+		},
+		"outerCover": {
+			"label": "Ytterkappe"
+		},
+		"gs1": {
+			"label": "GS1"
+		},
+		"hoselengthMm": {
+			"label": "Slangelengde (mm)",
+			"help": "Slangens lengde i millimeter."
+		},
+		"wpBar": {
+			"label": "Arbeidstrykk (bar)",
+			"help": "Slangens maksimale arbeidstrykk, i bar."
+		},
+		"hoseDimensionName": {
+			"label": "Dimensjonsnavn"
+		},
+		"hoseOtherInfo": {
+			"label": "Annen slangeinfo"
+		},
+		"pinPricked": {
+			"label": "Perforert ytterkappe"
+		},
+		"hoseMediumTemperature": {
+			"label": "Mediumtemperatur"
+		},
+		"hoseFunction": {
+			"label": "Slangefunksjon"
+		},
+		"registrationComment": {
+			"label": "Registreringskommentar"
+		},
+		"drawingNumber": {
+			"label": "Tegningsnr."
+		},
+		"posNumber": {
+			"label": "Pos.nr."
+		},
+		"artNumber": {
+			"label": "Art.nr."
+		},
+		"customerArtNumber": {
+			"label": "Kundens art.nr."
+		},
+		"criticalityName": {
+			"label": "Kritikalitet"
+		},
+		"pollutionExposure": {
+			"label": "Forurensningseksponering"
+		},
+		"uxExposure": {
+			"label": "UX-eksponering"
+		},
+		"inspectedDate": {
+			"label": "Inspisert dato",
+			"help": "Datoen slangen sist ble inspisert."
+		},
+		"inspector": {
+			"label": "Inspektør",
+			"help": "Personen som inspiserte slangen."
+		},
+		"hoseCondition": {
+			"label": "Slangetilstand"
+		},
+		"approved": {
+			"label": "Godkjent"
+		},
+		"replacementComplexity": {
+			"label": "Kompleksitet ved utskifting"
+		},
+		"typeFittingEnd1": {
+			"label": "Koblingstype ende 1"
+		},
+		"genericDimensionEnd1": {
+			"label": "Generisk dim. ende 1"
+		},
+		"genderEnd1": {
+			"label": "Kjønn ende 1"
+		},
+		"angleEnd1": {
+			"label": "Vinkel ende 1"
+		},
+		"materialQualityEnd1": {
+			"label": "Materiale ende 1"
+		},
+		"typeSubCategoryEnd1": {
+			"label": "Underkategori ende 1"
+		},
+		"typeFittingEnd2": {
+			"label": "Koblingstype ende 2"
+		},
+		"genericDimensionEnd2": {
+			"label": "Generisk dim. ende 2"
+		},
+		"genderEnd2": {
+			"label": "Kjønn ende 2"
+		},
+		"angleEnd2": {
+			"label": "Vinkel ende 2"
+		},
+		"materialQualityEnd2": {
+			"label": "Materiale ende 2"
+		},
+		"typeSubCategoryEnd2": {
+			"label": "Underkategori ende 2"
+		},
+		"ptcWorkOrderNumber": {
+			"label": "PTC arbeidsordrenr."
+		},
+		"statusId": {
+			"label": "Status-ID"
+		},
+		"workOrderNumber": {
+			"label": "Arbeidsordre"
+		},
+		"listView": {
+			"label": "Slangeliste i AO"
+		},
+		"dashboard": {
+			"label": "Dashbord"
+		},
+		"description": {
+			"label": "Beskrivelse"
+		},
+		"customerName": {
+			"label": "Kunde"
+		},
+		"s1PlantVesselUnit": {
+			"label": "S1 anlegg, fartøy, enhet",
+			"help": "Anlegget, fartøyet eller enheten arbeidsordren gjelder (nivå S1)."
+		},
+		"dateCreated": {
+			"label": "Opprettet"
+		},
+		"numberOfIds": {
+			"label": "Antall ID-er",
+			"help": "Antall slange-ID-er registrert på arbeidsordren."
+		},
+		"createdBy": {
+			"label": "Opprettet av"
+		},
+		"assignedTo": {
+			"label": "Tildelt"
+		}
 	}
 }

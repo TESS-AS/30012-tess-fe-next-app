@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 
+import { ThmTermHeader } from "@/components/thm/thm-term";
 import { type Column, DataTable } from "@/components/ui/data-table";
 import { useRouter } from "@/i18n/navigation";
 import { recordVisit } from "@/lib/thm-recently-visited-storage";
@@ -85,13 +86,13 @@ export function ThmProjectsTable({
 	const columns: Column<ThmWorkOrderRow>[] = [
 		{
 			key: "workOrderNumber",
-			header: "Work Order",
+			header: <ThmTermHeader term="workOrderNumber" fallback="Work Order" />,
 			cell: (row) => row.workOrderNumber,
 			sortable: true,
 		},
 		{
 			key: "listView",
-			header: "Hose list in WO",
+			header: <ThmTermHeader term="listView" fallback="Hose list in WO" />,
 			cell: (row) => (
 				<button
 					type="button"
@@ -107,7 +108,7 @@ export function ThmProjectsTable({
 		},
 		{
 			key: "dashboard",
-			header: "Dashboard",
+			header: <ThmTermHeader term="dashboard" fallback="Dashboard" />,
 			cell: (row) => (
 				<button
 					type="button"
@@ -123,54 +124,54 @@ export function ThmProjectsTable({
 		},
 		{
 			key: "description",
-			header: "Description",
+			header: <ThmTermHeader term="description" fallback="Description" />,
 			cell: (row) => row.description || "—",
 			sortable: true,
 		},
 		{
 			key: "customerNumber",
-			header: "Customer no.",
+			header: <ThmTermHeader term="customerNumber" fallback="Customer no." />,
 			cell: (row) => row.customerNumber || "—",
 			sortable: true,
 		},
 		{
 			key: "customerName",
-			header: "Customer",
+			header: <ThmTermHeader term="customerName" fallback="Customer" />,
 			cell: (row) => row.customerName || "—",
 			sortable: true,
 		},
 		{
 			key: "s1PlantVesselUnit",
-			header: "S1 Plant, Vessel, Unit",
+			header: <ThmTermHeader term="s1PlantVesselUnit" fallback="S1 Plant, Vessel, Unit" />,
 			cell: (row) => row.s1PlantVesselUnit || "—",
 			sortable: true,
 		},
 		{
 			key: "dateCreated",
-			header: "Date created",
+			header: <ThmTermHeader term="dateCreated" fallback="Date created" />,
 			cell: (row) => row.dateCreated || "—",
 			sortable: true,
 		},
 		{
 			key: "numberOfIds",
-			header: "No of IDs",
+			header: <ThmTermHeader term="numberOfIds" fallback="No of IDs" />,
 			cell: (row) => row.numberOfIds.toLocaleString(),
 			sortable: true,
 		},
 		{
 			key: "createdBy",
-			header: "Created by",
+			header: <ThmTermHeader term="createdBy" fallback="Created by" />,
 			cell: (row) => row.createdBy || "—",
 		},
 		{
 			key: "assignedTo",
-			header: "Assigned to",
+			header: <ThmTermHeader term="assignedTo" fallback="Assigned to" />,
 			cell: (row) => row.assignedTo || "—",
 			sortable: true,
 		},
 		{
 			key: "status",
-			header: "Status",
+			header: <ThmTermHeader term="status" fallback="Status" />,
 			cell: (row) => <StatusBadge status={row.status} />,
 			sortable: true,
 		},
