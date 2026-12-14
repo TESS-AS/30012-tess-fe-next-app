@@ -1766,5 +1766,217 @@
 		"customerAccessLabel": "Customer access:",
 		"tessCompanyLabel": "TESS company:",
 		"catalogLabel": "Customer catalog:"
+	},
+	"ThmTerms": {
+		"titles": {
+			"workOrderHoses": {
+				"label": "Hoses in Survey Workorder:"
+			}
+		},
+		"posId": {
+			"label": "POS ID"
+		},
+		"s2": {
+			"label": "S2"
+		},
+		"status": {
+			"label": "Status"
+		},
+		"uploaded": {
+			"label": "Uploaded"
+		},
+		"synced": {
+			"label": "Synced"
+		},
+		"bildestatus": {
+			"label": "Bildestatus"
+		},
+		"hoseStd": {
+			"label": "Hose Std"
+		},
+		"hoseDim": {
+			"label": "Hose Dim"
+		},
+		"itemDescription": {
+			"label": "Item description"
+		},
+		"s1Code": {
+			"label": "S1 Code"
+		},
+		"s1Name": {
+			"label": "S1 Name"
+		},
+		"s2Code": {
+			"label": "S2 Code"
+		},
+		"s2Name": {
+			"label": "S2 Name"
+		},
+		"equipmentSubunit": {
+			"label": "Equipment subunit"
+		},
+		"customerEq": {
+			"label": "Customer eq"
+		},
+		"customerNumber": {
+			"label": "Customer no.",
+			"help": "The customer number at TESS."
+		},
+		"numberOfHoses": {
+			"label": "No of hoses"
+		},
+		"genericHoseTypeName": {
+			"label": "Generic hose type"
+		},
+		"generalCommentPtc": {
+			"label": "General comment"
+		},
+		"originalHoseComment": {
+			"label": "Original hose comment"
+		},
+		"outerCover": {
+			"label": "Outer cover"
+		},
+		"gs1": {
+			"label": "GS1"
+		},
+		"hoselengthMm": {
+			"label": "Hose length (mm)",
+			"help": "Length of the hose in millimetres."
+		},
+		"wpBar": {
+			"label": "WP (bar)",
+			"help": "Maximum working pressure of the hose, in bar."
+		},
+		"hoseDimensionName": {
+			"label": "Hose dimension"
+		},
+		"hoseOtherInfo": {
+			"label": "Hose other info"
+		},
+		"pinPricked": {
+			"label": "Pin pricked"
+		},
+		"hoseMediumTemperature": {
+			"label": "Hose medium temp"
+		},
+		"hoseFunction": {
+			"label": "Hose function"
+		},
+		"registrationComment": {
+			"label": "Registration comment"
+		},
+		"drawingNumber": {
+			"label": "Drawing no."
+		},
+		"posNumber": {
+			"label": "Pos no."
+		},
+		"artNumber": {
+			"label": "Art no."
+		},
+		"customerArtNumber": {
+			"label": "Customer art no."
+		},
+		"criticalityName": {
+			"label": "Criticality"
+		},
+		"pollutionExposure": {
+			"label": "Pollution exposure"
+		},
+		"uxExposure": {
+			"label": "UX exposure"
+		},
+		"inspectedDate": {
+			"label": "Inspected date",
+			"help": "Date the hose was last inspected."
+		},
+		"inspector": {
+			"label": "Inspector",
+			"help": "Person who inspected the hose."
+		},
+		"hoseCondition": {
+			"label": "Hose condition"
+		},
+		"approved": {
+			"label": "Approved"
+		},
+		"replacementComplexity": {
+			"label": "Replacement complexity"
+		},
+		"typeFittingEnd1": {
+			"label": "Type fitting end 1"
+		},
+		"genericDimensionEnd1": {
+			"label": "Generic dim end 1"
+		},
+		"genderEnd1": {
+			"label": "Gender end 1"
+		},
+		"angleEnd1": {
+			"label": "Angle end 1"
+		},
+		"materialQualityEnd1": {
+			"label": "Material end 1"
+		},
+		"typeSubCategoryEnd1": {
+			"label": "Sub category end 1"
+		},
+		"typeFittingEnd2": {
+			"label": "Type fitting end 2"
+		},
+		"genericDimensionEnd2": {
+			"label": "Generic dim end 2"
+		},
+		"genderEnd2": {
+			"label": "Gender end 2"
+		},
+		"angleEnd2": {
+			"label": "Angle end 2"
+		},
+		"materialQualityEnd2": {
+			"label": "Material end 2"
+		},
+		"typeSubCategoryEnd2": {
+			"label": "Sub category end 2"
+		},
+		"ptcWorkOrderNumber": {
+			"label": "PTC work order no."
+		},
+		"statusId": {
+			"label": "Status ID"
+		},
+		"workOrderNumber": {
+			"label": "Work Order"
+		},
+		"listView": {
+			"label": "Hose list in WO"
+		},
+		"dashboard": {
+			"label": "Dashboard"
+		},
+		"description": {
+			"label": "Description"
+		},
+		"customerName": {
+			"label": "Customer"
+		},
+		"s1PlantVesselUnit": {
+			"label": "S1 Plant, Vessel, Unit",
+			"help": "The plant, vessel or unit the work order applies to (S1 level)."
+		},
+		"dateCreated": {
+			"label": "Date created"
+		},
+		"numberOfIds": {
+			"label": "No of IDs",
+			"help": "Number of hose IDs registered on the work order."
+		},
+		"createdBy": {
+			"label": "Created by"
+		},
+		"assignedTo": {
+			"label": "Assigned to"
+		}
 	}
 }

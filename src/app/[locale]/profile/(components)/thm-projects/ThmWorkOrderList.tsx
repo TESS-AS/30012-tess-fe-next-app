@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { ThmTermHeader, useThmTermLabel } from "@/components/thm/thm-term";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -45,7 +46,6 @@ import {
 	Download,
 	Filter,
 	Image as ImageIcon,
-	Info,
 	Search,
 	SlidersHorizontal,
 } from "lucide-react";
@@ -307,11 +307,14 @@ function BildestatusCell({
 	);
 }
 
-function ColumnHeader({ label }: { label: string }) {
+function ColumnHeader({ term, label }: { term: string; label: string }) {
 	return (
 		<div className="flex items-center gap-1 text-sm font-semibold text-[#0F1912]">
-			<span>{label}</span>
-			<Info className="h-3.5 w-3.5 text-[#8A8F8C]" />
+			{/* 2576: localized name + help text from ThmTerms */}
+			<ThmTermHeader
+				term={term}
+				fallback={label}
+			/>
 			<span className="ml-1 flex flex-col text-[#8A8F8C]">
 				<ChevronDown className="h-3 w-3 -rotate-180" />
 				<ChevronDown className="-mt-1 h-3 w-3" />
@@ -566,9 +569,12 @@ function zipStore(files: Array<{ name: string; data: Uint8Array }>) {
 	end.setUint32(12, centralSize, true);
 	end.setUint32(16, offset, true);
 
-	return new Blob([...locals, ...central, new Uint8Array(end.buffer)], {
-		type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-	});
+	return new Blob(
+		[...locals, ...central, new Uint8Array(end.buffer)] as BlobPart[],
+		{
+			type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+		},
+	);
 }
 
 function inlineCell(ref: string, value: string) {
@@ -678,6 +684,12 @@ export function ThmWorkOrderList({
 	const router = useRouter();
 	const [search, setSearch] = useState("");
 	const [debouncedSearch, setDebouncedSearch] = useState("");
+	const termLabel = useThmTermLabel();
+	// 2576: same names in the table, the "Customize columns" modal and Excel export
+	const localizedColumns = useMemo(
+		() => COLUMNS.map((c) => ({ ...c, label: termLabel(c.key, c.label) })),
+		[termLabel],
+	);
 	const [page, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(25);
 	const [customizeOpen, setCustomizeOpen] = useState(false);
@@ -800,7 +812,8 @@ export function ThmWorkOrderList({
 			}
 			const columns = visibleColumns.map((key) => ({
 				key,
-				label: COLUMNS.find((column) => column.key === key)?.label ?? key,
+				label:
+					localizedColumns.find((column) => column.key === key)?.label ?? key,
 			}));
 			downloadWorkOrderExcel(
 				`work-order-${workOrderNumber}.xlsx`,
@@ -884,13 +897,16 @@ export function ThmWorkOrderList({
 		}
 	};
 
-	const columnLookup = new Map(COLUMNS.map((c) => [c.key, c]));
-
 	return (
 		<div className="space-y-6">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<h1 className="text-2xl font-semibold text-[#0F1912]">
-					<span className="font-semibold">Hoses in Survey Workorder:</span>{" "}
+					<span className="font-semibold">
+						<ThmTermHeader
+							term="titles.workOrderHoses"
+							fallback="Hoses in Survey Workorder:"
+						/>
+					</span>{" "}
 					<span className="font-normal">{title}</span>
 				</h1>
 				<Button
@@ -968,7 +984,10 @@ export function ThmWorkOrderList({
 								<th
 									key={key}
 									className="px-4 py-3 text-left">
-									<ColumnHeader label={columnLookup.get(key)?.label ?? key} />
+									<ColumnHeader
+										term={key}
+										label={COLUMNS.find((c) => c.key === key)?.label ?? key}
+									/>
 								</th>
 							))}
 						</tr>
@@ -1036,7 +1055,7 @@ export function ThmWorkOrderList({
 			<ThmCustomizeColumnsModal<ColumnKey>
 				open={customizeOpen}
 				onOpenChange={setCustomizeOpen}
-				columns={COLUMNS}
+				columns={localizedColumns}
 				value={prefs}
 				defaults={DEFAULT_PREFS}
 				viewName={currentViewName}
