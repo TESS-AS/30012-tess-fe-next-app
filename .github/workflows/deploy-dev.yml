@@ -82,14 +82,19 @@ jobs:
             echo "::error::AZURE_DEVOPS_PAT secret not set"
             exit 1
           fi
+          # Accept both AB#1234 (Microsoft's canonical format, works with
+          # the Marketplace bidirectional UI linking) AND #AB1234 (common
+          # typo — hash before AB). The Marketplace integration only
+          # recognises AB#, so #AB-style PRs still miss the UI panel link;
+          # at least the state transition fires so tickets don't get stuck.
           ids=$(printf '%s' "$COMMIT_MESSAGE" \
-            | grep -oE 'AB#[0-9]+' \
-            | sed 's/AB#//' \
+            | grep -oE '(AB#|#AB)[0-9]+' \
+            | sed -E 's/^(AB#|#AB)//' \
             | sort -u \
             | tr '\n' ' ' \
             | sed 's/ *$//')
           if [ -z "$ids" ]; then
-            echo "::notice::No AB# references in commit message — nothing to transition"
+            echo "::notice::No AB#<n> or #AB<n> references in commit message — nothing to transition"
             exit 0
           fi
           echo "Found work item IDs: $ids"

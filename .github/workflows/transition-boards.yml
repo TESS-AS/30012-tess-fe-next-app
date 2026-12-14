@@ -39,15 +39,19 @@ jobs:
       - name: Parse AB# references from PR title + body
         id: parse
         run: |
+          # Accept both AB#1234 (canonical, works with Marketplace UI
+          # linking) and #AB1234 (common typo — hash before AB). The
+          # Marketplace integration only recognises AB#, so #AB-style PRs
+          # miss the UI link but at least the state transition fires.
           ids=$(printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" \
-            | grep -oE 'AB#[0-9]+' \
-            | sed 's/AB#//' \
+            | grep -oE '(AB#|#AB)[0-9]+' \
+            | sed -E 's/^(AB#|#AB)//' \
             | sort -u \
             | tr '\n' ' ' \
             | sed 's/ *$//')
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           if [ -z "$ids" ]; then
-            echo "::notice::No AB# references found in PR title or body — nothing to transition"
+            echo "::notice::No AB#<n> or #AB<n> references found in PR title or body — nothing to transition"
           else
             echo "Found work item IDs: $ids"
           fi
