@@ -10,17 +10,56 @@ import {
 	Font,
 } from "@react-pdf/renderer";
 
-import { formatNorwegianCurrency } from "./formatCurrency";
+// No automatic hyphenation: "Innvendig diam-eter" in a column title is
+// harder to read than a word on its own line.
+Font.registerHyphenationCallback((word) => [word]);
+
+/**
+ * Produktdatablad v2 (DevOps 4839): one A4 page per product family with all
+ * variants in one table, the selected variant highlighted, Norwegian
+ * formatting and no prices. Values arrive formatted from the caller
+ * (see lib/attribute-display.ts).
+ */
+
+export interface PdfRow {
+	name: string;
+	value: string;
+}
+
+export interface PdfGroup {
+	title: string;
+	rows: PdfRow[];
+}
+
+export interface PdfVariantTable {
+	columns: Array<{ id: string; label: string; unit: string | null }>;
+	rows: Array<{ itemNumber: string; values: Record<string, string> }>;
+}
 
 interface ProductPdfData {
 	name: string;
 	itemNumber: string;
+	itemName?: string;
 	gtin: string | null;
 	imageUrl?: string;
+	categoryTrail?: string[];
+	shortDescription?: string;
 	application?: string;
 	notes?: string;
-	specifications: Array<{ name: string; value: string }>;
-	variants: Array<{
+	/** Standard and approvals, shown as badges under the description. */
+	badges?: string[];
+	/** Up to 4 large figures. Stays empty until attribute roles exist (4837). */
+	keyFigures?: PdfRow[];
+	/** Konstruksjon, Dimensjoner, Spesifikasjoner, Merking, Logistikk … */
+	groups?: PdfGroup[];
+	variantTable?: PdfVariantTable;
+	/** Data URL of a QR code that opens the product page (optional). */
+	qrDataUrl?: string;
+	productUrl?: string;
+	/** Kept for older callers: shown as one "Spesifikasjoner" group. */
+	specifications?: PdfRow[];
+	/** Kept for older callers. Prices are never printed (4839). */
+	variants?: Array<{
 		itemNumber: string;
 		attributes?: Record<string, string>;
 		price?: number;
@@ -30,348 +69,362 @@ interface ProductPdfData {
 	locale: string;
 }
 
-// Helper function to shorten attribute names for PDF headers
-const shortenAttributeName = (name: string, maxLength: number = 10): string => {
-	if (!name) return "";
-	if (name.length <= maxLength) return name;
-
-	// Common abbreviations (both Norwegian and English)
-	const abbreviations: Record<string, string> = {
-		// English
-		diameter: "Dia",
-		length: "Len",
-		width: "Wid",
-		height: "Hgt",
-		weight: "Wgt",
-		color: "Col",
-		material: "Mat",
-		size: "Sz",
-		thickness: "Thk",
-		pressure: "Pres",
-		temperature: "Temp",
-		standard: "Std",
-		certification: "Cert",
-		content: "Cont",
-		unit: "Unt",
-		number: "No",
-		code: "Cd",
-		type: "Typ",
-		// Norwegian
-		lengde: "Len",
-		bredde: "Brd",
-		høyde: "Høy",
-		vekt: "Vkt",
-		farge: "Frg",
-		materiale: "Mat",
-		størrelse: "Stør",
-		tykkelse: "Tyk",
-		trykk: "Tryk",
-		temperatur: "Temp",
-		sertifisering: "Cert",
-		innhold: "Innh",
-		enhet: "Enh",
-		nummer: "Nr",
-		kode: "Kd",
-	};
-
-	// Check if the name contains any of these words
-	const lowerName = name.toLowerCase();
-	for (const [key, abbrev] of Object.entries(abbreviations)) {
-		if (lowerName.includes(key)) {
-			const shortened = name.replace(new RegExp(key, "gi"), abbrev);
-			// If still too long, truncate
-			if (shortened.length <= maxLength) return shortened;
-		}
-	}
-
-	// If no abbreviation found or still too long, truncate intelligently
-	// Try to keep important parts (first word, numbers, etc.)
-	const words = name.split(/\s+/);
-	if (words.length > 1) {
-		// Take first word and abbreviate rest
-		const firstWord = words[0];
-		if (firstWord.length <= maxLength - 2) {
-			return firstWord.substring(0, maxLength - 2) + "..";
-		}
-	}
-
-	// Final fallback: truncate and add ellipsis
-	return name.substring(0, maxLength - 1) + ".";
-};
+const GREEN = "#174B34";
+const MUTED = "#5A615D";
+const LINE = "#DEE2DF";
+const TINT = "#EEF3EF";
 
 const styles = StyleSheet.create({
 	page: {
-		padding: 40,
-		fontSize: 11,
+		paddingTop: 70,
+		paddingBottom: 80,
+		paddingHorizontal: 36,
+		fontSize: 9,
 		fontFamily: "Helvetica",
-		color: "#000000",
-		backgroundColor: "#ffffff",
+		color: "#1B211D",
 	},
 	header: {
-		flexDirection: "row",
-		marginBottom: 20,
-		gap: 20,
-		alignItems: "center",
-	},
-	productImage: {
-		width: 150,
-		height: 150,
-		objectFit: "contain",
-		marginTop: 0,
-	},
-	productInfo: {
-		flex: 1,
-	},
-	productName: {
-		fontSize: 24,
-		fontWeight: "bold",
-		marginBottom: 8,
-		color: "#000000",
-	},
-	productMeta: {
-		fontSize: 11,
-		color: "#6B7280",
-		marginBottom: 2,
-		fontWeight: 400,
-	},
-	productMetaValue: {
-		fontSize: 11,
-		color: "#000000",
-		marginBottom: 8,
-		fontWeight: "normal",
-	},
-	applicationSection: {
-		marginTop: 12,
-		marginBottom: 8,
-	},
-	applicationTitle: {
-		fontSize: 11,
-		fontWeight: "bold",
-		color: "#000000",
-		marginBottom: 4,
-	},
-	applicationText: {
-		fontSize: 11,
-		color: "#000000",
-		fontWeight: "normal",
-		lineHeight: 1.5,
-	},
-	notesSection: {
-		marginTop: 8,
-		marginBottom: 0,
-	},
-	notesTitle: {
-		fontSize: 11,
-		fontWeight: "bold",
-		color: "#000000",
-		marginBottom: 4,
-	},
-	notesText: {
-		fontSize: 11,
-		color: "#000000",
-		fontWeight: "normal",
-		lineHeight: 1.5,
-	},
-	section: {
-		marginBottom: 25,
-	},
-	sectionTitle: {
-		fontSize: 16,
-		fontWeight: 500,
-		marginBottom: 10,
-		color: "#003D1A",
-	},
-	sectionDivider: {
-		height: 1,
-		backgroundColor: "#DDDDDD",
-		marginBottom: 12,
-	},
-	specifications: {
-		marginTop: 0,
-	},
-	specRow: {
-		flexDirection: "row",
-		paddingVertical: 8,
-		borderBottomWidth: 1,
-		borderBottomColor: "#DDDDDD",
-	},
-	specRowLast: {
-		borderBottomWidth: 0,
-	},
-	specLabel: {
-		fontWeight: 400,
-		color: "#6B7280",
-		fontSize: 11,
-		flex: 1,
-		textTransform: "uppercase",
-	},
-	specValue: {
-		color: "#374151",
-		fontSize: 11,
-		fontWeight: 400,
-		textAlign: "right",
-		flex: 1,
-	},
-	tableRow: {
-		flexDirection: "row",
-		borderBottomWidth: 1,
-		borderBottomColor: "#DDDDDD",
-		paddingVertical: 8,
-		width: "100%",
-		alignItems: "flex-start",
-	},
-	tableHeader: {
-		flexDirection: "row",
-		borderBottomWidth: 1,
-		borderBottomColor: "#DDDDDD",
-		paddingVertical: 8,
-		backgroundColor: "transparent",
-		width: "100%",
-	},
-	tableCell: {
-		paddingHorizontal: 4,
-		fontSize: 10,
-		color: "#374151",
-		fontWeight: 400,
-		flex: 1,
-	},
-	tableCellPrice: {
-		paddingHorizontal: 4,
-		fontSize: 10,
-		color: "#374151",
-		fontWeight: 400,
-		flex: 1,
-		textAlign: "right",
-	},
-	tableHeaderCell: {
-		paddingHorizontal: 4,
-		fontSize: 9,
-		color: "#6B7280",
-		fontWeight: 600,
-		textTransform: "uppercase",
-		flex: 1,
-	},
-	footer: {
+		position: "absolute",
+		top: 24,
+		left: 36,
+		right: 36,
 		flexDirection: "row",
 		justifyContent: "space-between",
 		alignItems: "center",
-		marginTop: 40,
-		paddingTop: 15,
+		paddingBottom: 8,
+		borderBottomWidth: 1,
+		borderBottomColor: LINE,
+	},
+	headerLeft: { flexDirection: "row", alignItems: "center", gap: 10 },
+	logo: { width: 56 },
+	headerTitle: { fontSize: 11, fontFamily: "Helvetica-Bold", color: GREEN },
+	headerDate: { fontSize: 8, color: MUTED },
+	top: { flexDirection: "row", gap: 18, marginBottom: 14 },
+	topText: { flex: 1 },
+	trail: { fontSize: 8, color: MUTED, marginBottom: 4 },
+	name: {
+		fontSize: 18,
+		fontFamily: "Helvetica-Bold",
+		marginBottom: 4,
+		lineHeight: 1.15,
+	},
+	variantLine: { fontSize: 9.5, marginBottom: 8 },
+	variantLineStrong: { fontFamily: "Helvetica-Bold" },
+	description: { fontSize: 9.5, lineHeight: 1.45, marginBottom: 8 },
+	badges: { flexDirection: "row", flexWrap: "wrap", gap: 4 },
+	badge: {
+		fontSize: 7.5,
+		paddingVertical: 2.5,
+		paddingHorizontal: 6,
+		borderRadius: 3,
+		backgroundColor: TINT,
+		color: GREEN,
+		fontFamily: "Helvetica-Bold",
+	},
+	image: { width: 150, height: 150, objectFit: "contain" },
+	figures: {
+		flexDirection: "row",
+		gap: 8,
+		marginBottom: 14,
+	},
+	figure: {
+		flex: 1,
+		paddingVertical: 8,
+		paddingHorizontal: 10,
+		backgroundColor: TINT,
+		borderRadius: 4,
+	},
+	figureValue: { fontSize: 15, fontFamily: "Helvetica-Bold", color: GREEN },
+	figureLabel: { fontSize: 7.5, color: MUTED, marginTop: 2 },
+	groups: {
+		flexDirection: "row",
+		flexWrap: "wrap",
+		justifyContent: "space-between",
+		marginBottom: 6,
+	},
+	group: { width: "48.5%", marginBottom: 10 },
+	groupTitle: {
+		fontSize: 9.5,
+		fontFamily: "Helvetica-Bold",
+		color: GREEN,
+		marginBottom: 3,
+	},
+	row: {
+		flexDirection: "row",
+		paddingVertical: 3,
+		borderBottomWidth: 0.5,
+		borderBottomColor: LINE,
+	},
+	rowName: { flex: 1, color: MUTED },
+	rowValue: { flex: 1.3, textAlign: "right" },
+	notes: { fontSize: 8.5, color: MUTED, marginBottom: 10, lineHeight: 1.4 },
+	tableTitle: {
+		fontSize: 9.5,
+		fontFamily: "Helvetica-Bold",
+		color: GREEN,
+		marginBottom: 4,
+	},
+	tableHead: {
+		flexDirection: "row",
+		borderBottomWidth: 1,
+		borderBottomColor: GREEN,
+		paddingBottom: 3,
+	},
+	th: { flex: 1, paddingHorizontal: 3 },
+	thLabel: { fontSize: 7.5, fontFamily: "Helvetica-Bold" },
+	thUnit: { fontSize: 7, color: MUTED },
+	tr: {
+		flexDirection: "row",
+		paddingVertical: 3.5,
+		borderBottomWidth: 0.5,
+		borderBottomColor: LINE,
+	},
+	trSelected: { backgroundColor: TINT },
+	td: { flex: 1, paddingHorizontal: 3, fontSize: 8 },
+	tdNumber: { textAlign: "right" },
+	tdSelected: { fontFamily: "Helvetica-Bold" },
+	footer: {
+		position: "absolute",
+		bottom: 22,
+		left: 36,
+		right: 36,
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 12,
+		paddingTop: 8,
 		borderTopWidth: 1,
-		borderTopColor: "#DDDDDD",
+		borderTopColor: LINE,
 	},
-	timestamp: {
-		fontSize: 10,
-		color: "#000000",
-		fontWeight: "normal",
-	},
-	logo: {
-		width: 50,
-	},
+	qr: { width: 44, height: 44 },
+	footerText: { flex: 1, fontSize: 7.5, color: MUTED, lineHeight: 1.4 },
+	pageNumber: { fontSize: 7.5, color: MUTED },
 });
 
-const ProductPdfDocument = ({ data }: { data: ProductPdfData }) => {
+/** Numbers, fractions and ranges are right-aligned, per column. */
+const isNumeric = (value: string) => /^[\d\s,./+-]+$/.test(value.trim());
+
+/** Builds a table from the older `variants` + `visibleAttributeNames` shape. */
+function legacyTable(data: ProductPdfData): PdfVariantTable | undefined {
+	const variants = data.variants ?? [];
+	const names = data.visibleAttributeNames ?? [];
+	if (variants.length === 0 || names.length === 0) return undefined;
+	return {
+		columns: names.map((n) => ({ id: n, label: n, unit: null })),
+		rows: variants.map((v) => ({
+			itemNumber: v.itemNumber,
+			values: v.attributes ?? {},
+		})),
+	};
+}
+
+export const ProductPdfDocument = ({ data }: { data: ProductPdfData }) => {
 	const {
 		name,
 		itemNumber,
-		gtin,
+		itemName,
 		imageUrl,
+		categoryTrail = [],
+		shortDescription,
 		application,
 		notes,
-		specifications,
-		variants,
-		visibleAttributeNames = [],
+		badges = [],
+		keyFigures = [],
+		qrDataUrl,
 		logoUrl,
 	} = data;
 
-	const now = new Date();
-	const timestamp = now.toLocaleString("no-NO", {
+	const groups: PdfGroup[] =
+		data.groups ??
+		(data.specifications?.length
+			? [{ title: "Spesifikasjoner", rows: data.specifications }]
+			: []);
+	const table = data.variantTable ?? legacyTable(data);
+
+	// Columns where no variant has a value are left out (4839).
+	const columns = (table?.columns ?? []).filter((c) =>
+		table?.rows.some((r) => (r.values[c.id] ?? "").trim() !== ""),
+	);
+	const numericColumns = new Set(
+		columns
+			.filter((c) =>
+				table?.rows.every((r) => {
+					const v = r.values[c.id] ?? "";
+					return v === "" || isNumeric(v);
+				}),
+			)
+			.map((c) => c.id),
+	);
+
+	const date = new Date().toLocaleDateString("nb-NO", {
 		day: "2-digit",
 		month: "2-digit",
 		year: "numeric",
-		hour: "2-digit",
-		minute: "2-digit",
-		second: "2-digit",
 	});
-
-	const attributesWithData = visibleAttributeNames.filter((attrName) =>
-		variants.some(
-			(v) =>
-				v.attributes?.[attrName] &&
-				v.attributes[attrName] !== "-" &&
-				v.attributes[attrName].trim() !== "",
-		),
-	);
+	const description = shortDescription || application;
 
 	return (
-		<Document>
-			{/* First Page: Product Info and Specifications */}
+		<Document title={`Produktdatablad ${name}`}>
 			<Page
 				size="A4"
 				style={styles.page}>
-				<View style={styles.header}>
+				<View
+					style={styles.header}
+					fixed>
+					<View style={styles.headerLeft}>
+						{logoUrl && (
+							<Image
+								src={logoUrl}
+								style={styles.logo}
+							/>
+						)}
+						<Text style={styles.headerTitle}>Produktdatablad</Text>
+					</View>
+					<Text style={styles.headerDate}>{date}</Text>
+				</View>
+
+				<View style={styles.top}>
+					<View style={styles.topText}>
+						{categoryTrail.length > 0 && (
+							<Text style={styles.trail}>{categoryTrail.join("  /  ")}</Text>
+						)}
+						<Text style={styles.name}>{name}</Text>
+						<Text style={styles.variantLine}>
+							<Text style={styles.variantLineStrong}>{itemNumber}</Text>
+							{itemName ? `  ·  ${itemName}` : ""}
+						</Text>
+						{description && <Text style={styles.description}>{description}</Text>}
+						{badges.length > 0 && (
+							<View style={styles.badges}>
+								{badges.map((b) => (
+									<Text
+										key={b}
+										style={styles.badge}>
+										{b}
+									</Text>
+								))}
+							</View>
+						)}
+					</View>
 					{imageUrl && (
 						<Image
 							src={imageUrl}
-							style={styles.productImage}
+							style={styles.image}
 						/>
 					)}
-					<View style={styles.productInfo}>
-						<Text style={styles.productName}>{name}</Text>
-						<View style={{ marginBottom: 4 }}>
-							<Text style={styles.productMeta}>Varenummer:</Text>
-							<Text style={styles.productMetaValue}>{itemNumber || "-"}</Text>
-						</View>
-						<View style={{ marginBottom: 4 }}>
-							<Text style={styles.productMeta}>GTIN:</Text>
-							<Text style={styles.productMetaValue}>{gtin || "-"}</Text>
-						</View>
-						{application && (
-							<View style={styles.applicationSection}>
-								<Text style={styles.applicationTitle}>Anvendelse:</Text>
-								<Text style={styles.applicationText}>{application}</Text>
-							</View>
-						)}
-						{notes && (
-							<View style={styles.notesSection}>
-								<Text style={styles.notesTitle}>Merknader:</Text>
-								<Text style={styles.notesText}>{notes}</Text>
-							</View>
-						)}
-					</View>
 				</View>
 
-				{specifications.length > 0 && (
-					<View style={styles.section}>
-						<Text style={styles.sectionTitle}>Spesifikasjoner</Text>
-						<View style={styles.specifications}>
-							{specifications.map((spec, index) => {
-								const isLast = index === specifications.length - 1;
-								return (
-									<View
-										key={index}
-										style={
-											isLast
-												? [styles.specRow, styles.specRowLast]
-												: styles.specRow
-										}>
-										<Text style={styles.specLabel}>{spec.name}</Text>
-										<Text style={styles.specValue}>{spec.value || "-"}</Text>
-									</View>
-								);
-							})}
-						</View>
+				{keyFigures.length > 0 && (
+					<View style={styles.figures}>
+						{keyFigures.slice(0, 4).map((f) => (
+							<View
+								key={f.name}
+								style={styles.figure}>
+								<Text style={styles.figureValue}>{f.value}</Text>
+								<Text style={styles.figureLabel}>{f.name}</Text>
+							</View>
+						))}
 					</View>
 				)}
 
-				<View style={styles.footer}>
-					<Text style={styles.timestamp}>Print: {timestamp}</Text>
-					{logoUrl && (
+				{groups.length > 0 && (
+					<View style={styles.groups}>
+						{groups
+							.filter((g) => g.rows.length > 0)
+							.map((g) => (
+								<View
+									key={g.title}
+									style={styles.group}
+									wrap={false}>
+									<Text style={styles.groupTitle}>{g.title}</Text>
+									{g.rows.map((r, i) => (
+										<View
+											key={`${g.title}-${i}`}
+											style={styles.row}>
+											<Text style={styles.rowName}>{r.name}</Text>
+											<Text style={styles.rowValue}>{r.value || "–"}</Text>
+										</View>
+									))}
+								</View>
+							))}
+					</View>
+				)}
+
+				{notes ? <Text style={styles.notes}>{notes}</Text> : null}
+
+				{table && table.rows.length > 0 && columns.length > 0 && (
+					<View>
+						<Text style={styles.tableTitle}>
+							Alle dimensjoner ({table.rows.length})
+						</Text>
+						<View
+							style={styles.tableHead}
+							fixed>
+							<View style={styles.th}>
+								<Text style={styles.thLabel}>Varenr.</Text>
+							</View>
+							{columns.map((c) => (
+								<View
+									key={c.id}
+									style={
+										numericColumns.has(c.id)
+											? [styles.th, { alignItems: "flex-end" }]
+											: styles.th
+									}>
+									<Text style={styles.thLabel}>{c.label}</Text>
+									{c.unit && <Text style={styles.thUnit}>{c.unit}</Text>}
+								</View>
+							))}
+						</View>
+						{table.rows.map((r) => {
+							const selected = r.itemNumber === itemNumber;
+							return (
+								<View
+									key={r.itemNumber}
+									style={selected ? [styles.tr, styles.trSelected] : styles.tr}
+									wrap={false}>
+									<Text style={selected ? [styles.td, styles.tdSelected] : styles.td}>
+										{r.itemNumber}
+									</Text>
+									{columns.map((c) => {
+										const value = r.values[c.id] ?? "";
+										const cellStyle = [
+											styles.td,
+											...(numericColumns.has(c.id) ? [styles.tdNumber] : []),
+											...(selected ? [styles.tdSelected] : []),
+										];
+										return (
+											<Text
+												key={c.id}
+												style={cellStyle}>
+												{value || "–"}
+											</Text>
+										);
+									})}
+								</View>
+							);
+						})}
+					</View>
+				)}
+
+				<View
+					style={styles.footer}
+					fixed>
+					{qrDataUrl && (
 						<Image
-							src={logoUrl}
-							style={styles.logo}
+							src={qrDataUrl}
+							style={styles.qr}
 						/>
 					)}
+					<Text style={styles.footerText}>
+						Data kan endres – siste versjon på tessix.no{"\n"}
+						TESS AS · tess@tess.no · Hovedkontor 32 84 40 00
+					</Text>
+					<Text
+						style={styles.pageNumber}
+						render={({ pageNumber, totalPages }) =>
+							totalPages > 1 ? `Side ${pageNumber} av ${totalPages}` : ""
+						}
+					/>
 				</View>
 			</Page>
 		</Document>
@@ -460,7 +513,7 @@ export async function generateProductPdf(data: ProductPdfData) {
 	const url = URL.createObjectURL(blob);
 	const link = document.createElement("a");
 	link.href = url;
-	link.download = `${data.name.replace(/[^a-z0-9]/gi, "_")}_${data.itemNumber}.pdf`;
+	link.download = `Produktdatablad_${data.name.replace(/[^a-z0-9æøå]/gi, "_")}_${data.itemNumber}.pdf`;
 	document.body.appendChild(link);
 	link.click();
 	document.body.removeChild(link);
