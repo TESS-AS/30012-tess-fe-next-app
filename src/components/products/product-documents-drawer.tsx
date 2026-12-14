@@ -9,7 +9,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
-import { calculateItemPrice } from "@/services/product.service";
+import { buildDatasheet } from "@/lib/product-datasheet";
 import { ExternalLink, FileText, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
@@ -42,7 +42,6 @@ export function ProductDocumentsDrawer({
 	gtin,
 	trigger,
 	variants = [],
-	profile,
 	isSapCustomer,
 }: ProductDocumentsDrawerProps) {
 	const t = useTranslations("Product");
@@ -73,108 +72,20 @@ export function ProductDocumentsDrawer({
 		setIsGeneratingPdf(true);
 
 		try {
-			const productAttrs = columnAttributes?.productData?.attributes ?? [];
-			const attrsForPdf = productAttrs.filter((attr: any) =>
-				locale === "no"
-					? attr.language === "Norwegian"
-					: attr.language === "English",
-			);
-			const specifications = attrsForPdf.map((attr: any) => ({
-				name: attr.name || attr.name_key_language || "",
-				value: attr.value_def || attr.valueDef || "-",
-			}));
-
-			const itemNumberForPdf =
-				selectedItemNumber?.toString() || firstItemNumber?.toString() || "-";
-			const itemVariants = variants ?? [];
-			let pdfVariants: Array<{
-				itemNumber: string;
-				attributes?: Record<string, string>;
-				price?: number;
-			}> = [];
-			let visibleAttributeNames: string[] = [];
-
-			if (itemVariants.length > 0 && columnAttributes) {
-				const allAttributeNames = Array.from(
-					new Set(
-						itemVariants.flatMap(
-							(variant: any) =>
-								columnAttributes?.[variant.itemNumber]?.attributes?.map(
-									(a: any) => a.name,
-								) ?? [],
-						),
-					),
-				).filter(
-					(nm): nm is string => typeof nm === "string" && nm.trim() !== "",
-				);
-
-				const filteredAttributeNames = isSapCustomer
-					? allAttributeNames
-					: allAttributeNames.filter(
-							(nm) =>
-								nm.toLowerCase() !== "sap nr" &&
-								nm.toLowerCase() !== "sap number",
-						);
-
-				visibleAttributeNames = filteredAttributeNames.slice(0, 5);
-
-				const variantPrices: Record<string, number> = {};
-				if (profile && itemVariants.length > 0) {
-					try {
-						const priceRequests = itemVariants.map((variant: any) => ({
-							itemNumber: variant.itemNumber?.toString() || "",
-							quantity: 1,
-							warehouseNumber: profile.defaultWarehouseNumber || "",
-						}));
-						const priceResults = await calculateItemPrice(
-							priceRequests,
-							profile.defaultCustomerNumber ?? "",
-							profile.defaultCompanyNumber ?? "",
-						);
-						priceResults?.forEach((result: any) => {
-							if (result.itemNumber && result.bestPrice !== undefined) {
-								variantPrices[result.itemNumber.toString()] =
-									result.bestPrice || 0;
-							}
-						});
-					} catch (err) {
-						console.error("Error fetching variant prices for PDF:", err);
-					}
-				}
-
-				pdfVariants = itemVariants.map((v: any) => {
-					const variantItemNumber = v.itemNumber?.toString() || "";
-					const attrs = columnAttributes?.[v.itemNumber]?.attributes || [];
-					const attributes: Record<string, string> = {};
-					attrs.forEach((attr: any) => {
-						if (attr.name && attr.valueDef) {
-							attributes[attr.name] = attr.valueDef;
-						}
-					});
-					return {
-						itemNumber: variantItemNumber,
-						attributes,
-						price: variantPrices[variantItemNumber] || 0,
-					};
-				});
-			}
+			const pdfData = buildDatasheet({
+				columnAttributes,
+				selectedItemNumber:
+					selectedItemNumber?.toString() || firstItemNumber?.toString() || "",
+				variants,
+				locale,
+				name,
+				gtin: gtin ?? null,
+				application,
+				isSapCustomer: Boolean(isSapCustomer),
+			});
 
 			const { generateProductPdf } = await import("@/utils/generateProductPdf");
-			await generateProductPdf({
-				name,
-				itemNumber: itemNumberForPdf,
-				gtin: gtin || null,
-				imageUrl,
-				application: application || "",
-				notes:
-					columnAttributes?.productData?.remarksNo ??
-					columnAttributes?.productData?.remarksEn ??
-					"",
-				specifications,
-				variants: pdfVariants,
-				visibleAttributeNames,
-				locale,
-			});
+			await generateProductPdf({ ...pdfData, imageUrl, locale });
 
 			toast(
 				locale === "no" ? "PDF generert vellykket" : "PDF generated successfully",
