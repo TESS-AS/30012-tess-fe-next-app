@@ -50,6 +50,7 @@ export default function OrderSummary({
 	isCheckoutLoading,
 	currentStep,
 }: OrderSummaryProps) {
+	const tk = useTranslations("Kundekatalog");
 	const router = useRouter();
 	const [acceptedTerms, setAcceptedTerms] = useState(false);
 	const t = useTranslations();
@@ -755,7 +756,7 @@ export default function OrderSummary({
 							<div className="mt-4">
 								<AddToKsuCard
 									stacked
-									actionLabel="Legg alle varer fra handlekurven i KSU"
+									actionLabel={tk("addCartToCatalogue")}
 									productNumbers={(cartItems?.cart ?? [])
 										.map((l) => l.productNumber)
 										.filter((p): p is string => Boolean(p))}

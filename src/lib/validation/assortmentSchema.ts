@@ -55,7 +55,7 @@ export const opprettNySchema = sharedBase.extend({
  *  behaves the same (empty = copy everything from source). */
 export const kopierSchema = sharedBase.extend({
 	option: z.literal("copy"),
-	sourceAssortmentNumber: z.string().min(1, "Velg en KSU å kopiere fra"),
+	sourceAssortmentNumber: z.string().min(1, "Velg kundekatalogen du vil kopiere"),
 	selectedCategoryNumbers: z.array(z.string()).default([]),
 });
 

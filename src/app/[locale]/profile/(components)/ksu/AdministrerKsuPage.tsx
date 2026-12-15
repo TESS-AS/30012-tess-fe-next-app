@@ -68,6 +68,7 @@ import {
 	Trash2,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
 import { OpprettOgTilpassDrawer } from "./sections/OpprettOgTilpassDrawer";
@@ -89,6 +90,7 @@ interface AssortmentListItem {
 type FilterMode = "alle" | "kunde" | "status";
 
 export function AdministrerKsuPage() {
+	const tk = useTranslations("Kundekatalog");
 	const router = useRouter();
 	// Admin-only variant → BE returns categoryCount / productCount / userCount
 	// populated. Catalog + non-admin KSUs are excluded by the BE for this flag.
@@ -144,7 +146,7 @@ export function AdministrerKsuPage() {
 		if (!pendingDelete) return;
 		try {
 			await deleteMutation.mutateAsync(pendingDelete.assortmentNumber);
-			toast.success(`KSU «${pendingDelete.assortmentName}» slettet.`);
+			toast.success(tk("deleted", { name: pendingDelete.assortmentName }));
 			if (selectedNumber === pendingDelete.assortmentNumber) {
 				setSelectedNumber(null);
 			}
@@ -153,15 +155,15 @@ export function AdministrerKsuPage() {
 			const ax = err as AxiosError<{ error?: string; users?: number }>;
 			if (ax.response?.status === 409 && ax.response.data?.users != null) {
 				toast.error(
-					`KSU er satt som standard for ${ax.response.data.users} bruker(e) og kan ikke slettes.`,
+					tk("deleteInUse", { users: ax.response.data.users }),
 				);
 			} else if (ax.response?.status === 403) {
 				toast.error(
 					ax.response.data?.error ??
-						"Du har ikke tilgang til å slette denne KSUen.",
+						tk("deleteForbidden"),
 				);
 			} else {
-				toast.error("Kunne ikke slette KSU.");
+				toast.error(tk("deleteFailed"));
 			}
 			setPendingDelete(null);
 		}
@@ -175,10 +177,10 @@ export function AdministrerKsuPage() {
 					<div className="flex items-start justify-between gap-3">
 						<div>
 							<h2 className="text-lg font-semibold text-[#0F1912]">
-								Administrer KSU
+								{tk("adminTitle")}
 							</h2>
 							<p className="mt-1 text-sm text-[#5A615D]">
-								Her velger og administrerer ditt KSU
+								{tk("adminSubtitle")}
 							</p>
 						</div>
 						<Button
@@ -186,13 +188,13 @@ export function AdministrerKsuPage() {
 							onClick={() => router.push("/profile?tab=ksu-create")}
 							className="gap-2">
 							<Plus className="h-4 w-4" />
-							Opprett nytt KSU
+							{tk("createNew")}
 						</Button>
 					</div>
 
 					<div className="mt-5 space-y-3">
 						<p className="text-sm text-[#0F1912]">
-							Søk hvilken KSU du ønsker å administrere
+							{tk("adminSearchLabel")}
 						</p>
 						<div className="flex flex-wrap items-center gap-3">
 							<div className="relative min-w-[240px] flex-1">
@@ -230,7 +232,7 @@ export function AdministrerKsuPage() {
 					</div>
 
 					<h3 className="mt-5 text-sm font-semibold text-[#0F1912]">
-						Liste over KSU&apos;er ({filteredRows.length})
+						{tk("listTitle", { count: filteredRows.length })}
 					</h3>
 
 					<div className="mt-3 overflow-x-auto rounded-md border border-[#E5E7E6]">
@@ -262,7 +264,7 @@ export function AdministrerKsuPage() {
 										<td
 											colSpan={5}
 											className="px-3 py-6 text-center text-sm text-[#5A615D]">
-											Ingen KSU-er funnet.
+											{tk("noneFound")}
 										</td>
 									</tr>
 								) : (
@@ -330,7 +332,7 @@ export function AdministrerKsuPage() {
 						/>
 					) : (
 						<div className="rounded-md border border-dashed border-[#C1C4C2] bg-white px-6 py-10 text-center text-sm text-[#5A615D]">
-							Velg en KSU fra listen for å administrere den.
+							{tk("selectFromList")}
 						</div>
 					)}
 				</aside>
@@ -347,7 +349,7 @@ export function AdministrerKsuPage() {
 				onOpenChange={(o) => !o && setPendingDelete(null)}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Slette KSU?</DialogTitle>
+						<DialogTitle>{tk("deleteConfirmTitle")}</DialogTitle>
 						<DialogDescription>
 							Du er i ferd med å slette <b>{pendingDelete?.assortmentName}</b>.
 							Alle kategorier, produkttilknytninger og tilganger fjernes. Dette
@@ -365,7 +367,7 @@ export function AdministrerKsuPage() {
 							variant="destructive"
 							onClick={handleConfirmDelete}
 							disabled={deleteMutation.isPending}>
-							{deleteMutation.isPending ? "Sletter ..." : "Slett KSU"}
+							{deleteMutation.isPending ? tk("deleting") : tk("delete")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>
@@ -387,6 +389,7 @@ function KsuDetailPanel({
 	onEditCategories,
 	onDelete,
 }: KsuDetailPanelProps) {
+	const tk = useTranslations("Kundekatalog");
 	const { data, isLoading } = useGetAssortmentDetail(listRow.assortmentNumber);
 	const updateMutation = useUpdateAssortment();
 
@@ -434,7 +437,7 @@ function KsuDetailPanel({
 					id="ksu-admin-description"
 					value={description}
 					onChange={(e) => setDescription(e.target.value)}
-					placeholder="Beskriv KSU ..."
+					placeholder={tk("descriptionPlaceholder")}
 					rows={3}
 					className="mt-2"
 				/>
@@ -468,11 +471,10 @@ function KsuDetailPanel({
 
 			<section className="rounded-md border border-[#E5E7E6] bg-white px-5 py-4">
 				<h3 className="text-sm font-semibold text-[#0F1912]">
-					Eksporter valgt KSU
+					{tk("exportTitle")}
 				</h3>
 				<p className="mt-1 text-xs text-[#5A615D]">
-					Eksporter valgt KSU-fil for å dennergere produkter og kategorier
-					over tid.
+					{tk("exportBody")}
 				</p>
 				<Button
 					variant="outlineGreen"
@@ -504,6 +506,7 @@ function DetailHeaderCard({
 	onEditCategories: () => void;
 	onDelete: () => void;
 }) {
+	const tk = useTranslations("Kundekatalog");
 	const name = detail?.assortmentName ?? listRow.assortmentName;
 	const customerCount = listRow.customerCount ?? 0;
 	const productCount = detail?.productCount ?? listRow.productCount;
@@ -517,13 +520,13 @@ function DetailHeaderCard({
 				<button
 					type="button"
 					onClick={onDelete}
-					aria-label="Slett KSU"
+					aria-label={tk("delete")}
 					className="rounded p-1 text-[#B0261A] hover:bg-[#FDE7EA]">
 					<Trash2 className="h-4 w-4" />
 				</button>
 			</div>
 			<p className="mt-1 text-sm text-[#5A615D]">
-				{customerCount} kunder knyttet til denne KSU&apos;en
+				{tk("customersLinked", { count: customerCount })}
 			</p>
 			<dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
 				<div>
@@ -552,7 +555,7 @@ function DetailHeaderCard({
 					onClick={onEditCategories}
 					className="gap-2">
 					<Settings2 className="h-4 w-4" />
-					Juster denne KSU&apos;en
+					{tk("adjust")}
 				</Button>
 			</div>
 		</section>
@@ -570,6 +573,7 @@ function AnsvarligeAdminSection({
 	administrators: Array<{ userId: number; name: string; email?: string }>;
 	isLoading: boolean;
 }) {
+	const tk = useTranslations("Kundekatalog");
 	const [query, setQuery] = React.useState("");
 	const [open, setOpen] = React.useState(false);
 	const { results, isSearching } = useSearchUsers(query);
@@ -623,7 +627,7 @@ function AnsvarligeAdminSection({
 				Legg til ansvarlig(e)
 			</h3>
 			<p className="mt-1 text-xs text-[#5A615D]">
-				Søk opp og legg til én eller flere ansvarlige for denne KSUen.
+				{tk("addResponsibleHint")}
 			</p>
 
 			<div className="relative mt-3 max-w-md">

@@ -24,12 +24,14 @@ import { useSearchUsers } from "@/hooks/useAssortmentQueries";
 import type { AssortmentWizardController } from "@/hooks/useAssortmentWizard";
 import type { UserSearchResult } from "@/types/assortment.types";
 import { Search, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface Props {
 	wizard: AssortmentWizardController;
 }
 
 export function AnsvarligeSection({ wizard }: Props) {
+	const tk = useTranslations("Kundekatalog");
 	const [query, setQuery] = React.useState("");
 	const [open, setOpen] = React.useState(false);
 	const { results, isSearching } = useSearchUsers(query);
@@ -65,7 +67,7 @@ export function AnsvarligeSection({ wizard }: Props) {
 					Hvem er ansvarlig(e)?
 				</h3>
 				<p className="mt-1 text-sm text-[#5A615D]">
-					Søk opp og legg til én eller flere ansvarlige for denne KSUen.
+					{tk("addResponsibleHint")}
 				</p>
 			</div>
 
@@ -94,7 +96,7 @@ export function AnsvarligeSection({ wizard }: Props) {
 							setQuery("");
 							setOpen(false);
 						}}
-						aria-label="Clear search"
+						aria-label={tk("clearSearch")}
 						className="absolute top-[34px] right-3 text-[#8A8F8C] hover:text-[#0F1912]">
 						<X className="h-4 w-4" />
 					</button>

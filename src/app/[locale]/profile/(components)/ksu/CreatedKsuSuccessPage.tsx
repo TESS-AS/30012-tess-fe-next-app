@@ -20,12 +20,14 @@ import {
 } from "@/services/assortment.service";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2, ExternalLink, Pencil } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface Props {
 	assortmentNumber: string;
 }
 
 export function CreatedKsuSuccessPage({ assortmentNumber }: Props) {
+	const tk = useTranslations("Kundekatalog");
 	const router = useRouter();
 
 	const { data, isLoading } = useQuery({
@@ -40,7 +42,7 @@ export function CreatedKsuSuccessPage({ assortmentNumber }: Props) {
 			<div className="rounded-md border border-[#E5E7E6] bg-white px-6 py-5">
 				<div className="flex items-center gap-2 text-[#1C6D2C]">
 					<CheckCircle2 className="h-5 w-5" />
-					<h2 className="text-lg font-semibold">KSU-et er oppdatert</h2>
+					<h2 className="text-lg font-semibold">{tk("updated")}</h2>
 				</div>
 				<p className="mt-1 text-sm text-[#5A615D]">
 					Alle endringer er lagret. Du kan administrere kategorier og eventuelt
@@ -54,7 +56,7 @@ export function CreatedKsuSuccessPage({ assortmentNumber }: Props) {
 						<SummaryCard detail={data} />
 					) : (
 						<p className="text-sm text-[#5A615D]">
-							Kunne ikke laste KSU-detaljer.
+							{tk("loadFailed")}
 						</p>
 					)}
 				</div>
@@ -64,9 +66,7 @@ export function CreatedKsuSuccessPage({ assortmentNumber }: Props) {
 						Neste steg: Legg til varer
 					</p>
 					<p className="mt-1 text-[#0F1912]">
-						Du kan nå gå til Tessix.no og legge til varer i utvalget. For å
-						endre kategorier eller struktur, gå til &ldquo;Administrer
-						KSU&rdquo; i menyen.
+						{tk("nextStepBody")}
 					</p>
 				</div>
 
@@ -97,14 +97,15 @@ export function CreatedKsuSuccessPage({ assortmentNumber }: Props) {
 }
 
 function SummaryCard({ detail }: { detail: AssortmentDetail }) {
+	const tk = useTranslations("Kundekatalog");
 	return (
 		<dl className="grid grid-cols-[160px_1fr] gap-y-2 text-sm">
-			<dt className="text-[#5A615D]">KSU:</dt>
+			<dt className="text-[#5A615D]">{tk("nameLabel")}</dt>
 			<dd className="flex items-center gap-2 font-semibold text-[#0F1912]">
 				{detail.assortmentName}
 				<button
 					type="button"
-					aria-label="Edit KSU name"
+					aria-label={tk("editName")}
 					className="text-[#5A615D] hover:text-[#0F1912]">
 					<Pencil className="h-3.5 w-3.5" />
 				</button>
@@ -125,9 +126,9 @@ function SummaryCard({ detail }: { detail: AssortmentDetail }) {
 			</dd>
 			<dt className="text-[#5A615D]">Basert på:</dt>
 			<dd className="text-[#0F1912]">
-				{detail.sourceAssortmentName ?? "Ingen tidligere KSU (nytt utvalg)"}
+				{detail.sourceAssortmentName ?? tk("noSource")}
 			</dd>
-			<dt className="text-[#5A615D]">Administrator for KSU:</dt>
+			<dt className="text-[#5A615D]">{tk("adminLabel")}</dt>
 			<dd className="text-[#0F1912]">
 				{detail.administrators && detail.administrators.length > 0 ? (
 					<ul className="space-y-0.5">

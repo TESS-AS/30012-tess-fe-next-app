@@ -28,6 +28,7 @@ import type { WizardOption } from "@/hooks/useAssortmentWizard";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { BookOpen, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
 import { EgneKategorierBody } from "./options/EgneKategorierBody";
@@ -38,27 +39,28 @@ import { AnsvarligeSection } from "./sections/AnsvarligeSection";
 
 const OPTIONS: Array<{
 	value: WizardOption;
-	label: string;
+	labelKey: string;
 	helpWhenCollapsed?: string;
 }> = [
-	{ value: "new", label: "Opprett ny KSU" },
-	{ value: "copy", label: "Kopier en eksisterende KSU du har tilgang til" },
-	{ value: "excel", label: "Opprett KSU fra Excel-mal" },
-	{ value: "egne", label: "Opprett KSU med egne kategorier" },
+	{ value: "new", labelKey: "optionNew" },
+	{ value: "copy", labelKey: "optionCopy" },
+	{ value: "excel", labelKey: "optionExcel" },
+	{ value: "egne", labelKey: "optionOwn" },
 ];
 
 export function CreateKsuPage() {
+	const tk = useTranslations("Kundekatalog");
 	const router = useRouter();
 	const wizard = useAssortmentWizard({
 		onSuccess: (assortmentNumber) => {
-			toast.success("KSU opprettet.");
+			toast.success(tk("created"));
 			router.push(
 				`/profile?tab=ksu-create&created=${encodeURIComponent(assortmentNumber)}`,
 			);
 		},
 		onError: () => {
 			toast.error(
-				"Kunne ikke opprette KSU. Prøv igjen eller kontakt administrator.",
+				tk("createFailed"),
 			);
 		},
 	});
@@ -90,10 +92,10 @@ export function CreateKsuPage() {
 			<div className="rounded-md border border-[#E5E7E6] bg-white px-6 py-5">
 				<div>
 					<h2 className="text-lg font-semibold text-[#0F1912]">
-						Opprette nytt KSU
+						{tk("createTitle")}
 					</h2>
 					<p className="mt-1 text-sm text-[#5A615D]">
-						Opprett et nytt kundespesifikt utvalg som passer til ditt behov.
+						{tk("createSubtitle")}
 					</p>
 				</div>
 
@@ -114,7 +116,7 @@ export function CreateKsuPage() {
 								)}>
 								<label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#0F1912]">
 									<RadioGroupItem value={opt.value} />
-									{opt.label}
+									{tk(opt.labelKey)}
 								</label>
 								{isActive && (
 									<div className="mt-1 pl-7">
@@ -163,7 +165,7 @@ export function CreateKsuPage() {
 							disabled={!footerCanSubmit}
 							className="gap-2">
 							<BookOpen className="h-4 w-4" />
-							{footerIsSubmitting ? "Oppretter ..." : "Opprett KSU"}
+							{footerIsSubmitting ? tk("creating") : tk("createButton")}
 						</Button>
 					</div>
 				)}

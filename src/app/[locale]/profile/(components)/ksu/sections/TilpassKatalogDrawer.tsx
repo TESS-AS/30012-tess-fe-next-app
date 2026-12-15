@@ -63,6 +63,7 @@ import {
 	Search,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export interface TilpassKatalogDrawerProps {
 	open: boolean;
@@ -83,6 +84,7 @@ export function TilpassKatalogDrawer({
 	initialSelected,
 	onConfirm,
 }: TilpassKatalogDrawerProps) {
+	const tk = useTranslations("Kundekatalog");
 	const catalogQuery = useGetCatalogStructure(open && mode === "catalog");
 	const existingQuery = useGetAssortmentStructure(
 		open && mode === "existing-ksu" ? (sourceAssortmentNumber ?? null) : null,
@@ -181,7 +183,7 @@ export function TilpassKatalogDrawer({
 	};
 
 	const title =
-		mode === "catalog" ? "Tilpass TESS katalog" : "Tilpass kildekatalog";
+		mode === "catalog" ? tk("customizeTessTitle") : tk("customizeSourceTitle");
 
 	return (
 		<Sheet
@@ -199,7 +201,7 @@ export function TilpassKatalogDrawer({
 						{title}
 					</SheetTitle>
 					<SheetDescription className="sr-only">
-						Velg hvilke kategorier som skal inngå i KSU-et.
+						{tk("chooseCategories")}
 					</SheetDescription>
 					<div className="flex items-center gap-2 text-[#5A615D]">
 						<button

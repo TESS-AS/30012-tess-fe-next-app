@@ -28,6 +28,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useGetKsuList } from "@/hooks/useAssortmentQueries";
 import type { AssortmentWizardController } from "@/hooks/useAssortmentWizard";
 import { Settings2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { NameAvailabilityHint } from "./NameAvailabilityHint";
 import { TilpassKatalogDrawer } from "../sections/TilpassKatalogDrawer";
@@ -37,6 +38,7 @@ interface Props {
 }
 
 export function KopierBody({ wizard }: Props) {
+	const tk = useTranslations("Kundekatalog");
 	const [drawerOpen, setDrawerOpen] = React.useState(false);
 
 	// KSUs the user can copy from (user-joined KSUs + the TESS catalog). The
@@ -51,7 +53,7 @@ export function KopierBody({ wizard }: Props) {
 		<div className="space-y-5 pt-4">
 			<div className="space-y-1 max-w-md">
 				<label className="text-sm font-medium text-[#0F1912]">
-					Velg KSU å kopiere fra
+					{tk("copyFromLabel")}
 				</label>
 				<Select
 					value={sourceNumber ?? ""}
@@ -61,7 +63,7 @@ export function KopierBody({ wizard }: Props) {
 						className="bg-white">
 						<SelectValue
 							placeholder={
-								isLoadingAssortments ? "Laster ..." : "Velg KSU ..."
+								isLoadingAssortments ? tk("loading") : tk("selectPlaceholder")
 							}
 						/>
 					</SelectTrigger>
@@ -80,7 +82,7 @@ export function KopierBody({ wizard }: Props) {
 					</SelectContent>
 				</Select>
 				<p className="text-xs text-[#5A615D]">
-					Bruk en eksisterende KSU som utgangspunkt, og tilpass den videre.
+					{tk("copyBody")}
 				</p>
 			</div>
 
@@ -90,8 +92,8 @@ export function KopierBody({ wizard }: Props) {
 						<Input
 							value={wizard.formData.name}
 							onChange={(e) => wizard.setMeta({ name: e.target.value })}
-							placeholder="Skriv navn på utvalget ..."
-							aria-label="Navn på KSU"
+							placeholder={tk("namePlaceholder")}
+							aria-label={tk("nameAria")}
 						/>
 						<NameAvailabilityHint
 							name={wizard.formData.name}
@@ -107,7 +109,7 @@ export function KopierBody({ wizard }: Props) {
 						<Textarea
 							value={wizard.formData.description}
 							onChange={(e) => wizard.setMeta({ description: e.target.value })}
-							placeholder="Beskriv KSU ..."
+							placeholder={tk("descriptionPlaceholder")}
 							rows={3}
 						/>
 					</div>
@@ -117,7 +119,7 @@ export function KopierBody({ wizard }: Props) {
 							Tilpass visning av kildekatalogen
 						</h4>
 						<p className="text-xs text-[#5A615D]">
-							Velg hvilke kategorier fra kilde-KSUen som skal kopieres over.
+							{tk("copyCategories")}
 						</p>
 						<Button
 							variant="outline"

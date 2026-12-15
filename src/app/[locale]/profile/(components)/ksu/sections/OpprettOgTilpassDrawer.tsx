@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "Opprett og tilpass KSU" — admin surface drawer.
+ * "{tk("drawerTitle")}" — admin surface drawer.
  *
  * Opens from the admin page's "Juster denne KSU'en" button on the detail
  * header card. A 2-column workspace where the user composes a custom
@@ -18,7 +18,7 @@
  *
  * RIGHT column — Nye grupper (user-authored structure)
  *   - Two sections: NEW empty groups the user just created (small cards,
- *     "+ Hjelmer XX" look), then "Grupperstrukturen:" subheader + the
+ *     "+ Hjelmer XX" look), then "{tk("groupStructure")}" subheader + the
  *     already-structured groups (expandable, nested, with items + counts).
  *   - Each group row has pencil (rename), chevron (expand/collapse),
  *     trash (delete).
@@ -70,6 +70,7 @@ import {
 	Trash2,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
 export interface OpprettOgTilpassDrawerProps {
@@ -91,6 +92,7 @@ export function OpprettOgTilpassDrawer({
 	onOpenChange,
 	assortmentNumber,
 }: OpprettOgTilpassDrawerProps) {
+	const tk = useTranslations("Kundekatalog");
 	const structureQuery = useGetAssortmentStructure(
 		open ? assortmentNumber : null,
 	);
@@ -230,7 +232,7 @@ export function OpprettOgTilpassDrawer({
 
 	// Two-section split on the right (new empty vs structured) — the Figma
 	// shows newly-created empties (small "+ Hjelmer XX" chips) before the
-	// "Grupperstrukturen:" subheader + the groups that have content.
+	// "{tk("groupStructure")}" subheader + the groups that have content.
 	const emptyGroups = groups.filter(isEmptyGroupDeep);
 	const structuredGroups = groups.filter((g) => !isEmptyGroupDeep(g));
 
@@ -247,7 +249,7 @@ export function OpprettOgTilpassDrawer({
 				{/* Header */}
 				<div className="flex items-start justify-between border-b border-[#E5E7E6] px-5 pt-5 pb-4">
 					<SheetTitle className="text-lg font-semibold text-[#0F1912]">
-						Opprett og tilpass KSU
+						{tk("drawerTitle")}
 					</SheetTitle>
 					<SheetDescription className="sr-only">
 						Bygg en egendefinert gruppestruktur ved å dra varer fra
@@ -378,7 +380,7 @@ export function OpprettOgTilpassDrawer({
 									{structuredGroups.length > 0 && (
 										<>
 											<h4 className="text-xs font-semibold text-[#0F1912]">
-												Grupperstrukturen:
+												{tk("groupStructure")}
 											</h4>
 											<ul className="space-y-2">
 												{structuredGroups.map((g) => (
