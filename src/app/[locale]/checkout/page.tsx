@@ -30,9 +30,9 @@ import { useContactPerson } from "@/hooks/useContactPerson";
 import { useFeedback } from "@/hooks/useFeedback";
 import { useGetDefaultAddress } from "@/hooks/useGetDefaultAddress";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
+import { useLastUsedDimensions } from "@/hooks/useLastUsedDimensions";
 import { useModals } from "@/hooks/useModals";
 import { useOrderStepper } from "@/hooks/useOrderStepper";
-import { useLastUsedDimensions } from "@/hooks/useLastUsedDimensions";
 import { useSubmitOrder } from "@/hooks/useSubmitOrder";
 import { useAppContext } from "@/lib/appContext";
 import { isDirectPurchaseBlocked } from "@/lib/hose-purchase";
@@ -274,9 +274,10 @@ export default function CheckoutPage() {
 				return;
 			}
 
-			const isExcelCustomer =
-			 SHOW_EXCEL_EXPORT_CUSTOMER_NUMBER.includes(profile?.defaultCustomerNumber || "");
-			 if (isExcelCustomer) {
+			const isExcelCustomer = SHOW_EXCEL_EXPORT_CUSTOMER_NUMBER.includes(
+				profile?.defaultCustomerNumber || "",
+			);
+			if (isExcelCustomer) {
 				setExcelArchiveModalOpen(true);
 				return;
 			}
@@ -348,8 +349,7 @@ export default function CheckoutPage() {
 						// placer's userId in useCheckoutOrderData), so reading it off
 						// line 0 is enough. Fall back to empty — the template omits
 						// the row when empty.
-						reference:
-							orderData.salesOrderLines?.[0]?.accountPart4 ?? "",
+						reference: orderData.salesOrderLines?.[0]?.accountPart4 ?? "",
 					});
 				}
 			} catch (error) {
