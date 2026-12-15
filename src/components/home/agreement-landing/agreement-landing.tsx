@@ -7,6 +7,7 @@ import { CountdownStrip } from "@/components/home/countdown-strip/countdown-stri
 import { HomeBannerWithCategories } from "@/components/home/home-banner-with-categories";
 import { Quote } from "@/components/quote";
 import { FeedbackDialog } from "@/components/ui/dialogs/feedback-dialog";
+import { useGetCustomers } from "@/hooks/useGetCustomers";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { Link } from "@/i18n/navigation";
 import { getAgreementLandingContent } from "@/lib/agreement-customers";
@@ -29,16 +30,31 @@ export function AgreementLanding({ customerNumber }: AgreementLandingProps) {
 	const { data: profile } = useGetProfileData();
 	const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
+	// Resolve the actual CUSTOMER name (not company name) for the hero —
+	// e.g. "Anlegg Øst" instead of the top-level company. Same pattern
+	// Header uses to surface currentCustomerName. /customer returns the
+	// list of customers under the user's company; we match on
+	// defaultCustomerNumber.
+	const { customers } = useGetCustomers(
+		!!profile?.defaultCompanyNumber,
+		profile?.defaultCompanyNumber,
+	);
+	const resolvedCustomerName =
+		customers.find(
+			(c) => String(c.customerNumber) === String(customerNumber),
+		)?.customerName ?? profile?.defaultCompanyName ?? "";
+
 	if (!baseContent) return null;
 
-	// DEMO MODE — the real customer's name comes from the profile so the
-	// hero reads "Velkommen, {their name}" even when they're not in the
-	// hardcoded content map. KAM/chips/image stay as whatever the content
-	// map provides (Bilfinger's as fallback for unknown customers).
+	// DEMO MODE — the real customer's name comes from /customer (same
+	// resolution the Header does) so the hero reads "Velkommen, Anlegg Øst"
+	// instead of the broader company name. KAM/chips/image stay as whatever
+	// the content map provides (Bilfinger's as fallback for unknown
+	// customers).
 	const content = {
 		...baseContent,
-		displayName: profile?.defaultCompanyName || baseContent.displayName,
-		legalName: profile?.defaultCompanyName || baseContent.legalName,
+		displayName: resolvedCustomerName || baseContent.displayName,
+		legalName: resolvedCustomerName || baseContent.legalName,
 	};
 	const { displayName, heroImage } = content;
 
