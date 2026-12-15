@@ -53,18 +53,25 @@ export const AGREEMENT_LANDING_CONTENT: Record<string, AgreementLandingContent> 
 		},
 	};
 
-/** True when the signed-in profile's default customer number has a landing
- *  entry. Non-match = standard home page. */
+/** DEMO MODE — temporarily returns true for ANY signed-in profile so every
+ *  customer sees the agreement landing during demo. Revert this to the
+ *  strict allowlist check (`customerNumber in AGREEMENT_LANDING_CONTENT`)
+ *  before shipping — see the commented line below. */
 export function isAgreementCustomer(profile?: ProfileUser | null): boolean {
 	if (!profile?.defaultCustomerNumber) return false;
-	return profile.defaultCustomerNumber in AGREEMENT_LANDING_CONTENT;
+	// Production behaviour (restore for prod rollout):
+	// return profile.defaultCustomerNumber in AGREEMENT_LANDING_CONTENT;
+	return true;
 }
 
-/** Lookup helper — pair with isAgreementCustomer so callers don't branch
- *  on a potentially-undefined return. */
+/** DEMO MODE — if the customer isn't in the content map, fall back to
+ *  Bilfinger's hardcoded KAM/chips/hero so the page still renders. The
+ *  real customer name + number come through from the profile at the
+ *  component layer, so only the Bilfinger-specific fields (image, KAM,
+ *  Avtalestatus, legal name) leak to other customers during demo. */
 export function getAgreementLandingContent(
 	customerNumber?: string,
 ): AgreementLandingContent | undefined {
 	if (!customerNumber) return undefined;
-	return AGREEMENT_LANDING_CONTENT[customerNumber];
+	return AGREEMENT_LANDING_CONTENT[customerNumber] ?? AGREEMENT_LANDING_CONTENT["4486"];
 }

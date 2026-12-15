@@ -7,6 +7,7 @@ import { CountdownStrip } from "@/components/home/countdown-strip/countdown-stri
 import { HomeBannerWithCategories } from "@/components/home/home-banner-with-categories";
 import { Quote } from "@/components/quote";
 import { FeedbackDialog } from "@/components/ui/dialogs/feedback-dialog";
+import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { Link } from "@/i18n/navigation";
 import { getAgreementLandingContent } from "@/lib/agreement-customers";
 import Image from "next/image";
@@ -24,14 +25,21 @@ interface AgreementLandingProps {
  *  continues below unchanged — per Mathias's note that those blocks are
  *  "Unchanged from today's tessix.no". */
 export function AgreementLanding({ customerNumber }: AgreementLandingProps) {
-	const content = getAgreementLandingContent(customerNumber);
+	const baseContent = getAgreementLandingContent(customerNumber);
+	const { data: profile } = useGetProfileData();
 	const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
-	// Fall-through: allowlist and content map must stay in sync. If a user's
-	// number is in the allowlist but no content entry exists, we'd rather
-	// render nothing than a broken page.
-	if (!content) return null;
+	if (!baseContent) return null;
 
+	// DEMO MODE — the real customer's name comes from the profile so the
+	// hero reads "Velkommen, {their name}" even when they're not in the
+	// hardcoded content map. KAM/chips/image stay as whatever the content
+	// map provides (Bilfinger's as fallback for unknown customers).
+	const content = {
+		...baseContent,
+		displayName: profile?.defaultCompanyName || baseContent.displayName,
+		legalName: profile?.defaultCompanyName || baseContent.legalName,
+	};
 	const { displayName, heroImage } = content;
 
 	return (
