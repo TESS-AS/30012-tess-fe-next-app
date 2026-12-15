@@ -32,6 +32,7 @@ import { useGetDefaultAddress } from "@/hooks/useGetDefaultAddress";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { useModals } from "@/hooks/useModals";
 import { useOrderStepper } from "@/hooks/useOrderStepper";
+import { useLastUsedDimensions } from "@/hooks/useLastUsedDimensions";
 import { useSubmitOrder } from "@/hooks/useSubmitOrder";
 import { useAppContext } from "@/lib/appContext";
 import { isDirectPurchaseBlocked } from "@/lib/hose-purchase";
@@ -156,6 +157,13 @@ export default function CheckoutPage() {
 		{ phone: contactPerson.phone, email: contactPerson.email },
 	);
 
+	// "Sist brukt" + pre-fill for the Faktura reference fields (PBI 2604).
+	// Shape matches the AB#4687 BE contract; today the hook is
+	// localStorage-backed, swap for an HTTP call when BE ships.
+	const { saveLastUsed: saveLastUsedDimensions } = useLastUsedDimensions(
+		profile?.defaultCustomerNumber,
+	);
+
 	const steps = [
 		t("Checkout.steps.delivery"),
 		t("Checkout.steps.payment"),
@@ -278,6 +286,35 @@ export default function CheckoutPage() {
 			try {
 				const result = await submitOrder(orderData);
 				if (result) {
+					// Record this order's references as the user's "Sist brukt"
+					// so the next checkout pre-fills the three fields. Shape
+					// matches the AB#4687 BE contract — swap the hook's body
+					// for an HTTP POST when that endpoint ships. Fire-and-
+					// forget: a failed save shouldn't block the confirmation.
+					void saveLastUsedDimensions({
+						dimension1: orderData.salesOrderHeader.customersOrderReference
+							? {
+									dimensionId: null,
+									code: orderData.salesOrderHeader.customersOrderReference,
+									name: null,
+								}
+							: undefined,
+						dimension2: orderData.salesOrderHeader.customerReference
+							? {
+									dimensionId: null,
+									code: orderData.salesOrderHeader.customerReference,
+									name: null,
+								}
+							: undefined,
+						dimension3: orderData.salesOrderLines?.[0]?.accountPart3
+							? {
+									dimensionId: null,
+									code: orderData.salesOrderLines[0].accountPart3,
+									name: null,
+								}
+							: undefined,
+					});
+
 					const orderResponse: OrderResponse = {
 						data: "",
 						order: result as any,

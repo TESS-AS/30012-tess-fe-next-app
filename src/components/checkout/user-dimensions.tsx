@@ -1,451 +1,235 @@
-import { useState, useEffect } from "react";
+"use client";
 
+import { useEffect, useMemo, useState } from "react";
+
+import { useGetProfileData } from "@/hooks/useGetProfileData";
+import {
+	useLastUsedDimensions,
+	type LastUsedDimensionEntry,
+	type LastUsedDimensions,
+} from "@/hooks/useLastUsedDimensions";
 import { getUserDimensions } from "@/services/dimensions.service";
-import { UserDimensionItem } from "@/types/dimensions.types";
-import { Order } from "@/types/orders.types";
-import { extractUniqueDimensions } from "@/utils/dimensionFormaters";
+import type { UserDimensionItem } from "@/types/dimensions.types";
+import type { Order } from "@/types/orders.types";
 import { useTranslations } from "next-intl";
 
-import { DimensionSearchInput } from "./dimension-search-input";
-import { CharLimitFeedback } from "../ui/char-limit-feedback";
-import { Input } from "../ui/input";
-import { Label } from "../ui/label";
-import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
-import {
-	Select,
-	SelectTrigger,
-	SelectValue,
-	SelectContent,
-	SelectItem,
-} from "../ui/select";
+import { ReferenceSearchField } from "./reference-search-field";
 
+/** Public API intentionally keeps `dimensionInputMode` / `setDimensionInputMode`
+ *  so the three existing callers (InvoiceInfoCard, EditPaymentModal,
+ *  StepConfirmation, checkout/page.tsx) compile untouched. They're unused
+ *  internally now that the Manuell / Velg / Søk radios are gone — remove
+ *  from the call sites in a follow-up PR when the compile-safe bridge
+ *  isn't needed any more. */
 interface Props {
 	orderData: Order;
 	setOrderData: (data: (prev: Order) => Order) => void;
-	dimensionInputMode: "select" | "search" | "manual";
-	setDimensionInputMode: (mode: "select" | "search" | "manual") => void;
+	/** @deprecated Kept for caller compile-compat; ignored internally. */
+	dimensionInputMode?: "select" | "search" | "manual";
+	/** @deprecated Kept for caller compile-compat; ignored internally. */
+	setDimensionInputMode?: (mode: "select" | "search" | "manual") => void;
 }
 
+/** Field order ↔ Order payload mapping:
+ *    Referanse 1 → salesOrderHeader.customersOrderReference
+ *    Referanse 2 → salesOrderHeader.customerReference
+ *    Referanse 3 → salesOrderLines[*].accountPart3
+ *  Same mapping the legacy component used. */
 export const UserDimensionsInput: React.FC<Props> = ({
 	orderData,
 	setOrderData,
-	dimensionInputMode,
-	setDimensionInputMode,
 }) => {
 	const t = useTranslations("Checkout.dimensions");
-	const MAX_DIMENSION_FIELD_LENGTH = 35;
+	const { data: profile } = useGetProfileData();
+
+	// Labels — BE's getUserDimension returns customer-defined labels under
+	// hierarchy.dimension{1|2|3}.label. If BE hasn't been populated for
+	// this customer yet, fall back to "Referanse 1/2/3".
 	const [userDimensions, setUserDimensions] = useState<UserDimensionItem[]>([]);
-	const [userDimension, setUserDimension] = useState("");
-	const [userDimensionOne, setUserDimensionOne] = useState("");
-	const [userDimensionTwo, setUserDimensionTwo] = useState("");
-	const [userDimensionThree, setUserDimensionThree] = useState("");
-	const [tooLongFields, setTooLongFields] = useState<Record<string, boolean>>(
-		{},
-	);
-	const [userDimensionOneId, setUserDimensionOneId] = useState("");
-	const [userDimensionTwoId, setUserDimensionTwoId] = useState("");
-	const [userDimensionThreeId, setUserDimensionThreeId] = useState("");
-	const [activeDimension, setActiveDimension] = useState<number | null>(null);
-	const [dimension1Options, setDimension1Options] = useState<
-		{ label: string; value: string }[]
-	>([]);
-	const [dimension2Options, setDimension2Options] = useState<
-		{ label: string; value: string }[]
-	>([]);
-	const [dimension3Options, setDimension3Options] = useState<
-		{ label: string; value: string }[]
-	>([]);
-
 	useEffect(() => {
-		const prevMode = localStorage.getItem("prevDimensionMode");
-		if (!prevMode || prevMode === dimensionInputMode) {
-			if (dimensionInputMode === "select") {
-				const dimensionSelectString = [
-					orderData.salesOrderHeader.customersOrderReference,
-					orderData.salesOrderHeader.customerReference,
-					orderData.salesOrderLines?.[0]?.accountPart3,
-				]
-					.filter(Boolean)
-					.join("<");
-
-				setUserDimension(dimensionSelectString);
+		let cancelled = false;
+		(async () => {
+			try {
+				const dims = await getUserDimensions();
+				if (!cancelled) setUserDimensions(dims ?? []);
+			} catch {
+				if (!cancelled) setUserDimensions([]);
 			}
-			setUserDimensionOne(
-				orderData.salesOrderHeader.customersOrderReference || "",
-			);
-			setUserDimensionTwo(orderData.salesOrderHeader.customerReference || "");
-			setUserDimensionThree(orderData.salesOrderLines?.[0]?.accountPart3 || "");
-		}
-	}, [orderData, dimensionInputMode]);
-
-	useEffect(() => {
-		const prevMode = localStorage.getItem("prevDimensionMode");
-		if (prevMode && prevMode !== dimensionInputMode) {
-			setUserDimension("");
-			setUserDimensionOne("");
-			setUserDimensionTwo("");
-			setUserDimensionThree("");
-			setActiveDimension(null);
-			setOrderData((prev: Order) => {
-				const updated = { ...prev };
-				updated.salesOrderHeader.customersOrderReference = "";
-				updated.salesOrderHeader.customersOrderReference = "";
-				updated.salesOrderHeader.customerReference = "";
-				updated.salesOrderLines = updated.salesOrderLines.map((line) => ({
-					...line,
-					accountPart3: "",
-				}));
-				return updated;
-			});
-		}
-		localStorage.setItem("prevDimensionMode", dimensionInputMode);
-	}, [dimensionInputMode]);
-
-	useEffect(() => {
-		const loadDimensions = async () => {
-			const dims = await getUserDimensions();
-			setUserDimensions(dims ?? []);
-
-			const { dimension1Options, dimension2Options, dimension3Options } =
-				extractUniqueDimensions(dims ?? []);
-			setDimension1Options(dimension1Options);
-			setDimension2Options(dimension2Options);
-			setDimension3Options(dimension3Options);
+		})();
+		return () => {
+			cancelled = true;
 		};
-		loadDimensions();
 	}, []);
 
-	const updateOrderData = (parts: string[]) => {
-		setOrderData((prev: Order) => {
-			const updated = { ...prev };
-			if (parts.length === 1) {
-				updated.salesOrderHeader.customersOrderReference = parts[0];
-			} else if (parts.length === 2) {
-				updated.salesOrderHeader.customersOrderReference = parts[0];
-				updated.salesOrderHeader.customerReference = parts[1];
-			} else if (parts.length === 3) {
-				updated.salesOrderHeader.customersOrderReference = parts[0];
-				updated.salesOrderHeader.customerReference = parts[1];
-				updated.salesOrderLines = updated.salesOrderLines.map((line) => ({
-					...line,
-					accountPart3: parts[2],
-				}));
-			}
-			return updated;
-		});
+	const labels = useMemo(() => {
+		const first = userDimensions[0];
+		return {
+			dim1: first?.hierarchy?.dimension1?.label || t("dimension1"),
+			dim2: first?.hierarchy?.dimension2?.label || t("dimension2"),
+			dim3: first?.hierarchy?.dimension3?.label || t("dimension3"),
+		};
+	}, [userDimensions, t]);
+
+	// Field values + the dimensionId they came from (for parentId filtering
+	// on the next level). Entries reconstructed from Order payload on mount
+	// so a navigation back-and-forth doesn't lose typed values.
+	const [entry1, setEntry1] = useState<LastUsedDimensionEntry | null>(null);
+	const [entry2, setEntry2] = useState<LastUsedDimensionEntry | null>(null);
+	const [entry3, setEntry3] = useState<LastUsedDimensionEntry | null>(null);
+
+	const ref1 = orderData.salesOrderHeader.customersOrderReference ?? "";
+	const ref2 = orderData.salesOrderHeader.customerReference ?? "";
+	const ref3 = orderData.salesOrderLines?.[0]?.accountPart3 ?? "";
+
+	// Pre-fill — "Sist brukt" + pre-fill empty fields with last used values.
+	// Shape of useLastUsedDimensions matches what AB#4687 is expected to
+	// return from BE; today the hook reads from localStorage per customer.
+	const { lastUsed } = useLastUsedDimensions(profile?.defaultCustomerNumber);
+	const [didPreFill, setDidPreFill] = useState(false);
+	useEffect(() => {
+		// Run once per mount, after `lastUsed` resolves, and only for fields
+		// that are empty (respects user-cleared values on a return visit).
+		if (didPreFill) return;
+		if (!lastUsed) return;
+
+		const patch: Partial<{
+			ref1: string;
+			ref2: string;
+			ref3: string;
+		}> = {};
+		if (!ref1 && lastUsed.dimension1?.code) {
+			patch.ref1 = lastUsed.dimension1.code;
+			setEntry1(lastUsed.dimension1);
+		}
+		if (!ref2 && lastUsed.dimension2?.code) {
+			patch.ref2 = lastUsed.dimension2.code;
+			setEntry2(lastUsed.dimension2);
+		}
+		if (!ref3 && lastUsed.dimension3?.code) {
+			patch.ref3 = lastUsed.dimension3.code;
+			setEntry3(lastUsed.dimension3);
+		}
+		if (Object.keys(patch).length > 0) {
+			setOrderData((prev) => ({
+				...prev,
+				salesOrderHeader: {
+					...prev.salesOrderHeader,
+					...(patch.ref1 !== undefined && {
+						customersOrderReference: patch.ref1,
+					}),
+					...(patch.ref2 !== undefined && {
+						customerReference: patch.ref2,
+					}),
+				},
+				salesOrderLines:
+					patch.ref3 !== undefined
+						? prev.salesOrderLines.map((line) => ({
+								...line,
+								accountPart3: patch.ref3!,
+							}))
+						: prev.salesOrderLines,
+			}));
+		}
+		setDidPreFill(true);
+	}, [lastUsed, ref1, ref2, ref3, didPreFill, setOrderData]);
+
+	const writeRef1 = (code: string) => {
+		setOrderData((prev) => ({
+			...prev,
+			salesOrderHeader: {
+				...prev.salesOrderHeader,
+				customersOrderReference: code,
+			},
+		}));
 	};
 
+	const writeRef2 = (code: string) => {
+		setOrderData((prev) => ({
+			...prev,
+			salesOrderHeader: { ...prev.salesOrderHeader, customerReference: code },
+		}));
+	};
+
+	const writeRef3 = (code: string) => {
+		setOrderData((prev) => ({
+			...prev,
+			salesOrderLines: prev.salesOrderLines.map((line) => ({
+				...line,
+				accountPart3: code,
+			})),
+		}));
+	};
+
+	const handleRef1 = (code: string, entry: LastUsedDimensionEntry | null) => {
+		writeRef1(code);
+		setEntry1(entry);
+		// Clearing field 1 clears 2 + 3; changing to a value with a new
+		// dimensionId also clears 2 + 3 because the parentId filter changes.
+		if (!code || entry?.dimensionId !== entry1?.dimensionId) {
+			writeRef2("");
+			setEntry2(null);
+			writeRef3("");
+			setEntry3(null);
+		}
+	};
+
+	const handleRef2 = (code: string, entry: LastUsedDimensionEntry | null) => {
+		writeRef2(code);
+		setEntry2(entry);
+		if (!code || entry?.dimensionId !== entry2?.dimensionId) {
+			writeRef3("");
+			setEntry3(null);
+		}
+	};
+
+	const handleRef3 = (code: string, entry: LastUsedDimensionEntry | null) => {
+		writeRef3(code);
+		setEntry3(entry);
+	};
+
+	// Recent slot per level — pulled from the saved "Sist brukt" on mount.
+	// Captured once so it doesn't change out from under the user mid-session
+	// if they successfully submit an order (which rewrites the recent).
+	const [recent, setRecent] = useState<LastUsedDimensions>({});
+	useEffect(() => {
+		if (!didPreFill && lastUsed) setRecent(lastUsed);
+	}, [didPreFill, lastUsed]);
+
 	return (
-		<div className="space-y-4">
-			<div className="mb-4 flex items-center gap-4">
-				{/* <Label className="text-sm">{t("label")}</Label> */}
-				<RadioGroup
-					defaultValue={dimensionInputMode}
-					onValueChange={(value) => setDimensionInputMode(value as any)}
-					className="flex items-center gap-4">
-					<div className="flex items-center gap-1">
-						<RadioGroupItem
-							value="manual"
-							id="manual"
-						/>
-						<Label htmlFor="manual">{t("modes.manual")}</Label>
-					</div>
-					<div className="flex items-center gap-1">
-						<RadioGroupItem
-							value="select"
-							id="select"
-						/>
-						<Label htmlFor="select">{t("modes.select")}</Label>
-					</div>
-					<div className="flex items-center gap-1">
-						<RadioGroupItem
-							value="search"
-							id="search"
-						/>
-						<Label htmlFor="search">{t("modes.search")}</Label>
-					</div>
-				</RadioGroup>
-			</div>
+		<div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+			<ReferenceSearchField
+				value={ref1}
+				onChange={handleRef1}
+				label={labels.dim1}
+				dimType={1}
+				recent={recent.dimension1}
+				placeholder={t("searchPlaceholder")}
+			/>
 
-			{dimensionInputMode === "select" && (
-				<>
-					<Label>{dimension1Options?.[0]?.label || t("dimension1")}</Label>
-					<Select
-						value={userDimensionOne}
-						onValueChange={(value) => {
-							setUserDimensionOne(value);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderHeader: {
-									...prev.salesOrderHeader,
-									customersOrderReference: value,
-								},
-							}));
-						}}>
-						<SelectTrigger>
-							<SelectValue
-								placeholder={
-									t("selectPlaceholder") +
-									" " +
-									(dimension1Options?.[0]?.label ?? t("reference"))
-								}
-							/>
-						</SelectTrigger>
-						<SelectContent>
-							{dimension1Options.map((opt) => (
-								<SelectItem
-									key={opt.value}
-									value={opt.value}>
-									{/* {opt.label} -  */}
-									{opt.value}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
+			<ReferenceSearchField
+				value={ref2}
+				onChange={handleRef2}
+				label={labels.dim2}
+				dimType={2}
+				parentDimensionId={entry1?.dimensionId ?? null}
+				recent={recent.dimension2}
+				placeholder={t("searchOrSelect")}
+				helperText={
+					ref1
+						? t("filteredBy", { reference: labels.dim1.toLowerCase() })
+						: undefined
+				}
+			/>
 
-					<Label>{dimension2Options?.[0]?.label || t("dimension2")}</Label>
-					<Select
-						value={userDimensionTwo}
-						onValueChange={(value) => {
-							setUserDimensionTwo(value);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderHeader: {
-									...prev.salesOrderHeader,
-									customerReference: value,
-								},
-							}));
-						}}>
-						<SelectTrigger>
-							<SelectValue
-								placeholder={
-									t("selectPlaceholder") +
-									" " +
-									(dimension2Options?.[0]?.label ?? t("reference"))
-								}
-							/>
-						</SelectTrigger>
-						<SelectContent>
-							{dimension2Options.map((opt) => (
-								<SelectItem
-									key={opt.value}
-									value={opt.value}>
-									{opt.value}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-
-					<Label>{dimension3Options?.[0]?.label || t("dimension3")}</Label>
-					<Select
-						value={userDimensionThree}
-						onValueChange={(value) => {
-							setUserDimensionThree(value);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderLines: prev.salesOrderLines.map((line) => ({
-									...line,
-									accountPart3: value,
-								})),
-							}));
-						}}>
-						<SelectTrigger>
-							<SelectValue
-								placeholder={
-									t("selectPlaceholder") +
-									" " +
-									(dimension3Options?.[0]?.label ?? t("reference"))
-								}
-							/>
-						</SelectTrigger>
-						<SelectContent>
-							{dimension3Options.map((opt) => (
-								<SelectItem
-									key={opt.value}
-									value={opt.value}>
-									{opt.value}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-				</>
-			)}
-
-			{dimensionInputMode === "search" && (
-				<div>
-					<DimensionSearchInput
-						level={1}
-						value={userDimensionOne}
-						onChange={(value) => {
-							setUserDimensionOne(value);
-							setActiveDimension(value ? 1 : null);
-						}}
-						placeholder={t("dimension1")}
-						onSelect={(dim) => {
-							setUserDimensionOne(dim.dimensionName);
-							setUserDimensionOneId(dim.dimensionId.toString());
-							setActiveDimension(null);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderHeader: {
-									...prev.salesOrderHeader,
-									customersOrderReference: dim.dimensionName,
-								},
-							}));
-						}}
-						isVisible={activeDimension === null || activeDimension === 1}
-					/>
-
-					<DimensionSearchInput
-						level={2}
-						value={userDimensionTwo}
-						onChange={(value) => {
-							setUserDimensionTwo(value);
-							setActiveDimension(value ? 2 : null);
-						}}
-						placeholder={t("dimension2")}
-						onSelect={(dim) => {
-							setUserDimensionTwo(dim.dimensionName);
-							setUserDimensionTwoId(dim.dimensionId.toString());
-							setActiveDimension(null);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderHeader: {
-									...prev.salesOrderHeader,
-									customerReference: dim.dimensionName,
-								},
-							}));
-						}}
-						isVisible={activeDimension === null || activeDimension === 2}
-						parentId={userDimensionOneId}
-					/>
-
-					<DimensionSearchInput
-						level={3}
-						value={userDimensionThree}
-						onChange={(value) => {
-							setUserDimensionThree(value);
-							setActiveDimension(value ? 3 : null);
-						}}
-						placeholder={t("dimension3")}
-						onSelect={(dim) => {
-							setUserDimensionThree(dim.dimensionName);
-							setUserDimensionThreeId(dim.dimensionId.toString());
-							setActiveDimension(null);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderLines: prev.salesOrderLines.map((line) => ({
-									...line,
-									accountPart3: dim.dimensionName,
-								})),
-							}));
-						}}
-						isVisible={activeDimension === null || activeDimension === 3}
-						parentId={userDimensionTwoId}
-					/>
-				</div>
-			)}
-
-			{dimensionInputMode === "manual" && (
-				<>
-					<Input
-						type="text"
-						placeholder={t("dimension1")}
-						value={userDimensionOne}
-						maxLength={MAX_DIMENSION_FIELD_LENGTH}
-						onChange={(e) => {
-							const nextValue = e.target.value;
-							setTooLongFields((prev) => ({
-								...prev,
-								dimension1: nextValue.length > MAX_DIMENSION_FIELD_LENGTH,
-							}));
-							const normalizedValue = nextValue.slice(
-								0,
-								MAX_DIMENSION_FIELD_LENGTH,
-							);
-							setUserDimensionOne(normalizedValue);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderHeader: {
-									...prev.salesOrderHeader,
-									customersOrderReference: normalizedValue,
-								},
-							}));
-						}}
-						className="mb-0"
-					/>
-					<CharLimitFeedback
-						valueLength={userDimensionOne.length}
-						maxLength={MAX_DIMENSION_FIELD_LENGTH}
-						showTooLong={tooLongFields.dimension1}
-						exceededText={`Maks ${MAX_DIMENSION_FIELD_LENGTH} tegn`}
-					/>
-					<Input
-						type="text"
-						placeholder={t("dimension2")}
-						value={userDimensionTwo}
-						maxLength={MAX_DIMENSION_FIELD_LENGTH}
-						onChange={(e) => {
-							const nextValue = e.target.value;
-							setTooLongFields((prev) => ({
-								...prev,
-								dimension2: nextValue.length > MAX_DIMENSION_FIELD_LENGTH,
-							}));
-							const normalizedValue = nextValue.slice(
-								0,
-								MAX_DIMENSION_FIELD_LENGTH,
-							);
-							setUserDimensionTwo(normalizedValue);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderHeader: {
-									...prev.salesOrderHeader,
-									customerReference: normalizedValue,
-								},
-							}));
-						}}
-						className="mb-0"
-					/>
-					<CharLimitFeedback
-						valueLength={userDimensionTwo.length}
-						maxLength={MAX_DIMENSION_FIELD_LENGTH}
-						showTooLong={tooLongFields.dimension2}
-						exceededText={`Maks ${MAX_DIMENSION_FIELD_LENGTH} tegn`}
-					/>
-					<Input
-						type="text"
-						placeholder={t("dimension3")}
-						value={userDimensionThree}
-						maxLength={MAX_DIMENSION_FIELD_LENGTH}
-						onChange={(e) => {
-							const nextValue = e.target.value;
-							setTooLongFields((prev) => ({
-								...prev,
-								dimension3: nextValue.length > MAX_DIMENSION_FIELD_LENGTH,
-							}));
-							const normalizedValue = nextValue.slice(
-								0,
-								MAX_DIMENSION_FIELD_LENGTH,
-							);
-							setUserDimensionThree(normalizedValue);
-							setOrderData((prev) => ({
-								...prev,
-								salesOrderLines: prev.salesOrderLines.map((line) => ({
-									...line,
-									accountPart3: normalizedValue,
-								})),
-							}));
-						}}
-						className="mb-0"
-					/>
-					<CharLimitFeedback
-						valueLength={userDimensionThree.length}
-						maxLength={MAX_DIMENSION_FIELD_LENGTH}
-						showTooLong={tooLongFields.dimension3}
-						exceededText={`Maks ${MAX_DIMENSION_FIELD_LENGTH} tegn`}
-					/>
-				</>
-			)}
+			<ReferenceSearchField
+				value={ref3}
+				onChange={handleRef3}
+				label={labels.dim3}
+				dimType={3}
+				parentDimensionId={entry2?.dimensionId ?? null}
+				recent={recent.dimension3}
+				placeholder={t("optional")}
+			/>
 		</div>
 	);
 };
