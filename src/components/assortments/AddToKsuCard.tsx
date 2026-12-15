@@ -8,7 +8,7 @@
  *
  * Visually both are the same card from the Figma: a label, a select of
  * the user's existing KSUs, a primary green "Legg … i KSU" button, and a
- * secondary outline-green "+ Opprett nytt KSU" link that routes to the
+ * secondary outline-green "+ {tk("createNew")}" link that routes to the
  * create wizard.
  *
  * `stacked` controls layout: horizontal (dropdown + buttons in a row) for
@@ -38,6 +38,7 @@ import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { Plus, ShoppingCart } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
 interface Props {
@@ -61,6 +62,7 @@ export function AddToKsuCard({
 	className,
 	disabled = false,
 }: Props) {
+	const tk = useTranslations("Kundekatalog");
 	const router = useRouter();
 	const { data: profile } = useGetProfileData();
 	const isPrivileged =
@@ -83,7 +85,7 @@ export function AddToKsuCard({
 	const handleAdd = async () => {
 		if (!selected || !hasPayload) {
 			toast.error(
-				!selected ? "Velg et KSU først." : "Ingen varer å legge til.",
+				!selected ? tk("selectFirst") : tk("nothingToAdd"),
 			);
 			return;
 		}
@@ -92,10 +94,10 @@ export function AddToKsuCard({
 				assortmentNumber: selected,
 				payload: { productNumbers, itemNumbers },
 			});
-			toast.success("Lagt til i KSU.");
+			toast.success(tk("added"));
 		} catch (e) {
 			console.error("add to KSU failed", e);
-			toast.error("Kunne ikke legge til i KSU.");
+			toast.error(tk("addFailed"));
 		}
 	};
 
@@ -105,7 +107,7 @@ export function AddToKsuCard({
 			onValueChange={setSelected}
 			disabled={disabled || isLoading}>
 			<SelectTrigger className="bg-white">
-				<SelectValue placeholder={isLoading ? "Laster ..." : "Velg KSU ..."} />
+				<SelectValue placeholder={isLoading ? tk("loading") : tk("selectPlaceholder")} />
 			</SelectTrigger>
 			<SelectContent>
 				{items.map((a) => {
@@ -142,7 +144,7 @@ export function AddToKsuCard({
 			onClick={() => router.push("/profile?tab=ksu-create")}
 			className={cn("gap-2", stacked && "w-full")}>
 			<Plus className="h-4 w-4" />
-			Opprett nytt KSU
+			{tk("createNew")}
 		</Button>
 	);
 
@@ -153,7 +155,7 @@ export function AddToKsuCard({
 				className,
 			)}>
 			<label className="mb-2 block text-sm text-[#0F1912]">
-				Velg kundespesifikt utvalg (KSU)
+				{tk("selectLabel")}
 			</label>
 			{stacked ? (
 				<div className="space-y-2">

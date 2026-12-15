@@ -47,7 +47,7 @@
 		"orgSearchHelper": "Org. no. helps us connect your account faster",
 		"orgNumberLabel": "Organization number",
 		"orgNumberPlaceholder": "Write organization number",
-		"orgNumberHint": "6\u201320 characters - fetches name and address automatically",
+		"orgNumberHint": "6–20 characters - fetches name and address automatically",
 		"orgNumberError": "Organization number must be between 6 and 20 characters",
 		"orgSearchError": "Could not find company with this organization number",
 		"search": "Search",
@@ -129,10 +129,10 @@
 		"loadingVariant": "Loading variant...",
 		"unknownAttribute": "Unknown",
 		"itemNumber": "Item number",
-		"inStockDelivery": "In stock \u2013 delivered within 2\u20133 days",
+		"inStockDelivery": "In stock – delivered within 2–3 days",
 		"loadingPrice": "Loading price...",
 		"excludingVat": "excl. VAT",
-		"stockInfo": "Items not in stock can still be ordered \u2013 3 extra days delivery time.",
+		"stockInfo": "Items not in stock can still be ordered – 3 extra days delivery time.",
 		"documentsTitle": "Documentation",
 		"noDocumentsAvailable": "No documents are available for this product.",
 		"noRelatedProducts": "No related products are available for this product.",
@@ -406,7 +406,7 @@
 		"reset": "Reset",
 		"error": {
 			"title": "Noe gikk galt!",
-			"tryAgain": "Pr\u00f8v igjen",
+			"tryAgain": "Prøv igjen",
 			"categoryLoad": "Vi kunne ikke laste kategorien innhold.",
 			"subcategoryLoad": "Vi kunne ikke laste subkategorien innhold."
 		},
@@ -443,7 +443,7 @@
 		},
 		"noResults": {
 			"title": "No results found",
-			"description": "Sorry. We couldn\u2019t find any products matching \"{query}\"",
+			"description": "Sorry. We couldn’t find any products matching \"{query}\"",
 			"tipsTitle": "Tips for better search results:",
 			"tips": {
 				"checkSpelling": "Check the spelling or try alternative spellings",
@@ -467,7 +467,7 @@
 	},
 	"Seo": {
 		"defaultTitle": "TESS - Teknisk Faghandel | Netthandel",
-		"defaultDescription": "Tess er din p\u00e5litelige leverand\u00f8r av byggematerialer, sikkerhetsutstyr og industrielle produkter. Handle trygt og raskt p\u00e5 nett."
+		"defaultDescription": "Tess er din pålitelige leverandør av byggematerialer, sikkerhetsutstyr og industrielle produkter. Handle trygt og raskt på nett."
 	},
 	"CustomerSwitcher": {
 		"title": "Customer Information",
@@ -476,9 +476,9 @@
 		"selectWarehouseLabel": "Warehouses",
 		"selectWarehousePlaceholder": "Select warehouse",
 		"noWarehousesAvailable": "No warehouses available",
-		"selectAssortmentLabel": "Assortments",
-		"selectAssortmentPlaceholder": "Select assortment",
-		"noAssortmentsAvailable": "No assortments available",
+		"selectAssortmentLabel": "Customer catalogue",
+		"selectAssortmentPlaceholder": "Select customer catalogue",
+		"noAssortmentsAvailable": "No customer catalogues available",
 		"selectCompanyLabel": "Company",
 		"selectCompanyPlaceholder": "Select company",
 		"noCompaniesAvailable": "No companies available",
@@ -492,15 +492,15 @@
 			"future": "Future Customer Web"
 		},
 		"customerWeb": {
-			"title": "The future customer web for THM \u2013 shaping the solution together",
-			"description": "We are now building the next-generation customer web for TESS Hose Management (THM). This is more than just an update \u2013 we are developing a modern platform that combines e-commerce with advanced decision support, giving you full insight and control over hoses and equipment.",
+			"title": "The future customer web for THM – shaping the solution together",
+			"description": "We are now building the next-generation customer web for TESS Hose Management (THM). This is more than just an update – we are developing a modern platform that combines e-commerce with advanced decision support, giving you full insight and control over hoses and equipment.",
 			"feedbackPrompt": "Do you have wishes or suggestions?",
-			"feedbackSubtext": "Leave us feedback \u2013 your experience is important to us.",
+			"feedbackSubtext": "Leave us feedback – your experience is important to us.",
 			"feedbackButton": "Give feedback"
 		},
 		"otherSection": {
-			"title": "Another section \u2013 sample text",
-			"description": "This view shows the content when the user selects the \u201cFuture Customer Web\u201d option.",
+			"title": "Another section – sample text",
+			"description": "This view shows the content when the user selects the “Future Customer Web” option.",
 			"cta": "Read more"
 		},
 		"imageAlt": "THM customer web promo",
@@ -554,18 +554,18 @@
 		"answers": {
 			"accountFromBefore": "We have launched a new and more secure online store.\nFor security reasons we cannot automatically transfer old users.\nTherefore everyone must create a new user before they can shop again.",
 			"howToGetAccess": "You must have a customer number with TESS to be able to shop.\n\nHere's how to do it:\n1. Go to tessix.no and choose @@LOGIN_LINK@@.\n2. Create a user with your email address.\n3. Fill in which company you belong to, and which TESS service center you use.\n4. Submit the form. We will connect your user to the correct customer number, prices and stock.\n\nYou will receive a welcome email when you are ready to shop.",
-			"howToBecomeCustomer": "If your company does not yet have a customer number with TESS, you can become a customer by:\n\u2022 contacting the switchboard/reception at tess@tess.no, or\n\u2022 filling out @@KUNDESKJEMA_LINK@@ on our website.",
+			"howToBecomeCustomer": "If your company does not yet have a customer number with TESS, you can become a customer by:\n• contacting the switchboard/reception at tess@tess.no, or\n• filling out @@KUNDESKJEMA_LINK@@ on our website.",
 			"howToBecomeCustomerLinkText": "the customer form",
-			"wrongNameWhenRegistering": "You can change your name under \u201cMy settings\u201d.\nGo to your profile, open \u201cMy settings\u201d, update the name and save the changes.",
+			"wrongNameWhenRegistering": "You can change your name under “My settings”.\nGo to your profile, open “My settings”, update the name and save the changes.",
 			"openingHours": "The online store is open 24/7.\nMost service centers are open from 07:00 to 16:00.",
 			"delivery": "For questions about delivery, contact your local sales representative or your nearest TESS service center.\nYou can also contact our central customer center.",
-			"forgotPassword": "If you log in with an email address:\n1. Go to tessix.no and select \u201cLog in or create user\u201d.\n2. Enter your email address and click \u201cNext\u201d.\n3. If the address is registered, you will see \u201cForgotten your password?\u201d.\n4. Click there and follow the instructions to receive an email with a link to set a new password.\n\nIf you log in via your company's SSO, use your company's own procedure for forgotten passwords or contact the IT department.",
+			"forgotPassword": "If you log in with an email address:\n1. Go to tessix.no and select “Log in or create user”.\n2. Enter your email address and click “Next”.\n3. If the address is registered, you will see “Forgotten your password?”.\n4. Click there and follow the instructions to receive an email with a link to set a new password.\n\nIf you log in via your company's SSO, use your company's own procedure for forgotten passwords or contact the IT department.",
 			"addToOrder": "It is not possible to add items to an order that has already been sent.\nYou must place a new order.",
-			"orderHistoryAndStatus": "When you are logged in, go to \u201cMy page\u201d.\nYou will find \u201cMy page\u201d by clicking on the profile icon and selecting \u201cGo to my page\u201d.",
-			"whyNoPrices": "If you don't see prices, or the prices seem wrong, check the following first:\n\u2022 Is the user created and approved in the online store?\n\u2022 Are you logged in?\n\u2022 Is the user linked to the correct customer number and local warehouse in your profile?\n\nIf all of this is in place and the prices still don't match, or something is unclear, contact netthandel@tess.no.",
+			"orderHistoryAndStatus": "When you are logged in, go to “My page”.\nYou will find “My page” by clicking on the profile icon and selecting “Go to my page”.",
+			"whyNoPrices": "If you don't see prices, or the prices seem wrong, check the following first:\n• Is the user created and approved in the online store?\n• Are you logged in?\n• Is the user linked to the correct customer number and local warehouse in your profile?\n\nIf all of this is in place and the prices still don't match, or something is unclear, contact netthandel@tess.no.",
 			"agreementPricesInStore": "Yes. When your user is linked to the correct customer number, you will see the company's agreement prices in the online store.\nThe prices displayed are already discounted according to your discount agreement.\nYou will see the discount when you add a product to the shopping cart.",
 			"notFound": "Contact your regular TESS customer contact.\nIf you don't have a customer contact, you can send an email to netthandel@tess.no.",
-			"whereFindCatalog": "If you have multiple catalogs, you can select them in the search field at the top of the page.\n\u2022 Click on the catalog selector next to the search field, and select the desired product catalog or assortment.\n\nIf you are missing catalogs that you believe you should have access to, send an email to netthandel@tess.no.\nWe will check your access and help you further.",
+			"whereFindCatalog": "If you have multiple catalogs, you can select them in the search field at the top of the page.\n• Click on the catalog selector next to the search field, and select the desired product catalog or assortment.\n\nIf you are missing catalogs that you believe you should have access to, send an email to netthandel@tess.no.\nWe will check your access and help you further.",
 			"missingProduct": "Contact your customer contact or your local TESS service center.\nThey can help you find the right product or an alternative.",
 			"howToAddDeliveryAddresses": "You select the delivery address during checkout when ordering items.\nYou can then use a saved address or enter a new one.\nThe first time, you must create and save the delivery address yourself.\nOnce the address is saved, you can select it during checkout.",
 			"contactErrors": "If you experience technical errors, login problems, or other issues, you can send an email to netthandel@tess.no.\nYou can also call TESS Online Store at 32 84 41 50.",
@@ -577,7 +577,7 @@
 			"no": "No",
 			"thanks": "Thanks for your feedback!",
 			"closing": "We hope you found what you needed. Have a great day!",
-			"helpText": "Contact us and we\u2019ll do our best to help you. We also use your input to improve the FAQ page.",
+			"helpText": "Contact us and we’ll do our best to help you. We also use your input to improve the FAQ page.",
 			"whatWereYouLookingFor": "What were you looking for?",
 			"placeholder": "Tell us what you were looking for",
 			"contactQuestion": "Would you like to be contacted regarding the answer? We will contact you via your registered email.",
@@ -601,11 +601,11 @@
 			},
 			"deliveries": {
 				"title": "Deliveries",
-				"content": "At the customer\u2019s expense."
+				"content": "At the customer’s expense."
 			},
 			"ownership": {
 				"title": "Ownership",
-				"content": "The seller retains ownership of the sold goods until the purchase price, including interest and costs, has been paid in full (ref: The Mortgage Act, in particular \u00a73-15). Invoicing fee: NOK 65,- + VAT."
+				"content": "The seller retains ownership of the sold goods until the purchase price, including interest and costs, has been paid in full (ref: The Mortgage Act, in particular §3-15). Invoicing fee: NOK 65,- + VAT."
 			},
 			"returns": {
 				"title": "Returns",
@@ -777,12 +777,12 @@
 	},
 	"Checkout": {
 		"variantModalHeader": {
-			"viewAllDetails": "View all details \u2192",
+			"viewAllDetails": "View all details →",
 			"fallbackDescription": "Pick a variant from the table below to see details and add it to your cart."
 		},
 		"placerBanner": {
 			"title": "Shipping to placer",
-			"body": "Order will ship to {name} \u2013 {address}"
+			"body": "Order will ship to {name} – {address}"
 		},
 		"modals": {
 			"feedback": {
@@ -888,7 +888,7 @@
 			"project": "Project",
 			"department": "Department",
 			"category": "Category",
-			"notSpecified": "\u2013"
+			"notSpecified": "–"
 		},
 		"errors": {
 			"selectAddress": "Please select an address",
@@ -924,7 +924,7 @@
 			"save": "Save Contact Person",
 			"cancel": "Cancel",
 			"fetchedFromProfile": "Fetched from profile",
-			"phoneMissing": "Phone number missing \u2013 please fill it in!"
+			"phoneMissing": "Phone number missing – please fill it in!"
 		},
 		"address": {
 			"title": "Your Address",
@@ -1165,7 +1165,7 @@
 			"originalComment": "Original comment",
 			"commentEnd1": "Comment for end 1",
 			"commentEnd2": "Comment for end 2",
-			"angle": "0\u00b0"
+			"angle": "0°"
 		}
 	},
 	"S2EquipmentsAccordion": {
@@ -1236,7 +1236,7 @@
 			"title": "No requests yet.",
 			"instruction1": "How to do it: describe the need, select products and send to TESS.",
 			"instruction2": "After sending, the RFQ will appear here with status and date.",
-			"instruction3": "From Equipment List: select units \u2192 Actions \u2192 Send request.",
+			"instruction3": "From Equipment List: select units → Actions → Send request.",
 			"goToEquipmentList": "Go to equipment list"
 		},
 		"rfqListTitle": "Requests (RFQ)",
@@ -1579,7 +1579,7 @@
 		"insert": "Insert",
 		"inner": "Inner",
 		"marking": "Marking",
-		"temperature": "Temperature \u00b0c:",
+		"temperature": "Temperature °c:",
 		"outer": "Outer",
 		"closeWindow": "Close Window"
 	},
@@ -1603,7 +1603,7 @@
 		"showAll": "Show all",
 		"goToCart": "Go to cart",
 		"placer": {
-			"shipTo": "Ship to: {name} \u2013 {address}"
+			"shipTo": "Ship to: {name} – {address}"
 		}
 	},
 	"ProfilePage": {
@@ -1692,7 +1692,7 @@
 			"title": "Select only the fields you want to change",
 			"subtitle": "You can add more options for the users. Fields you don't select will not be changed.",
 			"howItWorks": "How the update works:",
-			"point1": "New options are added \u2013 previous access is retained.",
+			"point1": "New options are added – previous access is retained.",
 			"point2": "To remove access, it must be done for each user."
 		},
 		"access": "Access",
@@ -1978,5 +1978,72 @@
 		"assignedTo": {
 			"label": "Assigned to"
 		}
+	},
+	"Kundekatalog": {
+		"addCartToCatalogue": "Add all items in the cart to a customer catalogue",
+		"addFailed": "Could not add to the customer catalogue.",
+		"addItem": "Add to customer catalogue",
+		"added": "Added to the customer catalogue.",
+		"adjust": "Adjust the customer catalogue",
+		"adminLabel": "Administrator:",
+		"adminSearchLabel": "Search for the customer catalogue you want to manage",
+		"adminSubtitle": "Select a customer catalogue and manage it here.",
+		"adminTitle": "Manage customer catalogues",
+		"chooseCategories": "Choose which categories the customer catalogue should include.",
+		"clearSearch": "Clear search",
+		"copyBody": "Start from an existing customer catalogue and adjust it.",
+		"copyCategories": "Choose which categories to copy from the customer catalogue.",
+		"copyFromLabel": "Choose the customer catalogue to copy",
+		"createButton": "Create customer catalogue",
+		"createFailed": "Could not create the customer catalogue. Try again or contact an administrator.",
+		"createNew": "Create new customer catalogue",
+		"createSubtitle": "Make a customer catalogue with the items the customer needs.",
+		"createTitle": "Create new customer catalogue",
+		"created": "Customer catalogue created.",
+		"createdFromExcel": "Customer catalogue created from the Excel template.",
+		"creating": "Creating …",
+		"customersLinked": "{count} customers linked to this customer catalogue",
+		"customizeSourceTitle": "Adjust the source catalogue",
+		"customizeTess": "Adjust the selection from the TESS catalogue",
+		"customizeTessTitle": "Adjust the TESS catalogue",
+		"delete": "Delete customer catalogue",
+		"deleteConfirmTitle": "Delete the customer catalogue?",
+		"deleteFailed": "Could not delete the customer catalogue.",
+		"deleteForbidden": "You do not have access to delete this customer catalogue.",
+		"deleteInUse": "The customer catalogue is the default for {users} user(s) and cannot be deleted.",
+		"deleted": "Customer catalogue “{name}” deleted.",
+		"deleting": "Deleting …",
+		"drawerTitle": "Create and adjust customer catalogue",
+		"editName": "Edit name",
+		"excelIntro": "Use the Excel template to create or update a customer catalogue. Download the template, fill it in in Excel and upload it here.",
+		"excelNewBody": "Download the template, fill it in in Excel and upload it to create a new customer catalogue.",
+		"exportBody": "Download the customer catalogue as an Excel file with products and categories.",
+		"exportTitle": "Export the customer catalogue",
+		"groupStructure": "Group structure:",
+		"listTitle": "Customer catalogues ({count})",
+		"loadFailed": "Could not load the customer catalogue.",
+		"loading": "Loading …",
+		"menu": "Customer catalogues",
+		"nameAria": "Customer catalogue name",
+		"nameLabel": "Customer catalogue:",
+		"namePlaceholder": "Name the customer catalogue …",
+		"newBody": "The customer catalogue is created with the categories and subcategories from the TESS catalogue.",
+		"nextStepBody": "You can now add items to the customer catalogue from Tessix.no. To change categories or structure, go to “Manage customer catalogues” in the menu.",
+		"noSource": "None (new customer catalogue)",
+		"noneFound": "No customer catalogues found.",
+		"nothingToAdd": "No items to add.",
+		"optionCopy": "Copy a customer catalogue you have access to",
+		"optionExcel": "Create customer catalogue from Excel template",
+		"optionNew": "Create new customer catalogue",
+		"optionOwn": "Create customer catalogue with your own groups",
+		"ownGroupsBody": "The customer catalogue is created without groups. You create and arrange them yourself. Best for small catalogues.",
+		"selectFirst": "Choose a customer catalogue first.",
+		"selectFromList": "Select a customer catalogue in the list to manage it.",
+		"selectLabel": "Choose customer catalogue",
+		"selectPlaceholder": "Choose customer catalogue …",
+		"updated": "The customer catalogue is updated",
+		"upload": "Upload customer catalogue",
+		"uploaded": "Uploaded:",
+		"uploading": "Uploading …"
 	}
 }

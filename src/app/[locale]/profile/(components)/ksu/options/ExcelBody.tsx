@@ -65,6 +65,7 @@ import {
 	Upload,
 	X,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
 type ExcelMode = "new-catalog" | "update-existing";
@@ -84,6 +85,7 @@ interface Props {
 }
 
 export function ExcelBody({ wizard, onCreated, onHandleChange }: Props) {
+	const tk = useTranslations("Kundekatalog");
 	const [mode, setMode] = React.useState<ExcelMode>("new-catalog");
 
 	// File selection + upload state
@@ -157,7 +159,7 @@ export function ExcelBody({ wizard, onCreated, onHandleChange }: Props) {
 				assortmentName:
 					activeDestination === "new" ? newCatalogName.trim() : undefined,
 			});
-			toast.success("KSU opprettet fra Excel-mal.");
+			toast.success(tk("createdFromExcel"));
 			onCreated?.(res.assortmentNumber);
 			wizard.reset();
 		} catch (e) {
@@ -219,8 +221,7 @@ export function ExcelBody({ wizard, onCreated, onHandleChange }: Props) {
 	return (
 		<div className="space-y-6 pt-4">
 			<p className="text-sm text-[#5A615D]">
-				Bruk Excel-mal for å opprette eller oppdatere KSU. Last ned en standard
-				mal, fyll den ut i Excel og last den opp i denne veiviseren.
+				{tk("excelIntro")}
 			</p>
 
 			{/* ---------------- 1. Velg handling ---------------- */}
@@ -244,8 +245,7 @@ export function ExcelBody({ wizard, onCreated, onHandleChange }: Props) {
 							{mode === "new-catalog" && (
 								<>
 									<p className="text-xs text-[#5A615D]">
-										Last ned en standard Excel-mal, fyll den ut i Excel og last
-										den opp for å opprette et nytt KSU.
+										{tk("excelNewBody")}
 									</p>
 									<Button
 										variant="greenSolid"
@@ -326,11 +326,11 @@ export function ExcelBody({ wizard, onCreated, onHandleChange }: Props) {
 					disabled={!file || validateMutation.isPending}
 					onClick={handleUpload}>
 					<Upload className="h-4 w-4" />
-					{validateMutation.isPending ? "Laster opp ..." : "Last opp KSU"}
+					{validateMutation.isPending ? tk("uploading") : tk("upload")}
 				</Button>
 				{uploadedFileName && (
 					<p className="text-sm text-[#0F1912]">
-						<span className="text-[#5A615D]">KSU lastet opp:</span>{" "}
+						<span className="text-[#5A615D]">{tk("uploaded")}</span>{" "}
 						<span className="font-medium">{uploadedFileName}</span>
 					</p>
 				)}

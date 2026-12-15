@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { AssortmentWizardController } from "@/hooks/useAssortmentWizard";
 import { Settings2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { NameAvailabilityHint } from "./NameAvailabilityHint";
 import { TilpassKatalogDrawer } from "../sections/TilpassKatalogDrawer";
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function OpprettNyBody({ wizard }: Props) {
+	const tk = useTranslations("Kundekatalog");
 	const [drawerOpen, setDrawerOpen] = React.useState(false);
 	const selectedCount = wizard.formData.selectedCategoryNumbers.size;
 
@@ -25,8 +27,8 @@ export function OpprettNyBody({ wizard }: Props) {
 				<Input
 					value={wizard.formData.name}
 					onChange={(e) => wizard.setMeta({ name: e.target.value })}
-					placeholder="Skriv navn på utvalget ..."
-					aria-label="Navn på KSU"
+					placeholder={tk("namePlaceholder")}
+					aria-label={tk("nameAria")}
 				/>
 				<NameAvailabilityHint
 					name={wizard.formData.name}
@@ -42,7 +44,7 @@ export function OpprettNyBody({ wizard }: Props) {
 				<Textarea
 					value={wizard.formData.description}
 					onChange={(e) => wizard.setMeta({ description: e.target.value })}
-					placeholder="Beskriv utvalget ..."
+					placeholder={tk("descriptionPlaceholder")}
 					rows={3}
 				/>
 			</div>
@@ -52,7 +54,7 @@ export function OpprettNyBody({ wizard }: Props) {
 					Tilpass visning av Tessix-katalogen
 				</h4>
 				<p className="text-xs text-[#5A615D]">
-					KSU-et opprettes med standard kategorier og underkategorier fra TESSIX.
+					{tk("newBody")}
 				</p>
 				<Button
 					variant="outlineGreen"
@@ -60,7 +62,7 @@ export function OpprettNyBody({ wizard }: Props) {
 					onClick={() => setDrawerOpen(true)}
 					className="gap-2">
 					<Settings2 className="h-4 w-4" />
-					Tilpass TESS katalogutvalg
+					{tk("customizeTess")}
 					{selectedCount > 0 && (
 						<span className="ml-1 rounded-full bg-[#DCF7E0] px-2 py-0.5 text-xs font-medium text-[#1C6D2C]">
 							{selectedCount}

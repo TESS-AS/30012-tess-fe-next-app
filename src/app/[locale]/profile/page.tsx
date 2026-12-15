@@ -511,8 +511,8 @@ export default function ProfilePage() {
 			// THM Projects (MSL) tabs
 			"thm-active-projects": "Active Projects",
 			// KSU (Kundespesifikke utvalg) tabs
-			"ksu-create": "Opprett nytt KSU",
-			"ksu-admin": "Administrer KSU",
+			"ksu-create": t("Kundekatalog.createNew"),
+			"ksu-admin": t("Kundekatalog.adminTitle"),
 		};
 
 		const isThmTab = activeTab?.startsWith("thm-");
@@ -706,16 +706,16 @@ export default function ProfilePage() {
 														},
 														{
 															href: "#ksu",
-															label: "Kundespesifikke utvalg (KSU)",
+															label: t("Kundekatalog.menu"),
 															icon: KsuNavIcon,
 															subitems: [
 																{
 																	href: "ksu-create",
-																	label: "Opprett nytt KSU",
+																	label: t("Kundekatalog.createNew"),
 																},
 																{
 																	href: "ksu-admin",
-																	label: "Administrer KSU",
+																	label: t("Kundekatalog.adminTitle"),
 																},
 															],
 														},

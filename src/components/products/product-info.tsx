@@ -71,6 +71,7 @@ export function ProductInfo({
 	selectedQuantity,
 	onQuantityChange,
 }: ProductInfoProps) {
+	const tk = useTranslations("Kundekatalog");
 	const firstItemNumber = variants?.[0]?.itemNumber;
 	const t = useTranslations("Product");
 	const { data: profile } = useGetProfileData();
@@ -716,7 +717,7 @@ export function ProductInfo({
 					<AddToKsuCard
 						productNumbers={productNumber ? [productNumber] : undefined}
 						itemNumbers={selectedItemNumber ? [selectedItemNumber] : undefined}
-						actionLabel="Legg vare i KSU"
+						actionLabel={tk("addItem")}
 					/>
 
 					{contentDescription && (
