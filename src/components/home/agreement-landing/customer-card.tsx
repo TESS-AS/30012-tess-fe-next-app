@@ -86,7 +86,7 @@ export function CustomerCard({ customerNumber, content }: CustomerCardProps) {
 							{keyAccountManager.email && (
 								<Button
 									asChild
-									variant="darkGreen"
+									variant="outlineGreen"
 									size="sm"
 									className="gap-1.5 text-xs">
 									<a href={`mailto:${keyAccountManager.email}`}>
