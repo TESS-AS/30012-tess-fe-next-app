@@ -984,6 +984,13 @@
 			"dimension1": "Referanse 1",
 			"dimension2": "Referanse 2",
 			"dimension3": "Referanse 3",
+			"searchPlaceholder": "Skriv eller søk",
+			"searchOrSelect": "Skriv eller velg",
+			"optional": "Valgfritt",
+			"recent": "Sist brukt",
+			"storedValues": "Lagrede verdier",
+			"useAsFreeText": "Bruk «{value}» som fritekst",
+			"filteredBy": "Forslag filtreres på {reference}",
 			"modes": {
 				"select": "Velg",
 				"search": "Søk",
