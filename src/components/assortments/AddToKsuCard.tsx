@@ -125,6 +125,7 @@ export function AddToKsuCard({
 		</Select>
 	);
 
+	const label = addMutation.isPending ? "Legger til ..." : actionLabel;
 	const primaryButton = (
 		<Button
 			variant="greenSolid"
@@ -132,9 +133,13 @@ export function AddToKsuCard({
 			disabled={
 				disabled || !selected || !hasPayload || addMutation.isPending
 			}
+			title={label}
 			className={cn("gap-2", stacked && "w-full")}>
-			<ShoppingCart className="h-4 w-4" />
-			{addMutation.isPending ? "Legger til ..." : actionLabel}
+			<ShoppingCart className="h-4 w-4 shrink-0" />
+			{/* Long labels ("Legg alle varer fra handlekurven i kundekatalog")
+			    truncate rather than overflow the button. Full text in a
+			    native tooltip via the Button's `title` attr on hover. */}
+			<span className="min-w-0 truncate">{label}</span>
 		</Button>
 	);
 
