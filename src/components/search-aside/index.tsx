@@ -9,6 +9,7 @@ export type CategoryLink = {
 	name: string;
 	count: number;
 	slug?: string[]; // Optional slug array for building URLs
+	parents?: string[]; // Names of the parent categories, root first (4840)
 };
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -28,21 +29,6 @@ const highlightMatch = (text: string, query: string) => {
 			<span key={i}>{part}</span>
 		),
 	);
-};
-
-const prettifySlug = (slug: string) =>
-	slug
-		.split("-")
-		.map((part, i) =>
-			i === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part,
-		)
-		.join(" ");
-
-const getCategoryDisplayName = (cat: CategoryLink): string => {
-	if (cat.slug && cat.slug.length > 0) {
-		return prettifySlug(cat.slug[0]);
-	}
-	return cat.name;
 };
 
 export default function SearchAside({
@@ -73,9 +59,9 @@ export default function SearchAside({
 	const t = useTranslations();
 
 	return (
-		<div className="col-span-1 space-y-5">
+		<div className="space-y-5">
 			<div>
-				<h4 className="mb-2 text-base font-semibold text-[#0F1912]">
+				<h4 className="mb-1.5 px-2 text-xs font-bold tracking-[0.08em] text-[#4A524D] uppercase">
 					{t("Search.suggestions")}
 				</h4>
 				{suggestions?.length ? (
@@ -88,8 +74,8 @@ export default function SearchAside({
 										type="button"
 										onClick={() => onPick(href)}
 										title={suggestion}
-										className="flex w-full items-center gap-2 py-1 text-left text-sm text-[#0F1912] hover:underline">
-										<Search className="h-4 w-4 shrink-0 text-[#009640]" />
+										className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[15px] text-[#0F1912] hover:bg-white">
+										<Search className="h-4 w-4 shrink-0 text-[#4A524D]" />
 										<span className="min-w-0 flex-1 truncate">
 											{highlightMatch(suggestion, query)}
 										</span>
@@ -106,7 +92,7 @@ export default function SearchAside({
 			</div>
 
 			<div>
-				<h4 className="mb-2 text-base font-semibold text-[#0F1912]">
+				<h4 className="mb-1.5 px-2 text-xs font-bold tracking-[0.08em] text-[#4A524D] uppercase">
 					{t("Search.categories")}
 				</h4>
 				{categories?.length ? (
@@ -116,20 +102,26 @@ export default function SearchAside({
 							: categories
 						).map((cat) => {
 							const href = buildCategoryHref(cat);
-							const displayName = getCategoryDisplayName(cat);
+							// 4840: show the category's own name with its parent path,
+							// not the top-level slug repeated for every hit.
+							const parentPath = (cat.parents ?? []).join(" › ");
 							return (
 								<li key={cat.id}>
 									<button
 										type="button"
 										onClick={() => onPick(href)}
-										title={`"${query}" i ${displayName}`}
-										className="flex w-full items-center gap-2 py-1 text-left text-sm text-[#0F1912] hover:underline">
-										<Folder className="h-4 w-4 shrink-0 text-[#009640]" />
-										<span className="min-w-0 flex-1 truncate">
-											<span className="font-bold text-[#009640]">
-												&ldquo;{query}&rdquo;
-											</span>{" "}
-											i {displayName}
+										title={`"${query}" i ${cat.name}`}
+										className="flex w-full items-start gap-2.5 rounded-md px-2 py-1.5 text-left text-[#0F1912] hover:bg-white">
+										<Folder className="mt-0.5 h-4 w-4 shrink-0 text-[#4A524D]" />
+										<span className="min-w-0 flex-1">
+											<span className="block truncate text-[15px] font-semibold">
+												{cat.name}
+											</span>
+											{parentPath && (
+												<span className="block truncate text-[13px] text-[#4A524D]">
+													{parentPath}
+												</span>
+											)}
 										</span>
 									</button>
 								</li>

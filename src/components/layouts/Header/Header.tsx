@@ -41,7 +41,11 @@ import { useOrderSummary } from "@/hooks/useOrderSummary";
 import { useRouter } from "@/i18n/navigation";
 import { useAppContext } from "@/lib/appContext";
 import { useCategories } from "@/lib/CategoriesProvider";
-import { buildCategoryPath, findCategoryByGroupId } from "@/lib/category-utils";
+import {
+	buildCategoryNamePath,
+	buildCategoryPath,
+	findCategoryByGroupId,
+} from "@/lib/category-utils";
 import { useSearchStore } from "@/lib/searchStore";
 import { isTessEmployeeEmail } from "@/lib/user";
 import { cn } from "@/lib/utils";
@@ -211,7 +215,12 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 	const searchCategories = useMemo(() => {
 		if (!searchData?.categories || !categories) return [];
 
-		return searchData.categories.map((searchCategory) => {
+		// 4840: the API can return several hits in the same category, and the
+		// aside used to show only the top-level slug for each ("Vern klaer og
+		// sko" three times). Show each category once, by its own name, with its
+		// parents as a path.
+		const seen = new Set<string>();
+		return searchData.categories.flatMap((searchCategory) => {
 			// Find the category in the category tree using categoryNumber (which matches groupId)
 			const { categoryNumber } = searchCategory;
 			const foundCategory = categoryNumber
@@ -220,19 +229,27 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 
 			// Build URL path from category tree if found
 			let urlPath: string[] | null = null;
+			let namePath: string[] | null = null;
 			if (foundCategory && categories) {
 				urlPath = buildCategoryPath(categories, foundCategory);
+				namePath = buildCategoryNamePath(categories, foundCategory);
 			}
 
 			// Use category name from found category, or fallback to API name
-			const displayName = foundCategory?.name || searchCategory.name;
+			const displayName = (foundCategory?.name || searchCategory.name || "").trim();
+			const id = String(categoryNumber || displayName);
+			if (!displayName || seen.has(id)) return [];
+			seen.add(id);
 
-			return {
-				id: categoryNumber || searchCategory.name,
-				name: displayName,
-				count: searchCategory.productVariantCount || 0,
-				slug: urlPath || searchCategory.slug || [], // Use path from category tree, fallback to API slug
-			};
+			return [
+				{
+					id,
+					name: displayName,
+					parents: namePath ? namePath.slice(0, -1) : [],
+					count: searchCategory.productVariantCount || 0,
+					slug: urlPath || searchCategory.slug || [], // Use path from category tree, fallback to API slug
+				},
+			];
 		});
 	}, [searchData?.categories, categories]);
 
@@ -567,13 +584,12 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 								{searchQuery && !isDesktopOverlayDismissed && (
 									<div
 									className={cn(
-										"animate-in fade-in-0 zoom-in-95 absolute top-full left-0 z-[11] mt-1 flex max-h-[80vh] flex-col border border-gray-200 border-t-[3px] border-t-[#009640] bg-white shadow-lg duration-200",
-										profile && assortments.length > 0
-											? "-right-[120px]"
-											: "-right-[250px]",
+										// 4840: fixed width aligned with the search field, taller, and
+										// separated from the page by radius and shadow instead of a green top bar.
+										"animate-in fade-in-0 zoom-in-95 absolute top-full left-0 z-[11] mt-2 flex max-h-[calc(100vh-120px)] w-[880px] max-w-[calc(100vw-48px)] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_24px_64px_rgba(10,25,15,0.28)] duration-200",
 									)}>
-								<div className="grid flex-1 grid-cols-3 gap-4 overflow-y-auto p-4">
-										<div className="col-span-1 space-y-4 pr-4">
+								<div className="flex min-h-0 flex-1">
+										<div className="w-[236px] shrink-0 overflow-y-auto border-r border-gray-200 bg-[#F5F7F6] px-3 py-4">
 											<SearchAside
 												suggestions={searchData?.suggestions ?? []}
 												categories={searchCategories}
@@ -581,9 +597,9 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 												onPick={handlePick}
 											/>
 										</div>
-										<div className="col-span-2 border-l border-gray-200 pl-4">
-											<div className="mb-3 flex items-center justify-between">
-												<h3 className="text-base font-semibold">
+										<div className="min-w-0 flex-1 overflow-y-auto px-4 py-4">
+											<div className="mb-2 flex items-center justify-between px-2">
+												<h3 className="text-lg font-bold text-[#0F1912]">
 													{t("Search.resultsTitle", {
 														default: "Dine treff",
 													})}

@@ -194,6 +194,32 @@ export function buildCategoryPath(
 	return null;
 }
 
+/**
+ * Like buildCategoryPath, but returns display names from root to the target
+ * category (e.g. ["Vern, Klær og Sko", "Bekledning", "Bukser"]).
+ * 4840: used by the search overlay to show where a category sits.
+ */
+export function buildCategoryNamePath(
+	categories: Category[],
+	targetCategory: Category,
+	path: string[] = [],
+): string[] | null {
+	for (const category of categories) {
+		if (category.groupId === targetCategory.groupId) {
+			return [...path, category.name];
+		}
+		if (category.subcategories?.length) {
+			const result = buildCategoryNamePath(
+				category.subcategories,
+				targetCategory,
+				[...path, category.name],
+			);
+			if (result) return result;
+		}
+	}
+	return null;
+}
+
 export async function fetchProducts(
 	categoryNumber: string | null,
 	searchTerm: string | null,

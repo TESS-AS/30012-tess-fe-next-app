@@ -1,16 +1,15 @@
 // ProductItem.tsx
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Modal, ModalHeader, ModalTitle } from "@/components/ui/modal";
 import { useProfile } from "@/contexts/ProfileContext";
 import { useGetColumnAttributes } from "@/hooks/useGetColumnAttributes";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { setProductReturnTarget } from "@/lib/productReturnNavigation";
-import { categoryTreeToUrlPath, cn } from "@/lib/utils";
+import { categoryTreeToUrlPath } from "@/lib/utils";
 import { loadCategoryTree } from "@/services/categories.service";
 import { IProductSearch } from "@/types/search.types";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
@@ -122,20 +121,19 @@ export function ProductItem({
 	}, [product.productNumber, product.productName, product.redirect, locale]);
 
 	const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	// 4840: highlight only the first match per text, as bold green text.
+	// Names like "(BUKSE) BUKSE HH 77521" otherwise got two green boxes.
 	const highlightParts = (text: string, matches: string[] = []) => {
 		if (!text || !matches.length) return text;
-		const lower = matches.map((m) => m.toLowerCase());
-		const re = new RegExp(`(${matches.map(escapeRe).join("|")})`, "gi");
-		return text.split(re).map((part, i) =>
-			lower.includes(part.toLowerCase()) ? (
-				<span
-					key={i}
-					className="bg-[#DCF7E0] px-1.5 py-0.5 font-semibold">
-					{part}
-				</span>
-			) : (
-				part
-			),
+		const re = new RegExp(matches.map(escapeRe).join("|"), "i");
+		const m = re.exec(text);
+		if (!m) return text;
+		return (
+			<>
+				{text.slice(0, m.index)}
+				<span className="font-extrabold text-[#006B2E]">{m[0]}</span>
+				{text.slice(m.index + m[0].length)}
+			</>
 		);
 	};
 
@@ -202,83 +200,79 @@ export function ProductItem({
 				className="cursor-pointer">
 				<div
 					key={product.productNumber}
-					className="group flex w-full cursor-pointer flex-col gap-3 border-b border-gray-200 py-3">
-					<div className="flex items-start gap-3 sm:gap-4">
-						<div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md sm:h-20 sm:w-20">
-							{product.thumbnail ? (
-								<Image
-									src={product.thumbnail}
-									alt={product.productName}
-									unoptimized
-									width={80}
-									height={80}
-									className="max-h-16 max-w-16 object-contain sm:max-h-20 sm:max-w-20"
-									loading="eager"
-								/>
-							) : (
-								<div className="h-16 w-16 rounded bg-gray-300 sm:h-20 sm:w-20" />
-							)}
-						</div>
-						<div className="flex min-w-0 flex-1 flex-col">
-							<Link
-								className="w-fit"
-								href={productLink}
-								onClick={captureReturnTarget}>
-								<span className="text-sm font-bold text-[#0F1912]">
-									{highlightParts(product.productName, matchedAttributes)}
-								</span>
-							</Link>
-							<div className="mt-2 flex items-center justify-between gap-2">
-								<span className="text-sm font-normal text-[#5A615D]">
-									{t("Search.itemNumber", { default: "Varenummer" })}:{" "}
-									<span className="font-semibold text-[#0F1912]">
-										{(product.itemNumber || product.productNumber).toUpperCase()}
-									</span>
-								</span>
-								{product.inStock && (
-									<span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#DCF7E0] px-2 py-1 text-xs font-medium text-[#005522]">
-										<BadgeCheck className="h-4 w-4 fill-[#005522] text-white" />
-										{t("Search.inMainWarehouse")}
-									</span>
-								)}
-							</div>
-							{product.itemName && (
-								<p className="mt-0.5 truncate text-sm text-[#5A615D]">
-									{product.itemName}
-								</p>
-							)}
-							{attributePills.length > 0 && (
-								<div className="mt-2 flex flex-wrap gap-2">
-									{attributePills.map((value, i) => (
-										<span
-											key={i}
-											className="inline-flex items-center rounded bg-[#E8EAE9] px-2 py-1 text-sm font-normal text-[#0F1912]">
-											{value}
-										</span>
-									))}
-								</div>
-							)}
-						</div>
+					className="group flex w-full cursor-pointer items-center gap-3 rounded-xl p-2 hover:bg-[#F6FAF7] sm:gap-[18px] sm:p-2.5">
+					{/* 4840: larger image on a fixed grey tile, so nothing jumps while it loads. */}
+					<div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[#F3F4F3] sm:h-[150px] sm:w-[150px]">
+						{product.thumbnail ? (
+							<Image
+								src={product.thumbnail}
+								alt={product.productName}
+								unoptimized
+								width={140}
+								height={140}
+								className="h-[72px] w-[72px] object-contain mix-blend-multiply sm:h-[140px] sm:w-[140px]"
+								loading="eager"
+							/>
+						) : null}
 					</div>
-					{isExactHit ? (
-						<span className="inline-flex w-fit items-center gap-1 rounded bg-[#DCF7E0] px-2 py-1 text-xs font-medium text-[#005522]">
-							<BadgeCheck className="h-4 w-4 fill-[#005522] text-white" />
-							{t("Search.exactHit.prefix")}
-							{exactHitLabel ? ` — ${exactHitLabel}` : ""}
+					<div className="flex min-w-0 flex-1 flex-col gap-1">
+						<Link
+							className="w-fit"
+							href={productLink}
+							onClick={captureReturnTarget}>
+							<span className="text-base font-bold text-[#0F1912] sm:text-[17px]">
+								{highlightParts(product.productName, matchedAttributes)}
+							</span>
+						</Link>
+						<span className="text-[13.5px] text-[#4A524D]">
+							{t("Search.itemNumber", { default: "Varenummer" })}:{" "}
+							<span className="font-semibold text-[#0F1912]">
+								{(product.itemNumber || product.productNumber).toUpperCase()}
+							</span>
 						</span>
-					) : (
-						<Button
-							type="button"
-							variant="outlineGrey"
-							className={cn(
-								"w-full rounded-md px-5 py-2 text-xs font-medium transition-colors",
-								"group-hover:border-[#009640] group-hover:bg-[#009640] group-hover:text-white",
-								"hover:border-[#005522] hover:bg-[#005522] hover:text-white",
-							)}
-							onClick={openVariantsModal}>
-							→ Se produktvarianter ({product.itemVariantCount || 0})
-						</Button>
-					)}
+						{product.itemName && (
+							<p className="truncate text-[13.5px] text-[#4A524D]">
+								{product.itemName}
+							</p>
+						)}
+						{attributePills.length > 0 && (
+							<div className="mt-0.5 flex flex-wrap gap-1.5">
+								{attributePills.map((value, i) => (
+									<span
+										key={i}
+										className="inline-flex items-center rounded bg-[#F2F4F3] px-2 py-0.5 text-[12.5px] text-[#4A524D]">
+										{value}
+									</span>
+								))}
+							</div>
+						)}
+						{isExactHit && (
+							<span className="mt-1 inline-flex w-fit items-center gap-1 rounded bg-[#DCF7E0] px-2 py-1 text-xs font-medium text-[#005522]">
+								<BadgeCheck className="h-4 w-4 fill-[#005522] text-white" />
+								{t("Search.exactHit.prefix")}
+								{exactHitLabel ? ` — ${exactHitLabel}` : ""}
+							</span>
+						)}
+					</div>
+					<div className="flex shrink-0 flex-col items-end gap-2.5">
+						{product.inStock && (
+							<span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1E7A3F]">
+								<span className="h-2 w-2 rounded-full bg-[#2E9E55]" />
+								{t("Search.inMainWarehouse")}
+							</span>
+						)}
+						{!isExactHit && (
+							<button
+								type="button"
+								className="inline-flex items-center gap-0.5 rounded px-1 py-1 text-sm font-semibold text-[#006B2E] hover:underline"
+								onClick={openVariantsModal}>
+								{t("Search.variantCount", {
+									count: product.itemVariantCount || 0,
+								})}
+								<ChevronRight className="h-4 w-4" />
+							</button>
+						)}
+					</div>
 				</div>
 			</div>
 			<Modal
