@@ -65,6 +65,16 @@ export type UpdateCartLineBody = {
 	s2Id?: number;
 	hoseLengthMm?: number;
 	hoseItemNumber?: string;
+	/** Free-text extra info about the equipment this hose belongs to.
+	 *  Edited in the "Posisjon og detaljer" panel, persisted on the cart
+	 *  line via PATCH /cart/updateLine. */
+	equipmentDetail?: string;
+	/** Physical placement of the hose on the equipment. Same persistence
+	 *  path as `equipmentDetail`. Optional per spec. */
+	placement?: string;
+	/** Whether the hose is loose vs fixed-mounted. Set from the position
+	 *  panel; semantics + default pending the 24 Mar Lier workshop. */
+	isLoose?: boolean;
 };
 
 export async function updateCart(
