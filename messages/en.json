@@ -430,6 +430,7 @@
 		"resultsTitle": "Search results",
 		"inMainWarehouse": "In stock",
 		"itemNumber": "Item number",
+		"variantCount": "{count} variants",
 		"seeAllResults": "See all <green>{count}</green> results for <green>«{query}»</green>",
 		"exactHit": {
 			"prefix": "Exact match",

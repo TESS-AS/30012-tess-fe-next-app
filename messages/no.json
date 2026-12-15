@@ -469,6 +469,7 @@
 		"resultsTitle": "Dine treff",
 		"inMainWarehouse": "På lager",
 		"itemNumber": "Varenummer",
+		"variantCount": "{count} varianter",
 		"seeAllResults": "Se alle <green>{count}</green> treff for <green>«{query}»</green>",
 		"exactHit": {
 			"prefix": "Eksakt treff",
