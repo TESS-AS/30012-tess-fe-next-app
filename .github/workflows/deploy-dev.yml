@@ -123,6 +123,11 @@ jobs:
             echo "Review column is empty — defaulting new rank to $new_rank"
           fi
 
+          # Non-fatal: `Committed` is specific to the PBI workflow. Features,
+          # Bugs, Tasks and Epics in TESS Scrumban have different state sets
+          # and will 400 if we try to force them to Committed. Log a warning
+          # and keep going — the other refs in the same commit should still
+          # get processed, and at worst the odd ticket just doesn't move.
           for id in $ids; do
             echo "→ Transitioning AB#$id → Committed (BacklogPriority $new_rank)"
             response=$(curl -sS -w '\n%{http_code}' \
@@ -132,17 +137,20 @@ jobs:
               -d "[
                 {\"op\":\"add\",\"path\":\"/fields/System.State\",\"value\":\"Committed\"},
                 {\"op\":\"add\",\"path\":\"/fields/Microsoft.VSTS.Common.BacklogPriority\",\"value\":${new_rank}}
-              ]")
+              ]") || true
             body=$(echo "$response" | sed '$d')
             status=$(echo "$response" | tail -n1)
             if [ "$status" != "200" ]; then
-              echo "::error::Failed to update AB#$id (HTTP $status): $body"
-              exit 1
+              # Compact one-line summary of the AzDO error so the workflow
+              # log stays readable instead of dumping the full JSON blob.
+              err=$(echo "$body" | python3 -c "import json,sys; print(json.load(sys.stdin).get('message','?'))" 2>/dev/null || echo "$body")
+              echo "::warning::AB#$id not transitioned (HTTP $status): $err"
+              # Still decrement the rank so the next ticket doesn't collide
+              # with what we would have written.
+              new_rank=$(python3 -c "print(float('$new_rank') - 1)")
+              continue
             fi
             new_state=$(echo "$body" | python3 -c "import json,sys; print(json.load(sys.stdin).get('fields',{}).get('System.State','?'))")
             echo "  AB#$id now in state: $new_state"
-            # Decrement rank by 1 for each subsequent ticket in this run so
-            # they don't all collide at the same BacklogPriority (would
-            # break ordering within a multi-ticket PR).
             new_rank=$(python3 -c "print(float('$new_rank') - 1)")
           done
