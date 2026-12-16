@@ -94,14 +94,6 @@ export function buildDatasheet({
 	const badges = byIds(BADGE_IDS).flatMap((a) => splitList(valueOf(a)));
 	const construction = byIds(CONSTRUCTION_IDS).map((a) => toRow(a, locale));
 	const marking = byIds(MARKING_IDS).map((a) => toRow(a, locale));
-	const otherSpecs = productAttrs
-		.filter(
-			(a) =>
-				![...CONSTRUCTION_IDS, ...BADGE_IDS, ...MARKING_IDS].includes(
-					getAttributeId(a).toUpperCase(),
-				),
-		)
-		.map((a) => toRow(a, locale));
 
 	// Selected variant
 	const selected = columnAttributes?.[selectedItemNumber] ?? {};
@@ -109,6 +101,28 @@ export function buildDatasheet({
 	const selectedSpecs = selectedAll.filter(
 		(a) => isDisplayAttribute(a) && !isLogisticsAttribute(a) && notSap(a),
 	);
+	// Drop product-level rows when the selected item already has the same
+	// attribute (screws: Materiale / Overflatebehandling on both levels).
+	const selectedIds = new Set(
+		selectedSpecs.map((a) => getAttributeId(a).toUpperCase()).filter(Boolean),
+	);
+	const selectedNames = new Set(
+		selectedSpecs
+			.map((a) => (a.name ?? "").trim().toLowerCase())
+			.filter(Boolean),
+	);
+	const otherSpecs = productAttrs
+		.filter((a) => {
+			const id = getAttributeId(a).toUpperCase();
+			if ([...CONSTRUCTION_IDS, ...BADGE_IDS, ...MARKING_IDS].includes(id)) {
+				return false;
+			}
+			if (id && selectedIds.has(id)) return false;
+			const name = (a.name ?? "").trim().toLowerCase();
+			if (name && selectedNames.has(name)) return false;
+			return true;
+		})
+		.map((a) => toRow(a, locale));
 	const find = (id: string) =>
 		selectedAll.find((a) => getAttributeId(a).toUpperCase() === id);
 	const hs = find(LOGISTICS_ATTRIBUTE_IDS.hsCode);
@@ -185,8 +199,38 @@ export function buildDatasheet({
 			? `${window.location.origin}${window.location.pathname}?itemNumber=${encodeURIComponent(selectedItemNumber)}`
 			: undefined;
 
-	const shortDescription =
+	const shortRaw =
 		(locale === "no" ? pd.shortDescNo : pd.shortDescEn) || application || "";
+	const shortDescription = shortRaw.trim();
+
+	// Same fallback as getLongDescription in product-info.tsx.
+	const longPrimary = locale === "no" ? pd.longDescNo : pd.longDescEn;
+	const longFallback = locale === "no" ? pd.longDescEn : pd.longDescNo;
+	const longRaw =
+		longPrimary !== undefined && String(longPrimary).trim() !== ""
+			? String(longPrimary)
+			: longFallback !== undefined && String(longFallback).trim() !== ""
+				? String(longFallback)
+				: longPrimary !== undefined
+					? String(longPrimary)
+					: "";
+	const longDescription = longRaw.trim();
+	const longForPdf =
+		longDescription &&
+		longDescription.toLowerCase() !== shortDescription.toLowerCase()
+			? longDescription
+			: "";
+
+	const remarksRaw = (
+		(locale === "no" ? pd.remarksNo : pd.remarksEn) || ""
+	).trim();
+	const remarksNorm = remarksRaw.toLowerCase();
+	const notes =
+		remarksRaw &&
+		remarksNorm !== shortDescription.toLowerCase() &&
+		remarksNorm !== longDescription.toLowerCase()
+			? remarksRaw
+			: "";
 
 	return {
 		name,
@@ -195,7 +239,8 @@ export function buildDatasheet({
 		gtin,
 		categoryTrail,
 		shortDescription,
-		notes: (locale === "no" ? pd.remarksNo : pd.remarksEn) || "",
+		longDescription: longForPdf,
+		notes,
 		badges: Array.from(new Set(badges)),
 		keyFigures: [] as PdfRow[],
 		groups,
