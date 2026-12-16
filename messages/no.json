@@ -1320,6 +1320,8 @@
 	},
 	"SidebarNav": {
 		"hoseManagement": "Hose Management",
+		"hoseHandbook": "Slangehåndbok",
+		"hoseHandbookHint": "Åpne Slangehåndboken i ny fane",
 		"eCommerce": "E-handel",
 		"myPage": "Min side"
 	},

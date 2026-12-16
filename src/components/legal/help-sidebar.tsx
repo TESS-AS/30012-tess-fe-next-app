@@ -2,6 +2,7 @@
 
 /** 4648 – "Hjelp og vilkår" side menu. Same style as the e-handel sidebar;
  *  stacks on mobile. */
+import { HOSE_HANDBOOK_URL } from "@/constants/links";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ExternalLink } from "lucide-react";
 
@@ -19,7 +20,7 @@ const HELP_NAV: HelpNavItem[] = [
 	{ label: "Personvernerklæring", href: "/personvern" },
 	{
 		label: "Slangehåndbok",
-		href: "https://viewer.ipaper.io/tess-as/slangehaandbok-2025-2026/",
+		href: HOSE_HANDBOOK_URL,
 		external: true,
 	},
 ];

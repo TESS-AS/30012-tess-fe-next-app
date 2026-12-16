@@ -1,4 +1,5 @@
 "use client";
+import { HOSE_HANDBOOK_URL } from "@/constants/links";
 import { Link } from "@/i18n/navigation";
 import { ExternalLink, Linkedin, Mail, Phone } from "lucide-react";
 import Image from "next/image";
@@ -13,7 +14,7 @@ const footerLinks: Record<string, FooterLinkItem[]> = {
 		{ label: "Kjøpsbetingelser(e-handel)", href: "/kjopsbetingelser" },
 		{
 			label: "Slangehåndbok",
-			href: "https://viewer.ipaper.io/tess-as/slangehaandbok-2025-2026/",
+			href: HOSE_HANDBOOK_URL,
 			external: true,
 		},
 		{

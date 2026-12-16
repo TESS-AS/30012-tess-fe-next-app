@@ -1675,7 +1675,11 @@ export function HosesAndEquipments({
 						isLoading={loading}
 						selectedIds={selectedRows}
 						selectedRowBgClass="bg-[#DCF7E0]"
-						onHoseClick={(hoseId) => handleHoseClick(hoseId)}
+						// 4701: only the description opens the hose; a click anywhere
+						// else on the row selects it (same as its checkbox)
+						onRowClick={(row) =>
+							handleSelectRow(row.hexagonId, !isRowSelected(row.hexagonId))
+						}
 					/>
 				</div>
 			</div>
