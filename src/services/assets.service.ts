@@ -194,3 +194,43 @@ export const getHoseMediaDrawer = async (
 	);
 	return response.data;
 };
+
+/** Shape of the inserted row returned under `data[0].insertedData[0]` from
+ *  POST /asset/createS2Code. The upstream BE wraps the HxGN asset response
+ *  in a {status, statusText, data: [{insertedData, createSystemRes,
+ *  createSystemStructureRes}]} envelope — we surface just the row FE needs. */
+export interface CreateS2CodeResponse {
+	s2_id: number;
+	s2_code: string;
+	s2_name: string;
+	s1_id: number;
+}
+
+/** POST /asset/createS2Code — creates a new S2 under the given S1 and
+ *  returns the inserted row. Fired from the position panel's S2 search
+ *  dropdown when the user confirms a "Opprett ny posisjon «…»" option. */
+export async function createS2Code(
+	s1Id: number,
+	s2Name: string,
+): Promise<CreateS2CodeResponse | null> {
+	try {
+		const response = await axiosClient.post("/asset/createS2Code", {
+			s1Id,
+			s2Name,
+		});
+		const inserted = response.data?.data?.[0]?.insertedData?.[0];
+		if (
+			inserted &&
+			typeof inserted.s2_id === "number" &&
+			typeof inserted.s2_code === "string" &&
+			typeof inserted.s2_name === "string" &&
+			typeof inserted.s1_id === "number"
+		) {
+			return inserted as CreateS2CodeResponse;
+		}
+		return null;
+	} catch (error) {
+		console.error("Error creating S2 code:", error);
+		return null;
+	}
+}

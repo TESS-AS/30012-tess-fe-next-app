@@ -27,6 +27,9 @@ import {
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
+import { PositionDetailsPanel } from "./position-details/position-details-panel";
+import type { S2Option } from "./position-details/s2-search-combobox";
+
 type LineTotal = (itemNumber: string, quantity: number) => number;
 
 type HoseCartReviewProps = {
@@ -41,6 +44,11 @@ type HoseCartReviewProps = {
 			hoseLengthMm?: number;
 			s1Id?: number;
 			s2Id?: number;
+			/** From the "Posisjon og detaljer" panel — PATCHes
+			 *  /cart/updateLine with these three new fields in the parent. */
+			equipmentDetail?: string;
+			placement?: string;
+			isLoose?: boolean;
 		},
 	) => void | Promise<void>;
 	removingId?: string;
@@ -634,131 +642,34 @@ export function HoseCartReview({
 		</div>
 	);
 
+	// Build the S2 option list from the kit's current S1 tree. The
+	// panel does its own filtering + "create new" flow on top of this.
+	const s2OptionsForPanel: S2Option[] = useMemo(() => {
+		const currentS1Id = draft.s1Id || kit.s1?.s1Id;
+		if (!currentS1Id) return [];
+		const children =
+			locations.find((loc) => loc.id === String(currentS1Id))?.children ?? [];
+		return children.map((child) => ({
+			id: Number(child.id),
+			name: child.name,
+		}));
+	}, [draft.s1Id, kit.s1?.s1Id, locations]);
+
 	const aside = (
-		<aside className="h-fit rounded-xl border border-[#E8EAE9] p-4 sm:p-5">
-					<div className="flex items-center justify-between">
-						<h3 className="text-sm font-semibold text-[#0F1912]">
-							{t("positionTitle")}
-						</h3>
-						<Info className="h-4 w-4 text-[#009640]" />
-					</div>
-					<dl className="mt-4 space-y-3 text-sm">
-						<div>
-							<dt className="font-semibold text-[#0F1912]">S1</dt>
-							<dd className="mt-1">
-								<Select
-									value={draft.s1Id || undefined}
-									onValueChange={(s1Id) => {
-										const s2StillValid = locations
-											.find((location) => location.id === s1Id)
-											?.children?.some((child) => child.id === draft.s2Id);
-										setDraft({
-											s1Id,
-											s2Id: s2StillValid ? draft.s2Id : "",
-										});
-									}}>
-									<SelectTrigger className="h-10 w-full">
-										<SelectValue
-											placeholder={placeLabel(kit.s1?.s1Name, kit.s1?.s1Code)}
-										/>
-									</SelectTrigger>
-									<SelectContent>
-										{s1Options.map((option) => (
-											<SelectItem
-												key={option.id}
-												value={option.id}>
-												{option.name}
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
-							</dd>
-						</div>
-						<div>
-							<dt className="font-semibold text-[#0F1912]">S2</dt>
-							<dd className="mt-1">
-								<Select
-									value={draft.s2Id || undefined}
-									onValueChange={(s2Id) => setDraft({ s2Id })}>
-									<SelectTrigger className="h-10 w-full">
-										<SelectValue
-											placeholder={placeLabel(kit.s2?.s2Name, kit.s2?.s2Code)}
-										/>
-									</SelectTrigger>
-									<SelectContent>
-										{s2Options.map((option) => (
-											<SelectItem
-												key={option.id}
-												value={option.id}>
-												{option.name}
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
-							</dd>
-						</div>
-						<div>
-							<dt className="font-semibold text-[#0F1912]">
-								{tKit("changeLength")}
-							</dt>
-							<dd className="mt-1 flex items-center">
-								<input
-									inputMode="numeric"
-									value={draft.hoseLengthMm}
-									aria-label={tKit("changeLength")}
-									onChange={(event) =>
-										setDraft({
-											hoseLengthMm: event.target.value.replace(/[^\d]/g, ""),
-										})
-									}
-									className="h-10 w-full rounded-l-md border border-[#D5D9D7] px-3 text-sm"
-								/>
-								<span className="flex h-10 items-center rounded-r-md border border-l-0 border-[#D5D9D7] bg-[#F3F4F3] px-3 text-sm text-[#5A615D]">
-									{tKit("unitMm")}
-								</span>
-							</dd>
-						</div>
-						<div>
-							<dt className="font-semibold text-[#0F1912]">{t("otherInfo")}</dt>
-							<dd className="text-[#5A615D]">
-								{placeLabel(kit.work?.workName, kit.work?.workCode)}
-							</dd>
-						</div>
-						<div>
-							<dt className="font-semibold text-[#0F1912]">
-								{t("equipmentSubunit")}
-							</dt>
-							<dd>
-								<input
-									value={subunit}
-									onChange={(event) => setSubunit(event.target.value)}
-									className="mt-1 h-10 w-full rounded-md border border-[#D5D9D7] px-3 text-sm"
-								/>
-								<p className="mt-1 text-xs text-[#8A8F8C]">
-									{t("subunitHint")}
-								</p>
-							</dd>
-						</div>
-					</dl>
-					<Button
-						variant="greenSolid"
-						className="mt-5 h-11 w-full"
-						disabled={saving}
-						onClick={() => {
-							const hoseLengthMm = Number(draft.hoseLengthMm);
-							void onSave(kit, {
-								quantity,
-								hoseLengthMm:
-									Number.isFinite(hoseLengthMm) && hoseLengthMm > 0
-										? hoseLengthMm
-										: undefined,
-								s1Id: draft.s1Id ? Number(draft.s1Id) : undefined,
-								s2Id: draft.s2Id ? Number(draft.s2Id) : undefined,
-							});
-						}}>
-						{t("saveToCart")}
-					</Button>
-		</aside>
+		<PositionDetailsPanel
+			kit={kit}
+			s2Options={s2OptionsForPanel}
+			initialEquipmentDetail={subunit}
+			saving={saving}
+			onSave={({ s2Id, equipmentDetail, placement }) => {
+				void onSave(kit, {
+					quantity,
+					s2Id,
+					equipmentDetail,
+					placement,
+				});
+			}}
+		/>
 	);
 
 	return children({ main, aside });

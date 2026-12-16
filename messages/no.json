@@ -722,7 +722,22 @@
 			"stepReview": "Se over",
 			"stepPosition": "Posisjon og detaljer",
 			"next": "Neste",
-			"back": "Tilbake"
+			"back": "Tilbake",
+			"positionPanel": {
+				"title": "Posisjon og detaljer",
+				"searchPlaceholder": "Søk etter S2",
+				"resultsCount": "{count, plural, =0 {Ingen resultater} =1 {1 resultat} other {# resultater}}",
+				"noResults": "Ingen resultater",
+				"createOption": "Opprett ny posisjon «{name}»",
+				"createSuccess": "«{name}» opprettet og valgt.",
+				"createFailed": "Kunne ikke opprette ny posisjon.",
+				"s2Helper": "Bekreft hvor slangen hører til.",
+				"equipmentDetailLabel": "Ytterligere detaljer om utstyr",
+				"equipmentDetailHelper": "Endre hvis noe er feil.",
+				"placementLabel": "Plassering (valgfritt)",
+				"placementHelper": "Fysisk plassering, hvis kjent.",
+				"saveButton": "Lagre og gå til handlekurv"
+			}
 		}
 	},
 	"Login": {

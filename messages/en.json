@@ -718,7 +718,22 @@
 			"stepReview": "Review",
 			"stepPosition": "Position and details",
 			"next": "Next",
-			"back": "Back"
+			"back": "Back",
+			"positionPanel": {
+				"title": "Position and details",
+				"searchPlaceholder": "Search for S2",
+				"resultsCount": "{count, plural, =0 {No results} =1 {1 result} other {# results}}",
+				"noResults": "No results",
+				"createOption": "Create new position «{name}»",
+				"createSuccess": "«{name}» created and selected.",
+				"createFailed": "Could not create new position.",
+				"s2Helper": "Confirm where the hose belongs.",
+				"equipmentDetailLabel": "Additional equipment details",
+				"equipmentDetailHelper": "Change if something is wrong.",
+				"placementLabel": "Placement (optional)",
+				"placementHelper": "Physical placement, if known.",
+				"saveButton": "Save and go to cart"
+			}
 		}
 	},
 	"Login": {

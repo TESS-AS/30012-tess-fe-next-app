@@ -784,6 +784,15 @@ const CartPage = () => {
 									: {}),
 								...(changes.s1Id != null ? { s1Id: changes.s1Id } : {}),
 								...(changes.s2Id != null ? { s2Id: changes.s2Id } : {}),
+								...(changes.equipmentDetail != null
+									? { equipmentDetail: changes.equipmentDetail }
+									: {}),
+								...(changes.placement != null
+									? { placement: changes.placement }
+									: {}),
+								...(changes.isLoose != null
+									? { isLoose: changes.isLoose }
+									: {}),
 							});
 							const current = kit.ferrule1?.quantity || 1;
 							const delta = changes.quantity - current;
