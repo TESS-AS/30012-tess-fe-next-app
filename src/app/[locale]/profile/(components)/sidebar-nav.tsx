@@ -1,6 +1,7 @@
 import { ComponentType, SVGProps, useState } from "react";
 
 import { SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER } from "@/constants/checkout";
+import { HOSE_HANDBOOK_URL } from "@/constants/links";
 import { USER_ROLES } from "@/constants/userRoles";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { cn, isImageSource } from "@/lib/utils";
@@ -10,6 +11,7 @@ import {
 	ArrowRight,
 	ChevronRight,
 	ChevronLeft,
+	BookOpen,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -80,6 +82,23 @@ export function SidebarNav({
 						</div>
 						<span className="text-center">{t("hoseManagement")}</span>
 					</button>
+					{/* 4701: Slangehåndboken as its own button under Hose Management */}
+					<a
+						href={HOSE_HANDBOOK_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						title={t("hoseHandbookHint")}
+						aria-label={t("hoseHandbookHint")}
+						className="flex w-[58px] cursor-pointer flex-col items-center gap-1 rounded-md p-0.5 text-[9px] leading-tight font-medium text-[#0F1912] no-underline transition-colors">
+						<div className="flex h-9 w-9 items-center justify-center rounded text-[#1C6D2C] hover:bg-[#F0FCF2]">
+							<BookOpen
+								aria-hidden="true"
+								className="h-5 w-5"
+								strokeWidth={1.75}
+							/>
+						</div>
+						<span className="text-center hyphens-auto">{t("hoseHandbook")}</span>
+					</a>
 					{profile?.defaultCustomerNumber !==
 						SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER && (
 						<>

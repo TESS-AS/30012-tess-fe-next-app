@@ -1316,6 +1316,8 @@
 	},
 	"SidebarNav": {
 		"hoseManagement": "Hose Management",
+		"hoseHandbook": "Hose handbook",
+		"hoseHandbookHint": "Open the hose handbook in a new tab",
 		"eCommerce": "E-Commerce",
 		"myPage": "My page"
 	},
