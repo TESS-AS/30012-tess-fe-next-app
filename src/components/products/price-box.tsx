@@ -75,10 +75,11 @@ function formatPercent(value: number): string {
 	return `${qtyFmt.format(Math.round(value * 10) / 10)} %`;
 }
 
+// All fields share one neutral tone. The discount used to be red, but it is the
+// customer's agreed price, not an error or a sale, so red sent the wrong signal.
 type Field = {
 	label: ReactNode;
 	value: string;
-	tone?: "discount";
 };
 
 export function PriceBox(props: PriceBoxProps) {
@@ -210,7 +211,6 @@ export function PriceBox(props: PriceBoxProps) {
 					? `Rabatt (${formatPercent(discountPercent)})`
 					: `Discount (${formatPercent(discountPercent)})`,
 			value: `−${perUnit(discountPerUnit, unit)}`,
-			tone: "discount",
 		});
 	}
 	if (hasSurcharge) {
@@ -281,10 +281,7 @@ export function PriceBox(props: PriceBoxProps) {
 							style={{ borderColor: "#C1C4C2" }}>
 							<span className="text-[13px] text-gray-500">{f.label}</span>
 							<span
-								className={cn(
-									"text-base",
-									f.tone === "discount" ? "text-red-600" : "text-gray-700",
-								)}>
+								className="text-base text-gray-700">
 								{f.value}
 							</span>
 						</div>
@@ -307,10 +304,7 @@ export function PriceBox(props: PriceBoxProps) {
 					{fields.map((f, i) => (
 						<div
 							key={i}
-							className={cn(
-								"flex justify-between text-sm",
-								f.tone === "discount" ? "text-red-600" : "text-gray-700",
-							)}>
+							className="flex justify-between text-sm text-gray-700">
 							<span>{f.label}</span>
 							<span>{f.value}</span>
 						</div>
