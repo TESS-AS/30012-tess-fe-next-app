@@ -48,7 +48,15 @@ export function isLogisticsAttribute(attr: AttributeLike): boolean {
 }
 
 const NUMBER = /^\s*-?\d+(?:[.,]\d+)?\s*$/;
-const NUMERIC_RANGE = /^\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*$/;
+/** Semicolon ranges from PIM: "-40;121" → "−40 / +121". */
+const NUMERIC_RANGE_SEMI =
+	/^\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*$/;
+/** Hyphen ranges: "5.2-5.5" → "5,2–5,5". */
+const NUMERIC_RANGE_DASH =
+	/^\s*(-?\d+(?:[.,]\d+)?)\s*-\s*(-?\d+(?:[.,]\d+)?)\s*$/;
+/** Inch fractions/mixed numbers without a trailing quote: "1/4", "1 1/4". */
+const INCH_VALUE =
+	/^\s*(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)\s*"?\s*$/;
 
 /** "0.74" → "0,74" in Norwegian; integers and text are left as they are. */
 export function formatNumber(value: string, locale: string): string {
@@ -57,10 +65,19 @@ export function formatNumber(value: string, locale: string): string {
 	return locale === "no" ? signed.replace(".", ",") : signed.replace(",", ".");
 }
 
+/** Datasheet / table display: "gr" is shown as "g". */
+export function normalizeUnit(unit: string | null | undefined): string | null {
+	if (!unit) return null;
+	const trimmed = unit.trim();
+	if (/^gr$/i.test(trimmed)) return "g";
+	return trimmed;
+}
+
 /**
  * PIM stores ranges and lists with ";" ("-40;121", "2-lag;4-lag").
- * A range reads "−40 / +121" (with the unit when given), a list
- * "2-lag, 4-lag", and a decimal number "0,74" in Norwegian.
+ * A range reads "−40 / +121" (with the unit when given), a hyphen range
+ * "5,2–5,5", a list "2-lag, 4-lag", and a decimal number "0,74" in Norwegian.
+ * Inch-like fractions get a trailing " when missing.
  */
 export function formatAttributeValue(
 	value: string | null | undefined,
@@ -68,15 +85,24 @@ export function formatAttributeValue(
 	unit?: string | null,
 ): string {
 	if (value == null) return "";
-	const text = String(value);
-	const suffix = unit ? ` ${unit}` : "";
-	const range = text.match(NUMERIC_RANGE);
-	if (range) {
-		const [low, high] = [range[1], range[2]];
+	const text = String(value).trim();
+	const displayUnit = normalizeUnit(unit);
+	const suffix = displayUnit ? ` ${displayUnit}` : "";
+
+	const semi = text.match(NUMERIC_RANGE_SEMI);
+	if (semi) {
+		const [low, high] = [semi[1], semi[2]];
 		const plus = low.trim().startsWith("-") && !high.trim().startsWith("-");
 		return `${formatNumber(low, locale)} / ${plus ? "+" : ""}${formatNumber(high, locale)}${suffix}`;
 	}
+
+	const dash = text.match(NUMERIC_RANGE_DASH);
+	if (dash) {
+		return `${formatNumber(dash[1], locale)}–${formatNumber(dash[2], locale)}${suffix}`;
+	}
+
 	if (NUMBER.test(text)) return `${formatNumber(text, locale)}${suffix}`;
+
 	if (text.includes(";")) {
 		return text
 			.split(";")
@@ -84,6 +110,14 @@ export function formatAttributeValue(
 			.filter(Boolean)
 			.join(", ");
 	}
+
+	const inch = text.match(INCH_VALUE);
+	if (inch && text.includes("/")) {
+		const core = inch[1].replace(/\s+$/, "");
+		const quoted = /"$/.test(text.trimEnd()) ? core : `${core}"`;
+		return `${quoted}${suffix}`;
+	}
+
 	return text;
 }
 
@@ -100,7 +134,7 @@ export function splitAttributeName(name: string): {
 } {
 	const match = name.match(UNIT_AT_END);
 	if (!match || match.index === 0) return { label: name, unit: null };
-	const unit = (match[1] ?? match[2] ?? match[0]).trim();
+	const unit = normalizeUnit((match[1] ?? match[2] ?? match[0]).trim());
 	return { label: name.slice(0, match.index).trim(), unit };
 }
 
