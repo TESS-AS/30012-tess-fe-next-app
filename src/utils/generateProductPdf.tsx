@@ -493,6 +493,8 @@ async function imageToDataUrl(imagePath: string): Promise<string> {
 
 /**
  * Shrink product photos before embedding so hose PDFs stay well under 1 MB.
+ * Transparent PNGs are composited onto white — JPEG has no alpha, and without
+ * a fill those pixels become black in the PDF.
  */
 async function compressImageDataUrl(
 	dataUrl: string,
@@ -514,6 +516,8 @@ async function compressImageDataUrl(
 				resolve(dataUrl);
 				return;
 			}
+			ctx.fillStyle = "#FFFFFF";
+			ctx.fillRect(0, 0, width, height);
 			ctx.drawImage(img, 0, 0, width, height);
 			try {
 				resolve(canvas.toDataURL("image/jpeg", quality));
