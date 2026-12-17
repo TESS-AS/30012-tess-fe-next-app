@@ -920,6 +920,24 @@ const CartPage = () => {
 															throw new Error("length update failed");
 														}
 													}}
+													onAddProtection={async (kind) => {
+														// 4705: same line update as length; BE rebuilds the kit
+														try {
+															await updateCartLine(item.cartLine, {
+																itemNumber: item.hose.itemNumber,
+																hoseItemNumber: item.hose.itemNumber,
+																warehouseNumber: item.warehouseNumber,
+																...(kind === "spiralProtection"
+																	? { spiralGuard: true }
+																	: kind === "protectionSleeve"
+																		? { protectionSleeve: true }
+																		: { heatFireProtection: true }),
+															});
+															setIsCartChanging((value) => !value);
+														} catch {
+															toast.error(t("Cart.review.updateFailed"));
+														}
+													}}
 												/>
 											);
 										})}
