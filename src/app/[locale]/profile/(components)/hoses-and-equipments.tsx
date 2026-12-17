@@ -1011,16 +1011,19 @@ export function HosesAndEquipments({
 						<TooltipProvider>
 							<Tooltip>
 								<TooltipTrigger asChild>
-									<span className="inline-flex">
-										<Button
-											variant="ghost"
-											size="icon"
-											disabled
-											aria-label={t("selection.singleBlockedTitle")}
-											className="h-10 w-10 rounded-full text-[#0F1912] hover:bg-[#E5E7E6] focus-visible:ring-4 focus-visible:ring-[#C1C4C2] focus-visible:outline-hidden disabled:opacity-100">
-											<ShoppingCart className="h-5 w-5 text-[#8A8F8C]" />
-										</Button>
-									</span>
+									{/* 4699: a greyed-out cart still read as "buy". Hoses that
+										can't be bought get an RFQ action instead of a cart. */}
+									<Button
+										variant="ghost"
+										size="icon"
+										aria-label={`${t("selection.singleBlockedTitle")} ${tHoseActions("sendRfq")}`}
+										className="h-10 w-10 rounded-full text-[#0F1912] hover:bg-[#E5E7E6] focus-visible:ring-4 focus-visible:ring-[#C1C4C2] focus-visible:outline-hidden"
+										onClick={() => {
+											selectSingleRow(order.hexagonId);
+											setRfqOpen(true);
+										}}>
+										<Mail className="h-5 w-5 text-[#5A615D]" />
+									</Button>
 								</TooltipTrigger>
 								<TooltipContent
 									side="top"
@@ -1032,6 +1035,9 @@ export function HosesAndEquipments({
 									</p>
 									<p className="text-sm leading-5 font-normal">
 										{t("selection.singleBlockedBody")}
+									</p>
+									<p className="mt-2 text-sm font-semibold">
+										{tHoseActions("sendRfq")}
 									</p>
 								</TooltipContent>
 							</Tooltip>
