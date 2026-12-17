@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Modal, ModalHeader, ModalTitle } from "@/components/ui/modal";
 import {
 	Select,
@@ -13,18 +12,17 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { USER_ROLES } from "@/constants/userRoles";
 import { useGetCompanies } from "@/hooks/useGetCompanies";
-import { useGetCustomers } from "@/hooks/useGetCustomers";
+import { useGetCustomers, type Customer } from "@/hooks/useGetCustomers";
 import { profileKeys } from "@/hooks/useGetProfileData";
-import { useGetWarehouses } from "@/hooks/useGetWarehouse";
 import { triggerProfileRefetch } from "@/hooks/usePunchoutProfile";
 import { useCategories } from "@/lib/CategoriesProvider";
 import axiosClient from "@/services/axiosClient";
-import { ProfileUser } from "@/types/user.types";
+import type { ProfileUser } from "@/types/user.types";
 import { useQueryClient } from "@tanstack/react-query";
-import { UserRoundCog } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "react-toastify";
 
 interface CustomerNumberSwitcherProps {
 	profile: ProfileUser;
@@ -35,6 +33,18 @@ interface CustomerNumberSwitcherProps {
 	onOpenChange?: (open: boolean) => void;
 }
 
+/** AB#4689 "Bytt handlekonto" dialog for TESS internal users: Selskap →
+ *  Kunde (search), no warehouse. Also used as the catch-all onboarding
+ *  dialog when the profile is missing required defaults (forceOpen /
+ *  blockUntilComplete).
+ *
+ *  The customer-with-multiple-accounts inline list that replaces this
+ *  dialog in the user menu for regular customers lives in
+ *  `account-switcher-list.tsx` — see the Header for the branching logic.
+ *
+ *  Shape of the API call is unchanged (POST /user/defaultVariables); we
+ *  just drop the `warehouseNumber` field since BE now derives it from the
+ *  account's default warehouse. */
 export default function CustomerNumberSwitcher({
 	profile,
 	forceOpen,
@@ -44,230 +54,101 @@ export default function CustomerNumberSwitcher({
 	onOpenChange,
 }: CustomerNumberSwitcherProps) {
 	const t = useTranslations();
-	const { refetch: refetchCategories } = useCategories();
 	const queryClient = useQueryClient();
+	const { refetch: refetchCategories } = useCategories();
 
-	const [internalCustomerModalOpen, setInternalCustomerModalOpen] =
-		useState(false);
+	const [internalOpen, setInternalOpen] = useState(false);
 	const isControlled = open !== undefined;
-	const isCustomerModalOpen = isControlled ? open : internalCustomerModalOpen;
-	const setIsCustomerModalOpen = (next: boolean) => {
-		if (isControlled) {
-			onOpenChange?.(next);
-		} else {
-			setInternalCustomerModalOpen(next);
-		}
+	const isOpen = isControlled ? open : internalOpen;
+	const setIsOpen = (next: boolean) => {
+		if (isControlled) onOpenChange?.(next);
+		else setInternalOpen(next);
 	};
-	const [newCustomerNumber, setNewCustomerNumber] = useState("");
-	const [selectedWarehouse, setSelectedWarehouse] = useState("");
+
 	const [selectedCompanyNumber, setSelectedCompanyNumber] = useState("");
-	const [defaultCustomerNumber, setDefaultCustomerNumber] = useState("");
+	const [customerQuery, setCustomerQuery] = useState("");
+	const [selectedCustomerNumber, setSelectedCustomerNumber] = useState("");
 	const [isSaving, setIsSaving] = useState(false);
-	const previousCompanyRef = useRef<string>("");
-	const companyInitializedRef = useRef<boolean>(false);
 
 	const missingRequiredDefaults =
-		!profile?.defaultCompanyNumber ||
-		!profile?.defaultCustomerNumber ||
-		!profile?.defaultWarehouseNumber;
+		!profile?.defaultCompanyNumber || !profile?.defaultCustomerNumber;
 	const shouldBlock = Boolean(blockUntilComplete && missingRequiredDefaults);
 
-	// Use selectedCompanyNumber or profile default for fetching filtered data
-	const effectiveCompanyNumber =
-		selectedCompanyNumber || profile?.defaultCompanyNumber;
-
-	const { customers, refetch: refetchCustomers } = useGetCustomers(
-		true,
-		effectiveCompanyNumber,
-	);
-	const { warehouses, refetch: refetchWarehouses } = useGetWarehouses(
-		true,
-		effectiveCompanyNumber,
-	);
-	const { companies } = useGetCompanies(true);
-
-	const isAdmin = profile.role === USER_ROLES.ADMIN;
-	const warehouseDisplay =
-		warehouses.find((w) => String(w.id) === String(selectedWarehouse)) ||
-		warehouses.find(
-			(w) => String(w.id) === String(profile?.defaultWarehouseNumber),
-		);
-	const companyDisplay =
-		companies.find(
-			(c) => String(c.companyNumber) === String(selectedCompanyNumber),
-		) ||
-		companies.find(
-			(c) => String(c.companyNumber) === String(profile?.defaultCompanyNumber),
-		);
-
-	useEffect(() => {
-		if (
-			customers.length &&
-			!newCustomerNumber &&
-			profile?.defaultCustomerNumber
-		) {
-			setNewCustomerNumber(profile.defaultCustomerNumber);
-			setDefaultCustomerNumber(profile.defaultCustomerNumber);
-		}
-
-		// Initialize company selection - only on first load
-		if (
-			companies.length &&
-			profile?.defaultCompanyNumber &&
-			!companyInitializedRef.current &&
-			!selectedCompanyNumber
-		) {
-			// Compare both as numbers to handle leading zeros (e.g., "03" vs 3)
-			const defaultCompanyNum = Number(profile.defaultCompanyNumber);
-			const match = companies.find(
-				(c) => Number(c.companyNumber) === defaultCompanyNum,
-			);
-			if (match) {
-				setSelectedCompanyNumber(String(match.companyNumber));
-				companyInitializedRef.current = true;
-			}
-		}
-	}, [customers, companies, profile, newCustomerNumber, selectedCompanyNumber]);
-
-	// Initialize previousCompanyRef with profile default
-	useEffect(() => {
-		if (profile?.defaultCompanyNumber && !previousCompanyRef.current) {
-			previousCompanyRef.current = String(profile.defaultCompanyNumber);
-		}
-	}, [profile?.defaultCompanyNumber]);
-
-	// Initialize company selection when companies load (separate effect for reliability)
-	useEffect(() => {
-		if (
-			!companies.length ||
-			!profile?.defaultCompanyNumber ||
-			companyInitializedRef.current
-		)
-			return;
-
-		// Only set on initial load if not already set
-		if (!selectedCompanyNumber) {
-			// Compare both as numbers to handle leading zeros (e.g., "03" vs 3)
-			const defaultCompanyNum = Number(profile.defaultCompanyNumber);
-			const match = companies.find(
-				(c) => Number(c.companyNumber) === defaultCompanyNum,
-			);
-			if (match) {
-				setSelectedCompanyNumber(String(match.companyNumber));
-				companyInitializedRef.current = true;
-			}
-		}
-	}, [companies, profile?.defaultCompanyNumber, selectedCompanyNumber]);
-
-	// Set initial warehouse when warehouses first load (only if company matches profile default)
-	useEffect(() => {
-		if (!warehouses.length || selectedWarehouse) return;
-
-		// Check if we're using the default company (either selectedCompanyNumber matches default, or it's empty and we use profile default)
-		const currentCompanyMatchesDefault =
-			!selectedCompanyNumber ||
-			String(selectedCompanyNumber) === String(profile?.defaultCompanyNumber);
-
-		if (currentCompanyMatchesDefault && profile?.defaultWarehouseNumber) {
-			const defaultWarehouseExists = warehouses.some(
-				(w) => String(w.id) === String(profile.defaultWarehouseNumber),
-			);
-			if (defaultWarehouseExists) {
-				setSelectedWarehouse(String(profile.defaultWarehouseNumber));
-				return;
-			}
-		}
-	}, [
-		warehouses,
-		profile?.defaultWarehouseNumber,
-		profile?.defaultCompanyNumber,
-		selectedWarehouse,
-		selectedCompanyNumber,
-	]);
-
-	// Reset warehouse when company changes - warehouses automatically refetch
-	useEffect(() => {
-		if (!selectedCompanyNumber || !warehouses.length) return;
-
-		const currentCompanyStr = String(selectedCompanyNumber);
-		const previousCompanyStr = previousCompanyRef.current;
-
-		// If company hasn't changed, don't reset warehouse (unless it's invalid)
-		if (previousCompanyStr && previousCompanyStr === currentCompanyStr) {
-			// Only reset if current warehouse selection is invalid
-			if (
-				selectedWarehouse &&
-				warehouses.find((w) => w.id === selectedWarehouse)
-			) {
-				return; // Valid warehouse, no need to reset
-			}
-		}
-
-		// Company has changed - try to select default warehouse
-		if (profile?.defaultWarehouseNumber) {
-			const defaultWarehouseExists = warehouses.some(
-				(w) => String(w.id) === String(profile.defaultWarehouseNumber),
-			);
-			if (defaultWarehouseExists) {
-				setSelectedWarehouse(String(profile.defaultWarehouseNumber));
-			} else {
-				// Default warehouse doesn't exist for this company - clear selection
-				setSelectedWarehouse("");
-			}
-		} else {
-			// No default warehouse in profile - clear selection
-			setSelectedWarehouse("");
-		}
-
-		// Update ref to track the current company
-		previousCompanyRef.current = currentCompanyStr;
-	}, [
-		selectedCompanyNumber,
-		warehouses,
-		profile?.defaultWarehouseNumber,
-		selectedWarehouse,
-	]);
-
+	// Open the dialog on first mount if forceOpen / blockUntilComplete
+	// kicks in — e.g. new user without a defaultCustomerNumber.
 	useEffect(() => {
 		if (!forceOpen && !shouldBlock) return;
-		setIsCustomerModalOpen(true);
+		setIsOpen(true);
 	}, [forceOpen, shouldBlock]);
 
-	const handleSave = async () => {
-		// Validate required fields
-		if (!selectedWarehouse) {
-			return; // Warehouse is required
+	// Default the Selskap picker to the user's current company so the
+	// Kunde list doesn't start empty.
+	useEffect(() => {
+		if (!selectedCompanyNumber && profile?.defaultCompanyNumber) {
+			setSelectedCompanyNumber(profile.defaultCompanyNumber);
 		}
+	}, [profile?.defaultCompanyNumber, selectedCompanyNumber]);
 
+	const { companies } = useGetCompanies(true);
+	const { customers } = useGetCustomers(
+		true,
+		selectedCompanyNumber || profile?.defaultCompanyNumber,
+	);
+
+	// Changing Selskap clears Kunde (spec: "Changing Selskap clears Kunde").
+	useEffect(() => {
+		setSelectedCustomerNumber("");
+		setCustomerQuery("");
+	}, [selectedCompanyNumber]);
+
+	const filteredCustomers = useMemo(() => {
+		const q = customerQuery.trim().toLowerCase();
+		if (!q) return customers;
+		return customers.filter((c) => {
+			const name = (c.internalName || c.customerName || "").toLowerCase();
+			return (
+				name.includes(q) ||
+				c.customerNumber.toLowerCase().includes(q)
+			);
+		});
+	}, [customerQuery, customers]);
+
+	const selectedCompanyName = useMemo(() => {
+		const match = companies.find(
+			(c) => String(c.companyNumber) === selectedCompanyNumber,
+		);
+		return match?.companyName ?? "";
+	}, [companies, selectedCompanyNumber]);
+
+	const handlePickCustomer = (c: Customer) => {
+		setSelectedCustomerNumber(c.customerNumber);
+		setCustomerQuery(c.internalName || c.customerName);
+	};
+
+	const handleSave = async () => {
+		if (!selectedCustomerNumber) return;
 		setIsSaving(true);
 		try {
 			await axiosClient.post("/user/defaultVariables", {
-				companyNumber: selectedCompanyNumber || profile.defaultCompanyNumber,
-				customerNumber: newCustomerNumber,
-				warehouseNumber: selectedWarehouse,
+				companyNumber:
+					selectedCompanyNumber || profile.defaultCompanyNumber,
+				customerNumber: selectedCustomerNumber,
 				assortmentNumber: profile.defaultAssortmentNumber,
 			});
-			setDefaultCustomerNumber(newCustomerNumber);
 
-			// Hose Management selections are customer-scoped — clear so a hose
-			// from the previous account cannot be added under the new one.
 			if (typeof window !== "undefined") {
 				window.localStorage.removeItem("selectedHoseRows");
 			}
 
-			// Invalidate and refetch all product and price queries since company/customer/warehouse context changed
-			// This ensures prices and products are immediately refetched with the new context
 			await Promise.all([
-				// Invalidate profile query to get updated default values
 				queryClient.invalidateQueries({
 					queryKey: profileKeys.all,
 					refetchType: "active",
 				}),
-				// Trigger punchout profile refetch if applicable
 				Promise.resolve(triggerProfileRefetch()),
 				queryClient.invalidateQueries({
 					queryKey: ["productPrice"],
-					refetchType: "active", // Immediately refetch active queries
+					refetchType: "active",
 				}),
 				queryClient.invalidateQueries({
 					queryKey: ["product"],
@@ -280,190 +161,157 @@ export default function CustomerNumberSwitcher({
 				refetchCategories(),
 			]);
 
-			setIsCustomerModalOpen(false);
-		} catch (err) {
-			console.error("Failed to update default customer number", err);
+			const picked = customers.find(
+				(c) => c.customerNumber === selectedCustomerNumber,
+			);
+			toast.success(
+				t("CustomerSwitcher.switched", {
+					name:
+						picked?.internalName ||
+						picked?.customerName ||
+						selectedCustomerNumber,
+				}),
+			);
+			setIsOpen(false);
+		} catch {
+			toast.error(t("CustomerSwitcher.switchFailed"));
 		} finally {
 			setIsSaving(false);
 		}
 	};
+
 	return (
 		<>
 			{!hideTrigger && (
 				<button
-					onClick={() => setIsCustomerModalOpen(true)}
+					type="button"
+					onClick={() => setIsOpen(true)}
 					className="hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-gray-700 transition-colors outline-none">
-					<span>Bytt handlekonto</span>
+					<span>{t("CustomerSwitcher.title")}</span>
 				</button>
 			)}
 
 			<Modal
-				open={isCustomerModalOpen}
-				onOpenChange={setIsCustomerModalOpen}>
+				open={isOpen}
+				onOpenChange={setIsOpen}>
 				<ModalHeader>
 					<ModalTitle>{t("CustomerSwitcher.title")}</ModalTitle>
 				</ModalHeader>
-				<div className="space-y-4 py-4">
-					<p className="font-gray-500 text-sm font-normal">
-						Priser, lager og utvalg oppdateres basert på dine valg.
-					</p>
+				<div className="space-y-5 py-4">
+					{/* 1. Selskap */}
 					<div className="space-y-2">
-						<Label htmlFor="customerSelect">
-							{t("CustomerSwitcher.selectCustomerLabel")}
-						</Label>
+						<label
+							htmlFor="selskap"
+							className="block text-sm font-medium text-[#0F1912]">
+							1. {t("CustomerSwitcher.company")}
+						</label>
 						<Select
-							value={newCustomerNumber}
-							onValueChange={setNewCustomerNumber}>
+							value={selectedCompanyNumber}
+							onValueChange={setSelectedCompanyNumber}>
 							<SelectTrigger
-								id="customerSelect"
+								id="selskap"
 								className="w-full">
 								<SelectValue
-									placeholder={t("CustomerSwitcher.selectCustomerPlaceholder")}
+									placeholder={t("CustomerSwitcher.companyPlaceholder")}
 								/>
 							</SelectTrigger>
 							<SelectContent
 								position="popper"
 								className="z-[9999]">
 								<SelectGroup>
-									<>
-										{customers.map((customer) => (
-											<SelectItem
-												key={customer.customerNumber}
-												value={customer.customerNumber}>
-												{customer.customerName} ({customer.customerNumber})
-											</SelectItem>
-										))}
-									</>
+									{companies.map((c) => (
+										<SelectItem
+											key={c.companyNumber}
+											value={String(c.companyNumber)}>
+											{c.companyName} ({c.companyNumber})
+										</SelectItem>
+									))}
 								</SelectGroup>
 							</SelectContent>
 						</Select>
 					</div>
 
+					{/* 2. Kunde — search */}
 					<div className="space-y-2">
-						<Label
-							htmlFor="warehouseSelect"
-							className={
-								!isAdmin && warehouses.length <= 1
-									? "text-base font-normal text-gray-500"
-									: undefined
-							}>
-							{t("CustomerSwitcher.selectWarehouseLabel")}
-						</Label>
-						{!isAdmin && warehouses.length <= 1 ? (
-							<p
-								id="warehouseSelect"
-								className="text-base font-medium text-gray-700">
-								{warehouseDisplay
-									? `${warehouseDisplay.name} (${warehouseDisplay.id})`
-									: (profile?.defaultWarehouseNumber ?? "—")}
-							</p>
-						) : (
-							<>
-								<Select
-									value={selectedWarehouse}
-									onValueChange={setSelectedWarehouse}
-									disabled={warehouses.length === 0}
-									required>
-									<SelectTrigger
-										id="warehouseSelect"
-										className={`w-full ${
-											!selectedWarehouse && selectedCompanyNumber
-												? "border-red-500 focus:border-red-500"
-												: ""
-										}`}>
-										<SelectValue
-											placeholder={
-												warehouses.length === 0
-													? t("CustomerSwitcher.noWarehousesAvailable")
-													: t("CustomerSwitcher.selectWarehousePlaceholder")
-											}
-										/>
-									</SelectTrigger>
-									<SelectContent className="z-[9999]">
-										<SelectGroup>
-											<>
-												{warehouses.map((warehouse) => (
-													<SelectItem
-														key={warehouse.id}
-														value={warehouse.id}>
-														{warehouse.name} ({warehouse.id})
-													</SelectItem>
-												))}
-											</>
-										</SelectGroup>
-									</SelectContent>
-								</Select>
-								{selectedCompanyNumber &&
-									!selectedWarehouse &&
-									warehouses.length > 0 && (
-										<p className="text-sm text-red-600">
-											Lager er påkrevd. Vennligst velg et lager.
-										</p>
-									)}
-							</>
+						<label
+							htmlFor="kundeSearch"
+							className="block text-sm font-medium text-[#0F1912]">
+							2. {t("CustomerSwitcher.customer")}
+						</label>
+						<div className="relative">
+							<Search
+								className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#5A615D]"
+								aria-hidden
+							/>
+							<input
+								id="kundeSearch"
+								type="text"
+								value={customerQuery}
+								onChange={(e) => {
+									setCustomerQuery(e.target.value);
+									setSelectedCustomerNumber("");
+								}}
+								placeholder={t("CustomerSwitcher.customerSearchPlaceholder")}
+								className="h-10 w-full rounded-md border border-[#C1C4C2] bg-white px-3 pl-9 text-sm text-[#0F1912] focus:border-[#009640] focus:ring-1 focus:ring-[#009640] focus:outline-none"
+							/>
+						</div>
+
+						{customerQuery && filteredCustomers.length > 0 && (
+							<ul
+								role="listbox"
+								className="max-h-64 overflow-y-auto rounded-md border border-[#E5E7E6] bg-white shadow-sm">
+								{filteredCustomers.slice(0, 50).map((c) => {
+									const isSelected =
+										c.customerNumber === selectedCustomerNumber;
+									return (
+										<li key={c.customerNumber}>
+											<button
+												type="button"
+												onClick={() => handlePickCustomer(c)}
+												aria-selected={isSelected}
+												role="option"
+												className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-[#F0FCF2] ${
+													isSelected
+														? "bg-[#F0FCF2] font-semibold text-[#005522]"
+														: "text-[#0F1912]"
+												}`}>
+												<span className="min-w-0 truncate">
+													{c.internalName || c.customerName}
+												</span>
+												<span className="shrink-0 text-xs text-[#5A615D]">
+													{c.customerNumber}
+												</span>
+											</button>
+										</li>
+									);
+								})}
+							</ul>
 						)}
+
+						<p className="text-xs text-[#5A615D]">
+							{t("CustomerSwitcher.customerCount", {
+								shown: filteredCustomers.length,
+								total: customers.length,
+								company: selectedCompanyName,
+							})}
+						</p>
 					</div>
 
-					<div className="space-y-2">
-						<Label
-							htmlFor="companySelect"
-							className={
-								!isAdmin && companies.length <= 1
-									? "text-base font-normal text-gray-500"
-									: undefined
-							}>
-							{t("CustomerSwitcher.selectCompanyLabel")}
-						</Label>
-						{!isAdmin && companies.length <= 1 ? (
-							<p
-								id="companySelect"
-								className="text-base font-medium text-gray-700">
-								{companyDisplay
-									? `${companyDisplay.companyName} (${companyDisplay.companyNumber})`
-									: (profile?.defaultCompanyNumber ?? "—")}
-							</p>
-						) : (
-							<Select
-								value={selectedCompanyNumber}
-								onValueChange={setSelectedCompanyNumber}
-								disabled={companies.length === 0}>
-								<SelectTrigger
-									id="companySelect"
-									className="w-full">
-									<SelectValue
-										placeholder={
-											companies.length === 0
-												? t("CustomerSwitcher.noCompaniesAvailable")
-												: t("CustomerSwitcher.selectCompanyPlaceholder")
-										}
-									/>
-								</SelectTrigger>
-								<SelectContent className="z-[9999]">
-									<SelectGroup>
-										<>
-											{companies.map((company) => (
-												<SelectItem
-													key={company.companyNumber}
-													value={String(company.companyNumber)}>
-													{company.companyName} ({company.companyNumber})
-												</SelectItem>
-											))}
-										</>
-									</SelectGroup>
-								</SelectContent>
-							</Select>
-						)}
-					</div>
+					<p className="text-sm text-[#5A615D]">
+						{t("CustomerSwitcher.pricesAutoNote")}
+					</p>
 
-					<Button
-						variant="greenSolid"
-						className="w-full"
-						disabled={isSaving || !selectedWarehouse}
-						onClick={handleSave}>
-						{isSaving
-							? t("CustomerSwitcher.saving")
-							: t("CustomerSwitcher.save")}
-					</Button>
+					<div className="flex justify-end">
+						<Button
+							variant="greenSolid"
+							disabled={!selectedCustomerNumber || isSaving}
+							onClick={handleSave}>
+							{isSaving && (
+								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+							)}
+							{t("CustomerSwitcher.title")}
+						</Button>
+					</div>
 				</div>
 			</Modal>
 		</>

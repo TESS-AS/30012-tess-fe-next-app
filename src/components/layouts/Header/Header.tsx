@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { useEffect, useState, useMemo } from "react";
 
+import { AccountSwitcherList } from "@/components/customer-profile/account-switcher-list";
 import CustomerNumberSwitcher from "@/components/customer-profile/customer-number-switcher";
 import { NoResults } from "@/components/empty-search-result";
 import { MobileMenu } from "@/components/layouts/Header/MobileMenu";
@@ -140,6 +141,16 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 		isTessEmployee,
 		profile?.defaultCompanyNumber,
 	);
+
+	// AB#4689 — regular customers (non-employees) with more than one
+	// account get the inline "Bytt handlekonto" list in the user menu
+	// instead of the dialog. Fetch here so the menu can branch on count
+	// without a dialog mount side-effect.
+	const { customers: ownCustomers } = useGetCustomers(
+		!isTessEmployee && !!profile,
+		profile?.defaultCompanyNumber,
+	);
+	const hasMultipleOwnAccounts = !isTessEmployee && ownCustomers.length > 1;
 
 	const currentCustomerName = useMemo(() => {
 		if (!isTessEmployee || !profile?.defaultCustomerNumber) return "";
@@ -461,8 +472,8 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 			className={`bg-background relative z-50 flex w-full flex-col border-t ${isHoseManagementCustomer ? "max-h-[80px] flex-row" : "lg:h-[130px] lg:justify-end"}`}>
 			<div
 				ref={topBarRef}
-				className="flex h-16 w-full items-center justify-between border-b border-[#c1c4c2] px-4 lg:container lg:mx-auto lg:border-b-0 lg:px-0">
-				<div className="flex items-center lg:-ml-2">
+				className="flex h-16 w-full items-center justify-between border-b border-[#c1c4c2] px-4 lg:container lg:mx-auto lg:border-b-0">
+				<div className="flex items-center">
 					<div className="flex items-center gap-4">
 						<Link
 							href="/"
@@ -804,7 +815,21 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 												onClick={() => router.push("/profile?tab=settings")}>
 												Innstillinger
 											</DropdownMenuItem>
-											<CustomerNumberSwitcher profile={profile} />
+											{/* AB#4689 — three mutually-exclusive paths:
+											    - TESS employee → dialog with Selskap + Kunde
+											      search (original CustomerNumberSwitcher).
+											    - Regular customer with >1 account → inline
+											      list, one-click switch, no modal.
+											    - Regular customer with 1 account → nothing
+											      ("Bytt handlekonto" hidden). */}
+											{isTessEmployee ? (
+												<CustomerNumberSwitcher profile={profile} />
+											) : hasMultipleOwnAccounts ? (
+												<AccountSwitcherList
+													profile={profile}
+													customers={ownCustomers}
+												/>
+											) : null}
 											{(hasHoseManagementAccess ||
 												hasTessEdiAccess ||
 												hasThmProjectsAccess) && (
@@ -939,13 +964,15 @@ export default function Header({ profile }: { profile: ProfileUser | null }) {
 				<div
 					className="hidden border-t border-b-2 bg-[#F8F9F8] lg:block"
 					style={{ borderBottomColor: "#00B84C" }}>
-					<div className="container mx-auto flex h-12 w-full items-end justify-between gap-4">
-						<CategoryNavigationMenu
-							categories={categories ?? []}
-							loading={loading}
-							selectedAssortment={selectedAssortment}
-						/>
-					</div>
+					{/* Scope A (AB#3470): was `container mx-auto … lg:-ml-[12px]`
+					    wrapping another container → the nav sat ~12 px left of the
+					    logo at 1280 px. CategoryNavigationMenu now owns its own
+					    container, so this wrapper is a plain full-width band. */}
+					<CategoryNavigationMenu
+						categories={categories ?? []}
+						loading={loading}
+						selectedAssortment={selectedAssortment}
+					/>
 				</div>
 			)}
 

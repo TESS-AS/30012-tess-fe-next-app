@@ -96,8 +96,8 @@ const socialLinks = [
  */
 export function Footer({ punchout = false }: { punchout?: boolean }) {
 	return (
-		<footer className="relative left-[calc(-50vw+50%)] w-[100vw] overflow-hidden bg-[#1A211C] text-white">
-			<div className="relative container mx-auto px-4 py-10 sm:px-6 md:py-16 lg:px-0">
+		<footer className="relative w-full overflow-hidden bg-[#1A211C] text-white">
+			<div className="relative container mx-auto px-4 py-10 sm:px-6 md:py-16">
 				{!punchout && (
 					<div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-12">
 						{/* Left Column - Logo and Company Info */}
@@ -211,7 +211,7 @@ export function Footer({ punchout = false }: { punchout?: boolean }) {
 				</div>
 			</div>
 			<div className="pointer-events-none absolute inset-x-0 bottom-0">
-				<div className="container mx-auto flex justify-end px-4 pr-5 sm:px-6 sm:pr-8 lg:px-0 lg:pr-4">
+				<div className="container mx-auto flex justify-end px-4 pr-5 sm:px-6 sm:pr-8 lg:pr-4">
 					<div className="flex gap-3 sm:gap-5">
 						<div className="h-5 w-9 origin-bottom-left -skew-x-[30deg] bg-[#009640] sm:h-9 sm:w-14"></div>
 						<div className="h-5 w-9 origin-bottom-left -skew-x-[30deg] bg-[#009640] sm:h-9 sm:w-14"></div>

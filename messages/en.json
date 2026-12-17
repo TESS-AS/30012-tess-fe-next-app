@@ -471,21 +471,16 @@
 		"defaultDescription": "Tess er din pålitelige leverandør av byggematerialer, sikkerhetsutstyr og industrielle produkter. Handle trygt og raskt på nett."
 	},
 	"CustomerSwitcher": {
-		"title": "Customer Information",
-		"selectCustomerLabel": "Customers",
-		"selectCustomerPlaceholder": "Select customer number",
-		"selectWarehouseLabel": "Warehouses",
-		"selectWarehousePlaceholder": "Select warehouse",
-		"noWarehousesAvailable": "No warehouses available",
-		"selectAssortmentLabel": "Customer catalogue",
-		"selectAssortmentPlaceholder": "Select customer catalogue",
-		"noAssortmentsAvailable": "No customer catalogues available",
-		"selectCompanyLabel": "Company",
-		"selectCompanyPlaceholder": "Select company",
-		"noCompaniesAvailable": "No companies available",
-		"defaultCompanyFallback": "Default company ({companyNumber})",
-		"save": "Save",
-		"saving": "Saving..."
+		"title": "Switch account",
+		"customer": "Customer",
+		"customerSearchPlaceholder": "Search by name or number",
+		"customerCount": "{shown} of {total} customers{company, select, undefined {} other { in {company}}}",
+		"customerNumberLabel": "Customer: {number}",
+		"company": "Company",
+		"companyPlaceholder": "Select company",
+		"pricesAutoNote": "Prices update automatically for the customer.",
+		"switched": "Switched to {name} – prices updated",
+		"switchFailed": "Could not switch account"
 	},
 	"CustomerWebPromo": {
 		"switcher": {

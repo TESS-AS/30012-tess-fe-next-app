@@ -141,7 +141,7 @@ export default function CategoryNavigationMenu({
 	return (
 		<nav
 			ref={rootRef}
-			className="container relative mx-auto hidden w-full justify-start lg:-ml-[12px] lg:flex"
+			className="container relative mx-auto hidden h-12 w-full items-end justify-start gap-4 lg:flex"
 		>
 			<ul
 				ref={ulRef}
