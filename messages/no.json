@@ -425,20 +425,15 @@
 	},
 	"CustomerSwitcher": {
 		"title": "Bytt handlekonto",
-		"selectCustomerLabel": "Kunder",
-		"selectCustomerPlaceholder": "Velg kundenummer",
-		"selectWarehouseLabel": "Lager",
-		"selectWarehousePlaceholder": "Velg lager",
-		"noWarehousesAvailable": "Ingen lager tilgjengelig",
-		"selectAssortmentLabel": "Kundekatalog",
-		"selectAssortmentPlaceholder": "Velg kundekatalog",
-		"noAssortmentsAvailable": "Ingen kundekataloger tilgjengelig",
-		"selectCompanyLabel": "Selskap",
-		"selectCompanyPlaceholder": "Velg selskap",
-		"noCompaniesAvailable": "Ingen selskaper tilgjengelig",
-		"defaultCompanyFallback": "Standardselskap ({companyNumber})",
-		"save": "Bekreft",
-		"saving": "Bekrefter..."
+		"customer": "Kunde",
+		"customerSearchPlaceholder": "Søk med navn eller nummer",
+		"customerCount": "{shown} av {total} kunder{company, select, undefined {} other { i {company}}}",
+		"customerNumberLabel": "Kunden: {number}",
+		"company": "Selskap",
+		"companyPlaceholder": "Velg selskap",
+		"pricesAutoNote": "Prisene oppdateres automatisk for kunden.",
+		"switched": "Byttet til {name} – prisene er oppdatert",
+		"switchFailed": "Kunne ikke bytte handlekonto"
 	},
 	"CustomerWebPromo": {
 		"switcher": {

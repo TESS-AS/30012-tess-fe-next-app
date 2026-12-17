@@ -1,9 +1,15 @@
 import axiosClient from "@/services/axiosClient";
 import { useQuery } from "@tanstack/react-query";
 
-interface Customer {
+export interface Customer {
 	customerNumber: string;
 	customerName: string;
+	/** Customer-defined internal name used in the "Bytt handlekonto" list
+	 *  (e.g. "Båt 214 «Havørn»"). BE added this on the /customer response
+	 *  in commit e10e0fa2 — optional here so older BE deploys / callers
+	 *  that still return the two-field shape keep compiling. Falls back
+	 *  to customerName in the UI when absent. */
+	internalName?: string;
 }
 
 export const customerKeys = {
