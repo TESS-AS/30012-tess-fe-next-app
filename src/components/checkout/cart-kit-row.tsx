@@ -4,6 +4,12 @@ import { ReactNode, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Link } from "@/i18n/navigation";
 import { getCartKitPartEntries, readCartKitImageUrl } from "@/lib/cart-kit";
 import type { CartKitItem, HoseComponent } from "@/types/carts.types";
@@ -25,6 +31,17 @@ import { useTranslations } from "next-intl";
 
 type LineTotal = (itemNumber: string, quantity: number) => number;
 
+export type HoseProtectionKind =
+	| "spiralProtection"
+	| "protectionSleeve"
+	| "heatFireProtection";
+
+const PROTECTION_KINDS: HoseProtectionKind[] = [
+	"spiralProtection",
+	"protectionSleeve",
+	"heatFireProtection",
+];
+
 type CartKitRowProps = {
 	kit: CartKitItem;
 	expanded: boolean;
@@ -38,6 +55,8 @@ type CartKitRowProps = {
 	inStock?: boolean;
 	notOrderable?: boolean;
 	onLengthChange?: (hoseLengthMm: number) => void | Promise<void>;
+	/** 4705: add protection to the assembled hose (spiral, sleeve, heat/fire). */
+	onAddProtection?: (kind: HoseProtectionKind) => Promise<void>;
 };
 
 type PartLine = {
@@ -250,6 +269,8 @@ function ExtraEquipmentCard({
 	editLabel,
 	removeLabel,
 	detailsHref,
+	onEdit,
+	onRemove,
 }: {
 	line: PartLine;
 	price: number;
@@ -257,6 +278,8 @@ function ExtraEquipmentCard({
 	editLabel: string;
 	removeLabel: string;
 	detailsHref: string;
+	onEdit?: () => void;
+	onRemove?: () => void;
 }) {
 	return (
 		<div className="flex flex-col gap-3 rounded-md border border-[#E8EAE9] bg-[#FAFBFA] p-3 sm:flex-row sm:items-center">
@@ -285,18 +308,25 @@ function ExtraEquipmentCard({
 					className="rounded-md border border-[#D5D9D7] bg-white px-3 py-1.5 text-xs text-[#0F1912] hover:border-[#009640]">
 					{seeDetailsLabel}
 				</Link>
-				<button
-					type="button"
-					aria-label={editLabel}
-					className="flex h-8 w-8 items-center justify-center rounded-md border border-[#D5D9D7] bg-white text-[#0F1912]">
-					<Pencil className="h-3.5 w-3.5" />
-				</button>
-				<button
-					type="button"
-					aria-label={removeLabel}
-					className="flex h-8 w-8 items-center justify-center rounded-md border border-[#D5D9D7] bg-white text-[#0F1912]">
-					<Trash2 className="h-3.5 w-3.5" />
-				</button>
+				{/* 4705: only show edit/remove when the cart can handle them */}
+				{onEdit ? (
+					<button
+						type="button"
+						aria-label={editLabel}
+						onClick={onEdit}
+						className="flex h-8 w-8 items-center justify-center rounded-md border border-[#D5D9D7] bg-white text-[#0F1912]">
+						<Pencil className="h-3.5 w-3.5" />
+					</button>
+				) : null}
+				{onRemove ? (
+					<button
+						type="button"
+						aria-label={removeLabel}
+						onClick={onRemove}
+						className="flex h-8 w-8 items-center justify-center rounded-md border border-[#D5D9D7] bg-white text-[#0F1912]">
+						<Trash2 className="h-3.5 w-3.5" />
+					</button>
+				) : null}
 				<div className="flex items-center border-l border-[#E8EAE9] pl-3">
 					<span className="w-14 shrink-0 text-sm whitespace-nowrap text-[#5A615D] tabular-nums">
 						{formatQuantity(line.quantity)}x
@@ -323,9 +353,21 @@ export function CartKitRow({
 	inStock,
 	notOrderable = false,
 	onLengthChange,
+	onAddProtection,
 }: CartKitRowProps) {
 	const t = useTranslations("Cart.kit");
 	const tCart = useTranslations("Cart");
+	const tOptions = useTranslations("HoseConfigurator.step2.options");
+	const [addingProtection, setAddingProtection] = useState(false);
+	const addProtection = async (kind: HoseProtectionKind) => {
+		if (!onAddProtection || addingProtection) return;
+		setAddingProtection(true);
+		try {
+			await onAddProtection(kind);
+		} finally {
+			setAddingProtection(false);
+		}
+	};
 	const [selected, setSelected] = useState(false);
 	const [mainOpen, setMainOpen] = useState(true);
 	const [extrasOpen, setExtrasOpen] = useState(true);
@@ -659,13 +701,31 @@ export function CartKitRow({
 								detailsHref={hoseDetailsHref}
 							/>
 						))}
-						<Button
-							type="button"
-							variant="outline"
-							className="h-9 bg-white">
-							<Plus className="mr-1 h-4 w-4" />
-							{t("addProtection")}
-						</Button>
+						{/* 4705: the button had no handler. It now opens the same
+							protection choices as the hose configurator. */}
+						{onAddProtection ? (
+							<DropdownMenu>
+								<DropdownMenuTrigger asChild>
+									<Button
+										type="button"
+										variant="outline"
+										disabled={addingProtection}
+										className="h-9 bg-white">
+										<Plus className="mr-1 h-4 w-4" />
+										{t("addProtection")}
+									</Button>
+								</DropdownMenuTrigger>
+								<DropdownMenuContent align="start">
+									{PROTECTION_KINDS.map((kind) => (
+										<DropdownMenuItem
+											key={kind}
+											onSelect={() => void addProtection(kind)}>
+											{tOptions(kind)}
+										</DropdownMenuItem>
+									))}
+								</DropdownMenuContent>
+							</DropdownMenu>
+						) : null}
 					</Section>
 
 					<Section
