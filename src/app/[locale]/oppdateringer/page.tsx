@@ -1,10 +1,12 @@
+"use client";
+
+import { useGetReleaseLog } from "@/hooks/useGetReleaseLog";
 import {
-	PAST_RELEASES,
 	formatReleaseMonth,
 	type ReleaseItem,
 	type TessixRelease,
 } from "@/lib/tessix-releases";
-import { Check } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 
 import { FeedbackCta } from "./feedback-cta";
 
@@ -13,8 +15,11 @@ import { FeedbackCta } from "./feedback-cta";
  *  main feature prose + "OGSÅ I DENNE OPPDATERINGEN" bullets + "FEILRETTINGER"
  *  bullets (last one in a 2-col sub-grid).
  *
- *  Data from PAST_RELEASES (newest first). Add new releases there. */
+ *  Data live from BE via useGetReleaseLog — mapped to TessixRelease by
+ *  the hook. Client component so the hook can run. */
 export default function OppdateringerPage() {
+	const { past, isLoading } = useGetReleaseLog();
+
 	return (
 		<div className="py-10 md:py-16">
 			<header className="mb-12 border-b border-[#E5E7E6] pb-6">
@@ -27,15 +32,25 @@ export default function OppdateringerPage() {
 				</p>
 			</header>
 
-			<div className="flex flex-col gap-16">
-				{PAST_RELEASES.map((release, idx) => (
-					<ReleaseSection
-						key={`${release.name}-${release.releaseDate}-${idx}`}
-						release={release}
-						isLatest={idx === 0}
-					/>
-				))}
-			</div>
+			{isLoading ? (
+				<div className="flex items-center justify-center py-16 text-[#5A615D]">
+					<Loader2 className="h-6 w-6 animate-spin" />
+				</div>
+			) : past.length === 0 ? (
+				<p className="py-16 text-center text-sm text-[#5A615D]">
+					Ingen oppdateringer publisert ennå.
+				</p>
+			) : (
+				<div className="flex flex-col gap-16">
+					{past.map((release, idx) => (
+						<ReleaseSection
+							key={`${release.name}-${release.releaseDate}-${idx}`}
+							release={release}
+							isLatest={idx === 0}
+						/>
+					))}
+				</div>
+			)}
 
 			<FeedbackCta />
 		</div>
@@ -63,6 +78,9 @@ function ReleaseSection({
 				<p className="mt-2 text-6xl leading-none font-bold text-[#0F1912]">
 					{release.name}
 				</p>
+				{release.tagline && (
+					<p className="mt-2 text-sm text-[#5A615D]">{release.tagline}</p>
+				)}
 			</div>
 
 			<div className="flex flex-col gap-8">
