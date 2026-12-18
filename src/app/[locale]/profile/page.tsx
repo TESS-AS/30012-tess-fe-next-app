@@ -74,6 +74,11 @@ const AvvikendeOrdreDetail = dynamic(
 const Dimensions = dynamic(() => import("./(components)/dimensions"), {
 	ssr: false,
 });
+// Prosjektmodul: Dimensjoner › Oppsett (names of Dimensjon 1–3 shown in checkout).
+const DimensionSetup = dynamic(
+	() => import("./(components)/dimensions/dimensionSetup"),
+	{ ssr: false },
+);
 // Dynamic-import the agent tab so the ~300 KB vega bundle only loads when an
 // admin actually opens it. Also keeps it out of SSR where vega has a hard
 // dependency on browser APIs.
@@ -493,6 +498,7 @@ export default function ProfilePage() {
 			rekvisisjoner: t("ProfilePage.tabs.requisitions"),
 			ordrehistorikk: t("ProfilePage.tabs.orderHistory"),
 			dimensions: t("ProfilePage.tabs.dimensions"),
+			"dimensions-setup": t("ProfilePage.tabs.dimensionsSetup"),
 			usage: t("ProfilePage.tabs.usage"),
 			users: t("ProfilePage.tabs.users"),
 			catalog: t("ProfilePage.tabs.catalog"),
@@ -699,6 +705,27 @@ export default function ProfilePage() {
 											// },
 											...(canSeeUsersTab(profile)
 												? [
+														// Prosjektmodul: same spot as the earlier commented-out
+														// "dimensions" entry, with sub-items like KSU.
+														{
+															href: "#dimensions",
+															label: t("ProfilePage.sidebar.dimensions"),
+															icon: "/icons/profile/navbar/folder-outline.svg",
+															subitems: [
+																{
+																	href: "dimensions",
+																	label: t(
+																		"ProfilePage.sidebar.dimensionsManage",
+																	),
+																},
+																{
+																	href: "dimensions-setup",
+																	label: t(
+																		"ProfilePage.sidebar.dimensionsSetup",
+																	),
+																},
+															],
+														},
 														{
 															href: "users",
 															label: t("ProfilePage.sidebar.users"),
@@ -937,6 +964,21 @@ export default function ProfilePage() {
 							value="dimensions"
 							className="mt-0">
 							<Dimensions />
+						</TabsContent>
+
+						<TabsContent
+							value="dimensions-setup"
+							className="mt-0">
+							{activeTab === "dimensions-setup" && (
+								<DimensionSetup
+									onShowList={() => {
+										setActiveTab("dimensions");
+										router.replace(`/profile?tab=dimensions`, {
+											scroll: false,
+										});
+									}}
+								/>
+							)}
 						</TabsContent>
 
 						<TabsContent
