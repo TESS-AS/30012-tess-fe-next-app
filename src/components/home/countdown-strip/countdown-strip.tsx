@@ -2,38 +2,39 @@
 
 import { useEffect, useState } from "react";
 
+import { useGetReleaseLog } from "@/hooks/useGetReleaseLog";
 import { Link } from "@/i18n/navigation";
-import {
-	UPCOMING_RELEASE,
-	computeCountdown,
-} from "@/lib/tessix-releases";
+import { computeCountdown } from "@/lib/tessix-releases";
 import { cn } from "@/lib/utils";
 
 interface CountdownStripProps {
 	className?: string;
 }
 
-/** Full-bleed countdown strip for PBI 4673. Rendered as its own row below
- *  the hero (not as an absolute overlay on the hero). Shows the upcoming
- *  release's codename, tagline, D/T/M/S countdown + a "Tidligere
- *  oppdateringer" link to the archive page.
+/** Full-bleed countdown strip for PBI 4673. Shows the upcoming release's
+ *  codename, tagline, D/T/M/S countdown + a "Tidligere oppdateringer"
+ *  link to the archive page.
  *
- *  Ticks every second via setInterval. Auto-hides once the countdown
- *  target has passed; post-launch "Nå lansert" state deferred. */
+ *  Data source: /releaseLog + /releaseLog/next via useGetReleaseLog.
+ *  Hides when BE has no upcoming release, the countdown target has
+ *  passed, or we haven't resolved the next release yet. */
 export function CountdownStrip({ className }: CountdownStripProps) {
-	const release = UPCOMING_RELEASE;
+	const { upcoming } = useGetReleaseLog();
+	const releaseDate = upcoming?.releaseDate ?? "";
 	const [countdown, setCountdown] = useState(() =>
-		computeCountdown(release.releaseDate),
+		computeCountdown(releaseDate),
 	);
 
 	useEffect(() => {
-		const tick = () => setCountdown(computeCountdown(release.releaseDate));
+		if (!releaseDate) return;
+		const tick = () => setCountdown(computeCountdown(releaseDate));
 		tick();
 		const id = setInterval(tick, 1000);
 		return () => clearInterval(id);
-	}, [release.releaseDate]);
+	}, [releaseDate]);
 
-	if (countdown.hasReleased) return null;
+	if (!upcoming || countdown.hasReleased) return null;
+	const release = upcoming;
 
 	return (
 		<div
