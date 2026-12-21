@@ -36,7 +36,7 @@ import { usePunchoutProfile } from "@/hooks/usePunchoutProfile";
 import { useSubmitOrder } from "@/hooks/useSubmitOrder";
 import { Link } from "@/i18n/navigation";
 import { useAppContext } from "@/lib/appContext";
-import { getCartKitPartEntries } from "@/lib/cart-kit";
+import { getCartKitExtras } from "@/lib/cart-kit";
 import { isDirectPurchaseBlocked } from "@/lib/hose-purchase";
 import {
 	getItemBalanceArray,
@@ -140,7 +140,7 @@ const CartPage = () => {
 				addLine(s.itemNumber, s.quantity);
 			}
 		}
-		for (const additional of getCartKitPartEntries(kit.additionals)) {
+		for (const additional of getCartKitExtras(kit)) {
 			addLine(additional.itemNumber, additional.quantity);
 		}
 		return total;
@@ -936,8 +936,8 @@ const CartPage = () => {
 																...(kind === "spiralProtection"
 																	? { spiralGuard: true }
 																	: kind === "protectionSleeve"
-																		? { protectionSleeve: true }
-																		: { heatFireProtection: true }),
+																		? { sleeveGuard: true }
+																		: { wrapGuard: true }),
 															});
 															setIsCartChanging((value) => !value);
 														} catch {

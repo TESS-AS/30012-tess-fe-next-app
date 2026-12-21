@@ -42,6 +42,25 @@ const hasItemNumber = (
 	return typeof itemNumber === "string" && itemNumber.trim().length > 0;
 };
 
+export const CART_KIT_PROTECTION_KEYS = [
+	"spiralGuard",
+	"sleeveGuard",
+	"wrapGuard",
+] as const;
+
+export type CartKitProtectionKey = (typeof CART_KIT_PROTECTION_KEYS)[number];
+
+/** Extra equipment on a kit: additionals plus any guards in `protection`. */
+export function getCartKitExtras(kit: {
+	additionals?: Record<string, unknown> | Array<unknown> | null;
+	protection?: Record<string, unknown> | Array<unknown> | null;
+}): CartKitPartEntry[] {
+	return [
+		...getCartKitPartEntries(kit.additionals),
+		...getCartKitPartEntries(kit.protection),
+	];
+}
+
 export function getCartKitPartEntries(
 	group?: Record<string, unknown> | Array<unknown> | null,
 ): CartKitPartEntry[] {

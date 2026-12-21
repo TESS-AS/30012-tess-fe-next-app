@@ -2,6 +2,7 @@
 
 import { ReactNode, useEffect, useState } from "react";
 
+import ProductDetailsModal from "@/app/[locale]/profile/(components)/product-details-modal";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -11,7 +12,12 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Link } from "@/i18n/navigation";
-import { getCartKitPartEntries, readCartKitImageUrl } from "@/lib/cart-kit";
+import {
+	CART_KIT_PROTECTION_KEYS,
+	getCartKitExtras,
+	getCartKitPartEntries,
+	readCartKitImageUrl,
+} from "@/lib/cart-kit";
 import type { CartKitItem, HoseComponent } from "@/types/carts.types";
 import { formatNorwegianCurrency } from "@/utils/formatCurrency";
 import {
@@ -41,6 +47,44 @@ const PROTECTION_KINDS: HoseProtectionKind[] = [
 	"protectionSleeve",
 	"heatFireProtection",
 ];
+
+const PROTECTION_FIELD_BY_KIND: Record<
+	HoseProtectionKind,
+	(typeof CART_KIT_PROTECTION_KEYS)[number]
+> = {
+	spiralProtection: "spiralGuard",
+	protectionSleeve: "sleeveGuard",
+	heatFireProtection: "wrapGuard",
+};
+
+const PROTECTION_KIND_BY_FIELD: Record<
+	(typeof CART_KIT_PROTECTION_KEYS)[number],
+	HoseProtectionKind
+> = {
+	spiralGuard: "spiralProtection",
+	sleeveGuard: "protectionSleeve",
+	wrapGuard: "heatFireProtection",
+};
+
+function ItemNumberButton({
+	itemNumber,
+	onOpen,
+}: {
+	itemNumber: string;
+	onOpen: (itemNumber: string) => void;
+}) {
+	return (
+		<button
+			type="button"
+			onClick={(event) => {
+				event.stopPropagation();
+				onOpen(itemNumber);
+			}}
+			className="cursor-pointer text-[#003D1A] underline-offset-2 hover:underline">
+			{itemNumber}
+		</button>
+	);
+}
 
 type CartKitRowProps = {
 	kit: CartKitItem;
@@ -122,7 +166,9 @@ const SERVICE_NAME_KEYS = {
 } as const;
 
 function serviceName(
-	t: (key: (typeof SERVICE_NAME_KEYS)[keyof typeof SERVICE_NAME_KEYS]) => string,
+	t: (
+		key: (typeof SERVICE_NAME_KEYS)[keyof typeof SERVICE_NAME_KEYS],
+	) => string,
 	key: string,
 ) {
 	const messageKey = SERVICE_NAME_KEYS[key as keyof typeof SERVICE_NAME_KEYS];
@@ -191,6 +237,7 @@ function PartCard({
 	itemNumberLabel,
 	detailsHref,
 	extra,
+	onOpenProduct,
 }: {
 	label?: string;
 	line: PartLine;
@@ -201,6 +248,7 @@ function PartCard({
 	itemNumberLabel: string;
 	detailsHref?: string;
 	extra?: ReactNode;
+	onOpenProduct?: (itemNumber: string) => void;
 }) {
 	return (
 		<div className="space-y-2">
@@ -209,52 +257,60 @@ function PartCard({
 			) : null}
 			<div className="space-y-3 rounded-md border border-[#E8EAE9] bg-[#FAFBFA] p-3">
 				<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-				<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-[#E8EAE9] bg-white">
-					{line.imageUrl ? (
-						<Image
-							src={line.imageUrl}
-							alt=""
-							fill
-							sizes="56px"
-							className="object-contain"
-						/>
-					) : null}
-				</div>
-				<div className="min-w-0 flex-1">
-					<p className="text-sm text-[#0F1912]">
-						<span className="text-[#5A615D]">{nameLabel}: </span>
-						<span className="font-semibold">{line.name}</span>
-					</p>
-					<p className="mt-0.5 text-xs text-[#5A615D]">
-						{itemNumberLabel}: {line.itemNumber}
-					</p>
-					{line.note ? (
-						<p className="mt-1 text-xs text-[#5A615D]">{line.note}</p>
-					) : null}
-				</div>
-				<div className="flex shrink-0 items-center gap-3">
-					{seeDetailsLabel && detailsHref ? (
-						<Link
-							href={detailsHref}
-							className="rounded-md border border-[#D5D9D7] bg-white px-3 py-1.5 text-xs text-[#0F1912] hover:border-[#009640]">
-							{seeDetailsLabel}
-						</Link>
-					) : null}
-					{priceInputSlot}
-					<div
-						className={`flex items-center ${
-							(seeDetailsLabel && detailsHref) || priceInputSlot
-								? "border-l border-[#E8EAE9] pl-3"
-								: ""
-						}`}>
-						<span className="w-14 shrink-0 text-sm whitespace-nowrap text-[#5A615D] tabular-nums">
-							{formatQuantity(line.quantity)}x
-						</span>
-						<span className="w-28 shrink-0 text-sm font-semibold whitespace-nowrap text-[#0F1912] tabular-nums">
-							{formatNorwegianCurrency(price)}
-						</span>
+					<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-[#E8EAE9] bg-white">
+						{line.imageUrl ? (
+							<Image
+								src={line.imageUrl}
+								alt=""
+								fill
+								sizes="56px"
+								className="object-contain"
+							/>
+						) : null}
 					</div>
-				</div>
+					<div className="min-w-0 flex-1">
+						<p className="text-sm text-[#0F1912]">
+							<span className="text-[#5A615D]">{nameLabel}: </span>
+							<span className="font-semibold">{line.name}</span>
+						</p>
+						<p className="mt-0.5 text-xs text-[#5A615D]">
+							{itemNumberLabel}:{" "}
+							{onOpenProduct ? (
+								<ItemNumberButton
+									itemNumber={line.itemNumber}
+									onOpen={onOpenProduct}
+								/>
+							) : (
+								line.itemNumber
+							)}
+						</p>
+						{line.note ? (
+							<p className="mt-1 text-xs text-[#5A615D]">{line.note}</p>
+						) : null}
+					</div>
+					<div className="flex shrink-0 items-center gap-3">
+						{seeDetailsLabel && detailsHref ? (
+							<Link
+								href={detailsHref}
+								className="rounded-md border border-[#D5D9D7] bg-white px-3 py-1.5 text-xs text-[#0F1912] hover:border-[#009640]">
+								{seeDetailsLabel}
+							</Link>
+						) : null}
+						{priceInputSlot}
+						<div
+							className={`flex items-center ${
+								(seeDetailsLabel && detailsHref) || priceInputSlot
+									? "border-l border-[#E8EAE9] pl-3"
+									: ""
+							}`}>
+							<span className="w-14 shrink-0 text-sm whitespace-nowrap text-[#5A615D] tabular-nums">
+								{formatQuantity(line.quantity)}x
+							</span>
+							<span className="w-28 shrink-0 text-sm font-semibold whitespace-nowrap text-[#0F1912] tabular-nums">
+								{formatNorwegianCurrency(price)}
+							</span>
+						</div>
+					</div>
 				</div>
 				{extra}
 			</div>
@@ -269,8 +325,10 @@ function ExtraEquipmentCard({
 	editLabel,
 	removeLabel,
 	detailsHref,
+	itemNumberLabel,
 	onEdit,
 	onRemove,
+	onOpenProduct,
 }: {
 	line: PartLine;
 	price: number;
@@ -278,8 +336,10 @@ function ExtraEquipmentCard({
 	editLabel: string;
 	removeLabel: string;
 	detailsHref: string;
+	itemNumberLabel: string;
 	onEdit?: () => void;
 	onRemove?: () => void;
+	onOpenProduct?: (itemNumber: string) => void;
 }) {
 	return (
 		<div className="flex flex-col gap-3 rounded-md border border-[#E8EAE9] bg-[#FAFBFA] p-3 sm:flex-row sm:items-center">
@@ -296,6 +356,17 @@ function ExtraEquipmentCard({
 			</div>
 			<div className="min-w-0 flex-1">
 				<p className="text-sm font-semibold text-[#0F1912]">{line.name}</p>
+				<p className="mt-0.5 text-xs text-[#5A615D]">
+					{itemNumberLabel}:{" "}
+					{onOpenProduct ? (
+						<ItemNumberButton
+							itemNumber={line.itemNumber}
+							onOpen={onOpenProduct}
+						/>
+					) : (
+						line.itemNumber
+					)}
+				</p>
 				{line.note ? (
 					<ul className="mt-1 list-disc pl-4 text-xs text-[#5A615D]">
 						<li>{line.note}</li>
@@ -382,6 +453,7 @@ export function CartKitRow({
 			: "",
 	);
 	const [isSavingLength, setIsSavingLength] = useState(false);
+	const [productItemNumber, setProductItemNumber] = useState<string>();
 
 	const ferrules = groupParts([kit.ferrule1, kit.ferrule2], "ferrule");
 	const inserts = groupParts([kit.insert1, kit.insert2], "insert");
@@ -400,17 +472,29 @@ export function CartKitRow({
 		: null;
 
 	const mainCount = (hoseLine ? 1 : 0) + ferrules.length + inserts.length;
-	const extras = getCartKitPartEntries(kit.additionals).map((entry) => {
+	const extras = getCartKitExtras(kit).map((entry) => {
 		const endMatch = entry.key.match(/End([12])$/i);
+		const protectionKind =
+			PROTECTION_KIND_BY_FIELD[
+				entry.key as (typeof CART_KIT_PROTECTION_KEYS)[number]
+			];
 		return {
 			key: entry.key,
-			name: entry.name || entry.itemNumber,
+			name: protectionKind
+				? tOptions(protectionKind)
+				: entry.name || entry.itemNumber,
 			itemNumber: entry.itemNumber,
 			quantity: entry.quantity,
 			imageUrl: entry.imageUrl,
 			note: endMatch ? t("endYes", { end: endMatch[1] }) : undefined,
 		} satisfies PartLine;
 	});
+	const addedProtectionFields = new Set(
+		getCartKitPartEntries(kit.protection).map((entry) => entry.key),
+	);
+	const remainingProtectionKinds = PROTECTION_KINDS.filter(
+		(kind) => !addedProtectionFields.has(PROTECTION_FIELD_BY_KIND[kind]),
+	);
 	const services = getCartKitPartEntries(kit.services).map((entry) => ({
 		key: entry.key,
 		name: serviceName(t, entry.key) || entry.name || entry.itemNumber,
@@ -582,6 +666,7 @@ export function CartKitRow({
 								price={lineTotal(hoseLine.itemNumber, hoseLine.quantity)}
 								priceInputSlot={priceInputSlot?.(hoseLine.itemNumber)}
 								{...partLabels}
+								onOpenProduct={setProductItemNumber}
 								extra={
 									lengthMm != null || onLengthChange ? (
 										<div className="flex flex-wrap items-center gap-3 border-t border-[#E8EAE9] pt-3">
@@ -633,7 +718,10 @@ export function CartKitRow({
 											</div>
 											{!lengthChangeDismissed && lengthWasChanged ? (
 												<span className="inline-flex items-center gap-1.5 rounded-md bg-[#EEF0FF] px-2.5 py-1 text-xs text-[#5B4DFF]">
-													<Link2 className="h-3.5 w-3.5" aria-hidden />
+													<Link2
+														className="h-3.5 w-3.5"
+														aria-hidden
+													/>
 													{t("lengthChanged", {
 														from: formatQuantity(originalLengthMm ?? 0),
 														to: formatQuantity(displayLengthMm),
@@ -664,6 +752,7 @@ export function CartKitRow({
 										price={lineTotal(line.itemNumber, line.quantity)}
 										priceInputSlot={priceInputSlot?.(line.itemNumber)}
 										{...partLabels}
+										onOpenProduct={setProductItemNumber}
 									/>
 								))}
 							</div>
@@ -680,6 +769,7 @@ export function CartKitRow({
 										price={lineTotal(line.itemNumber, line.quantity)}
 										priceInputSlot={priceInputSlot?.(line.itemNumber)}
 										{...partLabels}
+										onOpenProduct={setProductItemNumber}
 									/>
 								))}
 							</div>
@@ -699,11 +789,13 @@ export function CartKitRow({
 								editLabel={t("editEquipment")}
 								removeLabel={t("removeEquipment")}
 								detailsHref={hoseDetailsHref}
+								itemNumberLabel={t("itemNumber")}
+								onOpenProduct={setProductItemNumber}
 							/>
 						))}
 						{/* 4705: the button had no handler. It now opens the same
 							protection choices as the hose configurator. */}
-						{onAddProtection ? (
+						{onAddProtection && remainingProtectionKinds.length > 0 ? (
 							<DropdownMenu>
 								<DropdownMenuTrigger asChild>
 									<Button
@@ -716,7 +808,7 @@ export function CartKitRow({
 									</Button>
 								</DropdownMenuTrigger>
 								<DropdownMenuContent align="start">
-									{PROTECTION_KINDS.map((kind) => (
+									{remainingProtectionKinds.map((kind) => (
 										<DropdownMenuItem
 											key={kind}
 											onSelect={() => void addProtection(kind)}>
@@ -740,11 +832,18 @@ export function CartKitRow({
 								priceInputSlot={priceInputSlot?.(line.itemNumber)}
 								nameLabel={partLabels.nameLabel}
 								itemNumberLabel={partLabels.itemNumberLabel}
+								onOpenProduct={setProductItemNumber}
 							/>
 						))}
 					</Section>
 				</div>
 			) : null}
+			<ProductDetailsModal
+				isOpen={!!productItemNumber}
+				onClose={() => setProductItemNumber(undefined)}
+				hoseDetails={null}
+				itemNumber={productItemNumber}
+			/>
 		</div>
 	);
 }

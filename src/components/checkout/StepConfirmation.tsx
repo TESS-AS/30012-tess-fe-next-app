@@ -9,7 +9,7 @@ import { EditPaymentModal } from "@/components/checkout/edit-payment-modal";
 import { useAppContext } from "@/lib/appContext";
 import {
 	formatCartKitAdditionalLabel,
-	getCartKitPartEntries,
+	getCartKitExtras,
 } from "@/lib/cart-kit";
 import { formatNorwegianCurrency } from "@/utils/formatCurrency";
 import {
@@ -40,6 +40,7 @@ export default function StepConfirmation({
 	const t = useTranslations("Checkout.confirmation");
 	const tCart = useTranslations("Cart");
 	const tContact = useTranslations("Checkout.contactPerson");
+	const tOptions = useTranslations("HoseConfigurator.step2.options");
 	const phoneMissing = !contactPerson.phone?.trim();
 	const {
 		cartItems,
@@ -156,9 +157,7 @@ export default function StepConfirmation({
 					{cartItems?.cartKit && cartItems.cartKit.length > 0 && (
 						<div className="space-y-4">
 							{cartItems.cartKit.map((item, idx) => {
-								const additionalItems = getCartKitPartEntries(
-									item.additionals,
-								);
+								const additionalItems = getCartKitExtras(item);
 								return (
 									<div
 										key={idx}
@@ -329,10 +328,16 @@ export default function StepConfirmation({
 																<CartKitPartRow
 																	key={`${additional.key}-${additional.itemNumber}`}
 																	name={
-																		additional.name ||
-																		formatCartKitAdditionalLabel(
-																			additional.key,
-																		)
+																		additional.key === "spiralGuard"
+																			? tOptions("spiralProtection")
+																			: additional.key === "sleeveGuard"
+																				? tOptions("protectionSleeve")
+																				: additional.key === "wrapGuard"
+																					? tOptions("heatFireProtection")
+																					: additional.name ||
+																						formatCartKitAdditionalLabel(
+																							additional.key,
+																						)
 																	}
 																	itemNumber={additional.itemNumber}
 																	quantity={additional.quantity}

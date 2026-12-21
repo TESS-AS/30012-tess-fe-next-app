@@ -12,7 +12,11 @@ import {
 } from "@/components/ui/select";
 import { useGetHoseSystems } from "@/hooks/useGetHoseSystems";
 import { Link } from "@/i18n/navigation";
-import { getCartKitPartEntries, readCartKitImageUrl } from "@/lib/cart-kit";
+import {
+	getCartKitExtras,
+	getCartKitPartEntries,
+	readCartKitImageUrl,
+} from "@/lib/cart-kit";
 import type { CartKitItem, HoseComponent } from "@/types/carts.types";
 import {
 	ChevronDown,
@@ -282,6 +286,7 @@ export function HoseCartReview({
 }: HoseCartReviewProps) {
 	const t = useTranslations("Cart.review");
 	const tKit = useTranslations("Cart.kit");
+	const tOptions = useTranslations("HoseConfigurator.step2.options");
 	const [index, setIndex] = useState(0);
 	const [mainOpen, setMainOpen] = useState(true);
 	const [servicesOpen, setServicesOpen] = useState(true);
@@ -389,7 +394,7 @@ export function HoseCartReview({
 		}),
 	);
 	const filledArticles = otherSlots.filter((slot) => slot.value !== "—").length;
-	const extraParts = additionals.filter(
+	const extraParts = getCartKitExtras(kit).filter(
 		(entry) => !/^([a-e])end[12]$/i.test(entry.key),
 	);
 
@@ -605,7 +610,13 @@ export function HoseCartReview({
 								) : null}
 								<div className="min-w-0 flex-1">
 									<p className="font-medium text-[#0F1912]">
-										{part.name || part.itemNumber}
+										{part.key === "spiralGuard"
+											? tOptions("spiralProtection")
+											: part.key === "sleeveGuard"
+												? tOptions("protectionSleeve")
+												: part.key === "wrapGuard"
+													? tOptions("heatFireProtection")
+													: part.name || part.itemNumber}
 									</p>
 									<p className="text-xs text-[#5A615D]">{part.itemNumber}</p>
 								</div>
