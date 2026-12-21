@@ -44,7 +44,7 @@
 
 import { useMemo } from "react";
 
-import { getCartKitPartEntries } from "@/lib/cart-kit";
+import { getCartKitExtras } from "@/lib/cart-kit";
 import { CartKitResponse } from "@/types/carts.types";
 
 export interface PriceResolverInput {
@@ -112,7 +112,7 @@ export function usePriceResolver(input: PriceResolverInput): PriceResolverResult
 					add(s.itemNumber, s.quantity);
 				}
 			}
-			for (const additional of getCartKitPartEntries(kit.additionals)) {
+			for (const additional of getCartKitExtras(kit)) {
 				add(additional.itemNumber, additional.quantity);
 			}
 		}

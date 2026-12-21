@@ -75,10 +75,10 @@ export type UpdateCartLineBody = {
 	/** Whether the hose is loose vs fixed-mounted. Set from the position
 	 *  panel; semantics + default pending the 24 Mar Lier workshop. */
 	isLoose?: boolean;
-	/** 4705: protection on an assembled hose. Needs BE support on /cart/updateLine. */
+	/** 4705: protection on an assembled hose. BE picks the item for the hose diameter. */
 	spiralGuard?: boolean;
-	protectionSleeve?: boolean;
-	heatFireProtection?: boolean;
+	sleeveGuard?: boolean;
+	wrapGuard?: boolean;
 };
 
 export async function updateCart(

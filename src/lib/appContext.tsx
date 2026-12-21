@@ -22,7 +22,7 @@ import {
 } from "@/constants/equinorWelcome";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { usePriceResolver } from "@/hooks/usePriceResolver";
-import { getCartKitPartEntries } from "@/lib/cart-kit";
+import { getCartKitExtras } from "@/lib/cart-kit";
 import { priceItemsByCompany } from "@/lib/cart-pricing";
 import {
 	getCart,
@@ -369,7 +369,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 							warehouseNumber: profile?.defaultWarehouseNumber || "",
 							companyNumber: String(companyNumber),
 						})),
-						...getCartKitPartEntries(item.additionals).map((additional) => ({
+						...getCartKitExtras(item).map((additional) => ({
 							itemNumber: additional.itemNumber,
 							quantity: additional.quantity,
 							warehouseNumber: profile?.defaultWarehouseNumber || "",
@@ -482,7 +482,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 								quantity: service.quantity || 1,
 								warehouseNumber: profile?.defaultWarehouseNumber || "",
 							})),
-						...getCartKitPartEntries(k.additionals).map((additional) => ({
+						...getCartKitExtras(k).map((additional) => ({
 							itemNumber: additional.itemNumber,
 							quantity: additional.quantity,
 							warehouseNumber: profile?.defaultWarehouseNumber || "",
@@ -647,7 +647,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 						acc + getCalculatedPrice(service.itemNumber, service.quantity || 1),
 					0,
 				);
-			const additionalsTotal = getCartKitPartEntries(kit.additionals).reduce(
+			const additionalsTotal = getCartKitExtras(kit).reduce(
 				(acc, additional) =>
 					acc +
 					getCalculatedPrice(additional.itemNumber, additional.quantity),
@@ -745,7 +745,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 					acc + getCalculatedPrice(service.itemNumber, service.quantity || 1),
 				0,
 			);
-			const additionalItems = getCartKitPartEntries(kit.additionals);
+			const additionalItems = getCartKitExtras(kit);
 			const additionalsTotal = additionalItems.reduce(
 				(acc, additional) =>
 					acc +
@@ -896,7 +896,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
 						},
 					)
 					.map((s) => s.itemNumber),
-				...getCartKitPartEntries(kitBackup.additionals).map(
+				...getCartKitExtras(kitBackup).map(
 					(additional) => additional.itemNumber,
 				),
 			];

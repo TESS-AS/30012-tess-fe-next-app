@@ -56,6 +56,8 @@ export interface CartKitItem {
 	insert1: HoseComponent;
 	insert2: HoseComponent;
 	additionals?: Record<string, CartKitOptionalPart | string | null | undefined>;
+	/** Guards added via PATCH /cart/updateLine (spiralGuard / sleeveGuard / wrapGuard). */
+	protection?: Record<string, CartKitOptionalPart | string | null | undefined>;
 	s1?: {
 		s1Id?: number;
 		s1Code?: string;

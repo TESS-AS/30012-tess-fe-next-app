@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { useAppContext } from "@/lib/appContext";
-import { getCartKitPartEntries } from "@/lib/cart-kit";
+import { getCartKitExtras } from "@/lib/cart-kit";
 import { CartKitResponse } from "@/types/carts.types";
 import { Order, OrderLines } from "@/types/orders.types";
 
@@ -125,7 +125,7 @@ export function useCheckoutOrderData(
 					},
 				);
 
-				const additionalItems = getCartKitPartEntries(kitItem.additionals);
+				const additionalItems = getCartKitExtras(kitItem);
 
 				const kitLines = kitComponents.map((component) => ({
 					customerOrderLine: lineCounter++,

@@ -27,7 +27,7 @@ import { useOrderSummary } from "@/hooks/useOrderSummary";
 import { usePunchoutProfile } from "@/hooks/usePunchoutProfile";
 import { useRouter } from "@/i18n/navigation";
 import { useAppContext } from "@/lib/appContext";
-import { getCartKitPartEntries } from "@/lib/cart-kit";
+import { getCartKitExtras } from "@/lib/cart-kit";
 import { isDirectPurchaseBlocked } from "@/lib/hose-purchase";
 import { excelOrderConfirmationForCart } from "@/services/orders.service";
 import { createRequisition } from "@/services/requisitions.service";
@@ -305,7 +305,7 @@ export default function OrderSummary({
 					);
 				}
 
-				for (const additional of getCartKitPartEntries(kit.additionals)) {
+				for (const additional of getCartKitExtras(kit)) {
 					lines.push(
 						withOverride({
 							itemNumber: additional.itemNumber,
