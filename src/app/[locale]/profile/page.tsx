@@ -216,7 +216,7 @@ export default function ProfilePage() {
 			? "rekvisisjoner"
 			: "settings",
 	);
-	const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
+	const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 	const [supportOpen, setSupportOpen] = useState(false);
 	const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
 	const [selectedHexagonId, setSelectedHexagonId] = useState<string | null>(
@@ -252,22 +252,40 @@ export default function ProfilePage() {
 
 	useEffect(() => {
 		if (!profile) return;
+		setIsSidebarCollapsed(
+			String(profile.defaultCustomerNumber ?? "") ===
+				SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER,
+		);
+	}, [profile?.defaultCustomerNumber]);
 
-		if (
-			profile.defaultCustomerNumber ===
-			SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER
-		) {
+	const bootstrappedCustomerRef = useRef<string | null>(null);
+	useEffect(() => {
+		if (!profile) return;
+		const customerNumber = String(profile.defaultCustomerNumber ?? "");
+		// Only apply the default landing tab when the customer account changes.
+		// Re-running on every profile object refresh was sending the user back
+		// to Slanger/utstyr after they opened Users, Settings, etc.
+		if (bootstrappedCustomerRef.current === customerNumber) return;
+		bootstrappedCustomerRef.current = customerNumber;
+
+		const tabParam = searchParams.get("tab");
+		if (customerNumber === SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER) {
 			setActiveMode("hose");
-			setActiveTab("hose-orders");
-		} else {
+			if (!tabParam) {
+				setActiveTab("hose-orders");
+			}
+			return;
+		}
+		if (!tabParam) {
 			setActiveMode("ehandel");
 			setActiveTab(
-				profile?.role === USER_ROLES.ADMIN || profile?.role === USER_ROLES.SUPERUSER
+				profile?.role === USER_ROLES.ADMIN ||
+					profile?.role === USER_ROLES.SUPERUSER
 					? "rekvisisjoner"
 					: "settings",
 			);
 		}
-	}, [profile]);
+	}, [profile, searchParams]);
 
 	// Read tab from URL query parameters (and guard when leaving settings with unsaved changes)
 	useEffect(() => {

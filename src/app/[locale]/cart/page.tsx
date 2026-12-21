@@ -26,7 +26,10 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { WarehouseCombobox } from "@/components/warehouse-combobox";
-import { SHOW_EXCEL_EXPORT_CUSTOMER_NUMBER } from "@/constants/checkout";
+import {
+	SHOW_EXCEL_EXPORT_CUSTOMER_NUMBER,
+	SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER,
+} from "@/constants/checkout";
 import { useCheckoutOrderData } from "@/hooks/useCheckoutOrderData";
 import { useGetWarehouses } from "@/hooks/useGetWarehouse";
 import { usePunchoutProfile } from "@/hooks/usePunchoutProfile";
@@ -835,20 +838,23 @@ const CartPage = () => {
 										(cartItems?.cartKit?.length || 0)}
 									)
 								</h1>
-								<div className="flex items-center gap-2">
-									<Button
-										variant="outline"
-										onClick={() => handleArchiveCart()}
-										className="mr-2 text-sm">
-										{t("Cart.archiveCart")}
-									</Button>
-									<Button
-										variant="outline"
-										onClick={() => router.push("/cart/history")}
-										className="text-sm">
-										{t("Cart.viewCartHistory")}
-									</Button>
-								</div>
+								{String(profile?.defaultCustomerNumber ?? "") !==
+									SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER && (
+									<div className="flex items-center gap-2">
+										<Button
+											variant="outline"
+											onClick={() => handleArchiveCart()}
+											className="mr-2 text-sm">
+											{t("Cart.archiveCart")}
+										</Button>
+										<Button
+											variant="outline"
+											onClick={() => router.push("/cart/history")}
+											className="text-sm">
+											{t("Cart.viewCartHistory")}
+										</Button>
+									</div>
+								)}
 							</div>
 						) : null}
 

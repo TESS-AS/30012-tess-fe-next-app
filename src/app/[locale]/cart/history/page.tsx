@@ -11,7 +11,9 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER } from "@/constants/checkout";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
+import { useRouter } from "@/i18n/navigation";
 import { getArchiveCart } from "@/services/carts.service";
 import { getProductPrice } from "@/services/product.service";
 import { ArchiveCartResponse } from "@/types/carts.types";
@@ -26,7 +28,15 @@ const CartHistoryPage = () => {
 	const t = useTranslations("Cart");
 	const params = useParams();
 	const { data: profile } = useGetProfileData();
+	const router = useRouter();
 	const locale = params.locale as string;
+	const isEquinor =
+		String(profile?.defaultCustomerNumber ?? "") ===
+		SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER;
+
+	useEffect(() => {
+		if (isEquinor) router.replace("/cart");
+	}, [isEquinor, router]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [currentPage, setCurrentPage] = useState(1);
 	const [archiveData, setArchiveData] = useState<ArchiveCartResponse>();
@@ -84,8 +94,9 @@ const CartHistoryPage = () => {
 	};
 
 	useEffect(() => {
+		if (isEquinor) return;
 		fetchArchiveData(currentPage);
-	}, [currentPage]);
+	}, [currentPage, isEquinor]);
 
 	const handlePageChange = (newPage: number) => {
 		setCurrentPage(newPage);
@@ -124,6 +135,8 @@ const CartHistoryPage = () => {
 			</div>
 		</div>
 	);
+
+	if (isEquinor) return null;
 
 	return (
 		<main className="container min-h-screen px-4 py-6 md:px-0 md:py-10">
