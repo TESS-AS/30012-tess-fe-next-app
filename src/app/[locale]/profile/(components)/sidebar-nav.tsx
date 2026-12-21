@@ -56,12 +56,13 @@ export function SidebarNav({
 	return (
 		<nav
 			className={cn(
-				"flex h-[650px] flex-col rounded-lg bg-white transition-all duration-300",
+				"relative flex h-[650px] flex-col rounded-lg bg-white transition-all duration-300",
 				isCollapsed ? "w-[68px]" : "w-[260px]",
 			)}>
 			<div className="flex h-full gap-1">
 				<div className="flex shrink-0 flex-col gap-3 py-3.5 pr-1.5 pb-30 pl-1.5">
 					<button
+						type="button"
 						onClick={() => onModeChange("hose")}
 						className={cn(
 							"flex w-[58px] cursor-pointer flex-col items-center gap-1 rounded-md p-0.5 text-[9px] leading-tight font-medium transition-colors",
@@ -103,6 +104,7 @@ export function SidebarNav({
 						SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER && (
 						<>
 							<button
+								type="button"
 								onClick={() => onModeChange("ehandel")}
 								className={cn(
 									"flex w-[58px] cursor-pointer flex-col items-center gap-1 rounded-md p-0.5 text-[9px] leading-tight font-medium transition-colors",
@@ -126,6 +128,7 @@ export function SidebarNav({
 							{(profile?.role === USER_ROLES.ADMIN ||
 								profile?.role === USER_ROLES.EMPLOYEE) && (
 								<button
+									type="button"
 									onClick={() => onModeChange("tess-edi")}
 									className={cn(
 										"flex w-[58px] cursor-pointer flex-col items-center gap-1 rounded-md p-0.5 text-[9px] leading-tight font-medium transition-colors",
@@ -149,6 +152,7 @@ export function SidebarNav({
 							)}
 							{(profile?.role === USER_ROLES.ADMIN || profile?.role === USER_ROLES.THM_ADMIN) && (
 								<button
+									type="button"
 									onClick={() => onModeChange("thm")}
 									className={cn(
 										"flex w-[58px] cursor-pointer flex-col items-center gap-1 rounded-md p-0.5 text-[9px] leading-tight font-medium transition-colors",
@@ -289,18 +293,24 @@ export function SidebarNav({
 							</div>
 						</div>
 					)}
-					<button
-						onClick={toggleCollapse}
-						className="absolute right-1 bottom-4 flex w-10 cursor-pointer items-center justify-center rounded-md">
-						<ChevronLeft
-							className={cn(
-								"h-4 w-4 transition-transform",
-								isCollapsed && "rotate-180",
-							)}
-						/>
-					</button>
 				</div>
 			</div>
+			<button
+				type="button"
+				aria-label={isCollapsed ? "Expand menu" : "Collapse menu"}
+				onClick={(event) => {
+					event.preventDefault();
+					event.stopPropagation();
+					toggleCollapse();
+				}}
+				className="absolute right-1 bottom-4 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-md hover:bg-[#F0FCF2]">
+				<ChevronLeft
+					className={cn(
+						"h-4 w-4 transition-transform",
+						isCollapsed && "rotate-180",
+					)}
+				/>
+			</button>
 		</nav>
 	);
 }

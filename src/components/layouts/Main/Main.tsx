@@ -97,7 +97,10 @@ export default function Main({ children }: { children?: ReactNode }) {
 				    paints. */}
 				<div className="flex min-h-full flex-col">
 					<div className="container mx-auto flex-1">{children}</div>
-					<Footer punchout={!!profile?.punchout} />
+					{String(profile?.defaultCustomerNumber ?? "") !==
+						SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER && (
+						<Footer punchout={!!profile?.punchout} />
+					)}
 				</div>
 			</div>
 			<OnboardingModal
