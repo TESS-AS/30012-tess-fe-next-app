@@ -74,6 +74,11 @@ function applyScroll(y: number) {
 	}
 }
 
+/** Reset the app scroll container (or window fallback) to the top synchronously. */
+export function scrollToTop(): void {
+	applyScroll(0);
+}
+
 function saveScrollForUrl(url: string) {
 	const map = readUrlScrollMap();
 	map[url] = getScrollTop();
@@ -201,30 +206,34 @@ export function attachPopstateRestore(restoreFlag: RestoreFlag): () => void {
 /**
  * Consume the pending-scroll payload (set by `setPendingScrollRestore` from
  * the Tilbake button) and restore if it matches the current pathname.
+ * Returns `true` when a restore was kicked off, so callers can skip their
+ * own "reset to top" behaviour on the same route change.
  */
 export function consumePendingScrollRestore(
 	currentPathname: string,
 	restoreFlag: RestoreFlag,
-): void {
-	if (typeof window === "undefined") return;
+): boolean {
+	if (typeof window === "undefined") return false;
 	try {
 		const raw = sessionStorage.getItem(PENDING_SCROLL_KEY);
-		if (!raw) return;
+		if (!raw) return false;
 		const parsed = JSON.parse(raw) as PendingScrollPayload;
 		if (
 			typeof parsed?.y !== "number" ||
 			typeof parsed?.pathPrefix !== "string"
 		) {
 			sessionStorage.removeItem(PENDING_SCROLL_KEY);
-			return;
+			return false;
 		}
-		if (currentPathname !== parsed.pathPrefix) return;
+		if (currentPathname !== parsed.pathPrefix) return false;
 		sessionStorage.removeItem(PENDING_SCROLL_KEY);
 		restoreFlag.value = true;
 		pollRestore(parsed.y, getFullUrl(), () => {
 			restoreFlag.value = false;
 		});
+		return true;
 	} catch {
 		sessionStorage.removeItem(PENDING_SCROLL_KEY);
+		return false;
 	}
 }
