@@ -30,7 +30,7 @@ export function WelcomeSection() {
 			aria-labelledby="visitor-welcome-heading"
 			className="relative right-1/2 left-1/2 -mx-[50vw] h-[480px] w-screen overflow-hidden md:h-[600px] lg:h-[680px]">
 			<Image
-				src="/images/saldi.png"
+				src="/images/TESS_bg.webp"
 				alt=""
 				fill
 				priority

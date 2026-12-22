@@ -10,9 +10,8 @@ import { useQuery } from "@tanstack/react-query";
 
 interface UseGetReleaseLogResult {
 	/** The upcoming release — `undefined` when BE has no upcoming entry.
-	 *  Carries at least name (from /releaseLog/next's `releaseVersion`)
-	 *  + `releaseDate`. Tagline is empty — upcoming entries don't have a
-	 *  title on the BE side yet. */
+	 *  `name` is the human-readable codename from BE `title`; `tagline` is
+	 *  the numeric `releaseVersion` shown underneath. */
 	upcoming?: TessixRelease;
 	/** Past releases, newest first. Empty array when BE returns nothing. */
 	past: TessixRelease[];
@@ -27,8 +26,8 @@ interface UseGetReleaseLogResult {
  *  just omits the hero paragraph. */
 function mapPastEntry(entry: BeReleaseLogEntry): TessixRelease {
 	return {
-		name: entry.releaseVersion ?? "",
-		tagline: entry.title ?? "",
+		name: entry.title ?? "",
+		tagline: entry.releaseVersion ?? "",
 		releaseDate: entry.time_release,
 		publishedDate: entry.time_release,
 		mainFeature: undefined,
@@ -73,11 +72,11 @@ export function useGetReleaseLog(): UseGetReleaseLogResult {
 		const upcoming: TessixRelease | undefined =
 			upcomingEntry || next
 				? {
-						name:
+						name: next?.title ?? upcomingEntry?.title ?? "",
+						tagline:
 							next?.releaseVersion ??
 							upcomingEntry?.releaseVersion ??
 							"",
-						tagline: upcomingEntry?.title ?? "",
 						releaseDate:
 							upcomingEntry?.time_release ??
 							next?.time_release ??

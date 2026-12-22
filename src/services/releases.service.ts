@@ -27,6 +27,7 @@ export interface BeReleaseLogResponse {
 export interface BeNextRelease {
 	time_release: string;
 	releaseVersion: string;
+	title?: string;
 }
 
 export interface BeReleaseLogNextResponse {

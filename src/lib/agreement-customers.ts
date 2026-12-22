@@ -36,7 +36,7 @@ export const AGREEMENT_LANDING_CONTENT: Record<string, AgreementLandingContent> 
 		"4486": {
 			displayName: "Bilfinger",
 			legalName: "Bilfinger Industrial Services Norway AS",
-			heroImage: "/images/industrial.jpg",
+			heroImage: "/images/TESS_bg.webp",
 			keyAccountManager: {
 				initials: "TB",
 				name: "Tom Erik Barvik",
