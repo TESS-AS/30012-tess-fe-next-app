@@ -90,7 +90,9 @@ export function AddToListButton({
 			</PopoverTrigger>
 			<PopoverContent
 				align="end"
-				className="w-72 p-0">
+				sideOffset={10}
+				alignOffset={-120}
+				className="w-[360px] p-0">
 				<AddToListMenu
 					itemNumber={itemNumber}
 					itemName={itemName}
@@ -234,6 +236,11 @@ function AddToListMenu({
 								<span className="flex-1 truncate text-sm text-[#0F1912]">
 									{list.listName}
 								</span>
+								{checked && !busy && (
+									<span className="text-xs text-[#5A615D] italic">
+										{t("alreadyInList")}
+									</span>
+								)}
 								{busy && (
 									<Loader2 className="h-3.5 w-3.5 animate-spin text-[#5A615D]" />
 								)}

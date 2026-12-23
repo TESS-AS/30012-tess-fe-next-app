@@ -2237,7 +2237,8 @@
       "newListPlaceholder": "New list name",
       "create": "Create",
       "addedToast": "Added to \"{name}\"",
-      "goToLists": "Go to My lists"
+      "goToLists": "Go to My lists",
+      "alreadyInList": "already in list"
     }
   }
 }

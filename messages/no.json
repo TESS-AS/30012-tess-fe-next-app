@@ -2238,7 +2238,8 @@
       "newListPlaceholder": "Navn på ny liste",
       "create": "Opprett",
       "addedToast": "Lagt til i «{name}»",
-      "goToLists": "Gå til Mine lister"
+      "goToLists": "Gå til Mine lister",
+      "alreadyInList": "ligger i lista"
     },
     "newListButton": "+ Ny liste"
   }
