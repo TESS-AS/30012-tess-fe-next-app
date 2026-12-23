@@ -796,11 +796,11 @@ export default function ProfilePage() {
 													...commonBottomItems,
 												]
 											: [
-													// {
-													// 	href: "hose-oversikt",
-													// 	label: t("ProfilePage.sidebar.overview"),
-													// 	icon: "/icons/profile/navbar/overview.svg",
-													// },
+													{
+														href: "hose-oversikt",
+														label: t("ProfilePage.sidebar.overview"),
+														icon: "/icons/profile/navbar/overview.svg",
+													},
 													{
 														href: "hose-orders",
 														label: t("ProfilePage.sidebar.hosesEquipment"),
@@ -1044,7 +1044,17 @@ export default function ProfilePage() {
 							value="hose-oversikt"
 							className="mt-0">
 							{activeTab === "hose-oversikt" && (
-								<HoseOverview hoseSystems={hoseSystems} />
+								<HoseOverview
+									hoseSystems={hoseSystems}
+									onOpenHoses={({ s1Code, s2Code, filter }) => {
+										const q = new URLSearchParams({ tab: "hose-orders" });
+										if (s1Code) q.set("s1", s1Code);
+										if (s2Code) q.set("s2", s2Code);
+										if (filter && filter !== "hoses") q.set("filter", filter);
+										setActiveTab("hose-orders");
+										router.push(`/profile?${q.toString()}`, { scroll: false });
+									}}
+								/>
 							)}
 						</TabsContent>
 

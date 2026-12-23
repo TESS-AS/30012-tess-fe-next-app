@@ -1476,7 +1476,9 @@
 		"age7to8": "Slanger 7-8 år gamle",
 		"age8to10": "Slanger 8-10 år gamle",
 		"age10plus": "Slanger eldre enn 10 år",
-		"spareHoses": "Nødslanger"
+		"spareHoses": "Nødslanger",
+		"upcomingInspection": "Kommende inspeksjoner",
+		"upcomingReplacement": "Kommende slangebytter"
 	},
 	"Dimensions": {
 		"title": "Konteringsdimensjoner",
@@ -2088,5 +2090,77 @@
 		"upload": "Last opp kundekatalog",
 		"uploaded": "Lastet opp:",
 		"uploading": "Laster opp …"
+	},
+	"HmOverview": {
+		"title": "Min oversikt",
+		"export": "Eksporter",
+		"exportTooltip": "Last ned som Excel (.xlsx)",
+		"exportFailed": "Kunne ikke lage Excel-filen",
+		"cardTitle": "System (S1 + S2)",
+		"counts": "{s1} S1 · {h} slanger",
+		"countsFiltered": "{s1} S1 · {h} av {hAll} slanger",
+		"searchPlaceholder": "Søk i S1 eller S2",
+		"onlyDeviations": "Vis bare avvik",
+		"expandAll": "Åpne alle",
+		"collapseAll": "Lukk alle",
+		"customize": "Tilpass kolonner",
+		"customizeTitle": "Tilpass kolonner",
+		"colsShown": "{n} av 12 kolonner vises",
+		"alwaysShownCols": "System, Status, Slanger",
+		"alwaysShown": "Vises alltid",
+		"selectAll": "Velg alle",
+		"xOfY": "{x} av {y}",
+		"ptHint": "For kunder som trykktester slanger i stedet for, eller i tillegg til, inspeksjoner.",
+		"savedHint": "Valget ditt lagres til neste gang.",
+		"reset": "Tilbakestill til standard",
+		"done": "Ferdig",
+		"activeFilters": "Aktive filtre:",
+		"chipDeviations": "Bare avvik",
+		"chipSearch": "Søk: «{q}»",
+		"clearAll": "Fjern alle filtre",
+		"noMatch": "Ingen systemer passer «{q}»",
+		"clearSearch": "Tøm søk",
+		"total": "Totalt",
+		"totalLabel": "Totalt · {n} S1",
+		"nS2": "{n} S2",
+		"expandRow": "Åpne {name}",
+		"collapseRow": "Lukk {name}",
+		"openCount": "Åpne {n} – {what}",
+		"status": {
+			"action": "Tiltak kreves",
+			"follow": "Følg opp",
+			"ok": "OK"
+		},
+		"group": {
+			"insp": "Inspeksjoner",
+			"repl": "Slangebytter",
+			"pt": "Trykktest"
+		},
+		"col": {
+			"hoses": "Slanger",
+			"failed": "Feilet",
+			"remarks": "Anmerkninger",
+			"inspOverdue": "Inspeksjon forfalt",
+			"inspUpcoming": "Inspeksjon kommende",
+			"replOverdue": "Utskifting forfalt",
+			"replUpcoming": "Utskifting kommende",
+			"ptOverdue": "Trykktest forfalt",
+			"pt3": "Trykktest neste 3 mnd",
+			"pt6": "Trykktest neste 6 mnd",
+			"level": "Nivå",
+			"system": "System",
+			"status": "Status"
+		},
+		"colShort": {
+			"failed": "Feilet",
+			"remarks": "Anmerkn.",
+			"inspOverdue": "Forfalt",
+			"inspUpcoming": "Kommende",
+			"replOverdue": "Forfalt",
+			"replUpcoming": "Kommende",
+			"ptOverdue": "Forfalt",
+			"pt3": "Neste 3 mnd",
+			"pt6": "Neste 6 mnd"
+		}
 	}
 }

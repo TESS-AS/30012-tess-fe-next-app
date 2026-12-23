@@ -78,6 +78,8 @@ export const getAssets = async (
 	rejected?: string,
 	searchTerm?: string,
 	hexagonId?: string,
+	upcomingInspection?: string,
+	upcomingReplacement?: string,
 ): Promise<PaginatedResponse<GetAssetsResponse>> => {
 	try {
 		const params = new URLSearchParams();
@@ -94,6 +96,10 @@ export const getAssets = async (
 		params.append("replacementDue", replacementDue || "");
 		params.append("spareSet", spareSet || "");
 		params.append("rejected", rejected || "");
+		if (upcomingInspection)
+			params.append("upcomingInspection", upcomingInspection);
+		if (upcomingReplacement)
+			params.append("upcomingReplacement", upcomingReplacement);
 
 		const response = await axiosClient.get(
 			`/asset/getHose?${params.toString()}`,
@@ -234,3 +240,38 @@ export async function createS2Code(
 		return null;
 	}
 }
+
+/* AB#4279 HM (CW) Overview – proposed endpoint. The page falls back to
+ * building the rows from the hose and inspection lists until it exists.
+ * Counts per S1 and per S2 (children). */
+export interface HoseOverviewRow {
+	code: string;
+	name: string;
+	counts: {
+		hoses: number;
+		failed: number;
+		remarks: number;
+		notFound: number;
+		inspOverdue: number;
+		inspUpcoming: number;
+		replOverdue: number;
+		replUpcoming: number;
+		ptOverdue: number;
+		pt3: number;
+		pt6: number;
+	};
+	children?: HoseOverviewRow[];
+}
+
+/** Proposed: GET /asset/hoseOverview?customerNumber= */
+export const getHoseOverview = async (
+	customerNumber: string,
+): Promise<HoseOverviewRow[]> => {
+	const response = await axiosClient.get<
+		HoseOverviewRow[] | { data?: HoseOverviewRow[] }
+	>(`/asset/hoseOverview`, { params: { customerNumber } });
+	const payload = response.data;
+	if (Array.isArray(payload)) return payload;
+	if (Array.isArray(payload?.data)) return payload.data;
+	throw new Error("Unexpected hoseOverview response");
+};

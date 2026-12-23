@@ -47,7 +47,7 @@ import { cn } from "@/lib/utils";
 import { postCartKit } from "@/services/carts.service";
 import { ProfileUser } from "@/types/user.types";
 import { Info, Mail, MapPin, MoreHorizontal, ShoppingCart, X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
@@ -99,6 +99,10 @@ export function HosesAndEquipments({
 	const t = useTranslations("HosesAndEquipments");
 	const tHoseActions = useTranslations("HoseActionsDropdown");
 	const router = useRouter();
+	const searchParams = useSearchParams();
+	const overviewS1 = searchParams.get("s1")?.trim() || "";
+	const overviewS2 = searchParams.get("s2")?.trim() || "";
+	const overviewFilter = searchParams.get("filter")?.trim() || "";
 	const { setIsCartChanging, isCartChanging, showCartNotification } =
 		useAppContext();
 
@@ -143,6 +147,10 @@ export function HosesAndEquipments({
 	const [selectedS1Code, setSelectedS1Code] = useState<string | undefined>(
 		() => {
 			if (typeof window !== "undefined") {
+				const fromOverview = new URLSearchParams(window.location.search).get(
+					"s1",
+				);
+				if (fromOverview?.trim()) return fromOverview.trim();
 				if (
 					profile?.defaultCustomerNumber ===
 					SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER
@@ -170,6 +178,11 @@ export function HosesAndEquipments({
 			currentCustomer === SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER;
 
 		if (previousCustomer === undefined) {
+			if (overviewS1) {
+				setSelectedS1Code(overviewS1);
+				persistSelectedS1Code(overviewS1);
+				return;
+			}
 			if (isEquinor) {
 				const defaultS1 = getEquinorDefaultS1Code();
 				setSelectedS1Code(defaultS1);
@@ -188,7 +201,7 @@ export function HosesAndEquipments({
 			setSelectedS1Code("");
 			localStorage.removeItem("selectedS1Code");
 		}
-	}, [profile?.defaultCustomerNumber]);
+	}, [profile?.defaultCustomerNumber, overviewS1]);
 
 	// Keep selector in sync when punchout login stores a new S1.
 	useEffect(() => {
@@ -248,7 +261,25 @@ export function HosesAndEquipments({
 	const [allAcrossPages, setAllAcrossPages] = useState(false);
 	const [deselectedIds, setDeselectedIds] = useState<Set<string>>(new Set());
 
-	const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+	const [selectedFilters, setSelectedFilters] = useState<string[]>(() => {
+		if (typeof window === "undefined") return [];
+		const filter = new URLSearchParams(window.location.search).get("filter");
+		const mapped =
+			filter === "failed"
+				? "rejected"
+				: filter === "remarks"
+					? "approved"
+					: filter === "inspOverdue"
+						? "overdue"
+						: filter === "replOverdue"
+							? "replacementDue"
+							: filter === "inspUpcoming"
+								? "upcomingInspection"
+								: filter === "replUpcoming"
+									? "upcomingReplacement"
+									: "";
+		return mapped ? [mapped] : [];
+	});
 	const [selectedAgeRanges, setSelectedAgeRanges] = useState<string[]>([]);
 	const ITEMS_PER_PAGE_OPTIONS = [10, 25, 50, 100];
 	const DEFAULT_ITEMS_PER_PAGE = 25;
@@ -269,7 +300,13 @@ export function HosesAndEquipments({
 	const didInitAssetsRef = useRef(false);
 	const currentPageRef = useRef<number>(1);
 
-	const transformedAssets: HoseOrder[] = assets.map((asset: any) => ({
+	const listedAssets = overviewS2
+		? assets.filter(
+				(asset: { hoseLine?: { s2?: { s2Code?: string } } }) =>
+					asset?.hoseLine?.s2?.s2Code === overviewS2,
+			)
+		: assets;
+	const transformedAssets: HoseOrder[] = listedAssets.map((asset: any) => ({
 		id: asset?.hoseLine?.hexagonId?.toString?.() || "",
 		hexagonId: asset?.hoseLine?.hexagonId?.toString?.() || "",
 		orderId: asset?.hoseHeader?.extDocSequenceId ?? "",
@@ -662,6 +699,9 @@ export function HosesAndEquipments({
 		if (f.includes("replacementDue")) filters.replacementDue = "true";
 		if (f.includes("spareSet")) filters.spareSet = "true";
 		if (f.includes("rejected")) filters.rejected = "true";
+		if (f.includes("upcomingInspection")) filters.upcomingInspection = "true";
+		if (f.includes("upcomingReplacement"))
+			filters.upcomingReplacement = "true";
 
 		return filters;
 	};
@@ -1200,9 +1240,19 @@ export function HosesAndEquipments({
 		});
 	};
 
+	const clearOverviewParams = () => {
+		if (!overviewS1 && !overviewS2 && !overviewFilter) return;
+		const next = new URLSearchParams(searchParams.toString());
+		next.delete("s1");
+		next.delete("s2");
+		next.delete("filter");
+		router.replace(`/profile?${next.toString()}`, { scroll: false });
+	};
+
 	const handleClearAllFilters = async () => {
 		setSelectedFilters([]);
 		setSelectedAgeRanges([]);
+		clearOverviewParams();
 		await fetchAssets({
 			page: 1,
 			pageSize: pagination.pageSize,
@@ -1213,7 +1263,12 @@ export function HosesAndEquipments({
 
 	const tFilters = useTranslations("HoseFiltersDropdown");
 	const hasActiveTableFilters =
-		selectedFilters.length > 0 || selectedAgeRanges.length > 0;
+		selectedFilters.length > 0 ||
+		selectedAgeRanges.length > 0 ||
+		!!overviewS2 ||
+		overviewFilter === "ptOverdue" ||
+		overviewFilter === "pt3" ||
+		overviewFilter === "pt6";
 
 	const filteredS1Codes =
 		profile?.defaultCustomerNumber === SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER
@@ -1470,6 +1525,40 @@ export function HosesAndEquipments({
 							<span className="text-sm text-[#5A615D]">
 								{t("activeFilters")}:
 							</span>
+							{overviewS2 ? (
+								<button
+									type="button"
+									onClick={() => {
+										const next = new URLSearchParams(searchParams.toString());
+										next.delete("s2");
+										router.replace(`/profile?${next.toString()}`, {
+											scroll: false,
+										});
+									}}
+									className="inline-flex items-center gap-1.5 rounded-full border border-[#C1C4C2] bg-[#F8F9F8] px-2.5 py-1 text-xs font-medium text-[#0F1912] hover:border-[#009640] hover:bg-[#DCF7E0]">
+									S2: {overviewS2}
+									<X className="h-3 w-3 text-[#5A615D]" />
+									<span className="sr-only">{t("removeFilter")}</span>
+								</button>
+							) : null}
+							{overviewFilter === "ptOverdue" ||
+							overviewFilter === "pt3" ||
+							overviewFilter === "pt6" ? (
+								<button
+									type="button"
+									onClick={() => {
+										const next = new URLSearchParams(searchParams.toString());
+										next.delete("filter");
+										router.replace(`/profile?${next.toString()}`, {
+											scroll: false,
+										});
+									}}
+									className="inline-flex items-center gap-1.5 rounded-full border border-[#C1C4C2] bg-[#F8F9F8] px-2.5 py-1 text-xs font-medium text-[#0F1912] hover:border-[#009640] hover:bg-[#DCF7E0]">
+									{overviewFilter}
+									<X className="h-3 w-3 text-[#5A615D]" />
+									<span className="sr-only">{t("removeFilter")}</span>
+								</button>
+							) : null}
 							{selectedFilters.map((filterKey) => {
 								const labelKey =
 									HOSE_FILTER_LABEL_KEYS[filterKey as HoseFilterKey];
