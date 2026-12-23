@@ -13,6 +13,8 @@ export interface FilterOptions {
 	spareSet?: string;
 	rejected?: string;
 	search?: string;
+	upcomingInspection?: string;
+	upcomingReplacement?: string;
 }
 
 type InitOptions = {
@@ -70,6 +72,8 @@ export const useGetAssets = (
 				spareSet,
 				rejected,
 				search,
+				upcomingInspection,
+				upcomingReplacement,
 			} = currentFilters;
 
 			return await getAssets(
@@ -84,6 +88,9 @@ export const useGetAssets = (
 				spareSet,
 				rejected,
 				search,
+				undefined,
+				upcomingInspection,
+				upcomingReplacement,
 			);
 		},
 		enabled: options.initAssets !== false && !!customerNumber,

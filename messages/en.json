@@ -1472,7 +1472,9 @@
 		"age7to8": "Hoses 7-8 years old",
 		"age8to10": "Hoses 8-10 years old",
 		"age10plus": "Hoses older than 10 years",
-		"spareHoses": "Spare hoses"
+		"spareHoses": "Spare hoses",
+		"upcomingInspection": "Upcoming inspections",
+		"upcomingReplacement": "Upcoming replacements"
 	},
 	"Dimensions": {
 		"title": "Accounting Dimensions",
@@ -2086,5 +2088,77 @@
 		"upload": "Upload customer catalogue",
 		"uploaded": "Uploaded:",
 		"uploading": "Uploading …"
+	},
+	"HmOverview": {
+		"title": "My overview",
+		"export": "Export",
+		"exportTooltip": "Download as Excel (.xlsx)",
+		"exportFailed": "Could not create the Excel file",
+		"cardTitle": "System (S1 + S2)",
+		"counts": "{s1} S1 · {h} hoses",
+		"countsFiltered": "{s1} S1 · {h} of {hAll} hoses",
+		"searchPlaceholder": "Search S1 or S2",
+		"onlyDeviations": "Only show deviations",
+		"expandAll": "Expand all",
+		"collapseAll": "Collapse all",
+		"customize": "Customise columns",
+		"customizeTitle": "Customise columns",
+		"colsShown": "{n} of 12 columns shown",
+		"alwaysShownCols": "System, Status, Hoses",
+		"alwaysShown": "Always shown",
+		"selectAll": "Select all",
+		"xOfY": "{x} of {y}",
+		"ptHint": "For customers that pressure test hoses instead of, or in addition to, inspections.",
+		"savedHint": "Your choice is saved for next time.",
+		"reset": "Reset to default",
+		"done": "Done",
+		"activeFilters": "Active filters:",
+		"chipDeviations": "Only deviations",
+		"chipSearch": "Search: “{q}”",
+		"clearAll": "Clear all filters",
+		"noMatch": "No systems match “{q}”",
+		"clearSearch": "Clear search",
+		"total": "Total",
+		"totalLabel": "Total · {n} S1",
+		"nS2": "{n} S2",
+		"expandRow": "Expand {name}",
+		"collapseRow": "Collapse {name}",
+		"openCount": "Open {n} – {what}",
+		"status": {
+			"action": "Action required",
+			"follow": "Follow up",
+			"ok": "OK"
+		},
+		"group": {
+			"insp": "Inspections",
+			"repl": "Hose replacements",
+			"pt": "Pressure test"
+		},
+		"col": {
+			"hoses": "Hoses",
+			"failed": "Failed",
+			"remarks": "Remarks",
+			"inspOverdue": "Inspection overdue",
+			"inspUpcoming": "Inspection upcoming",
+			"replOverdue": "Replacement overdue",
+			"replUpcoming": "Replacement upcoming",
+			"ptOverdue": "Pressure test overdue",
+			"pt3": "Pressure test next 3 months",
+			"pt6": "Pressure test next 6 months",
+			"level": "Level",
+			"system": "System",
+			"status": "Status"
+		},
+		"colShort": {
+			"failed": "Failed",
+			"remarks": "Remarks",
+			"inspOverdue": "Overdue",
+			"inspUpcoming": "Upcoming",
+			"replOverdue": "Overdue",
+			"replUpcoming": "Upcoming",
+			"ptOverdue": "Overdue",
+			"pt3": "Next 3 months",
+			"pt6": "Next 6 months"
+		}
 	}
 }

@@ -19,6 +19,8 @@ export const HOSE_FILTER_LABEL_KEYS = {
 	aktive_midlertidige: "activeTemporary",
 	replacementDue: "dueInSixMonths",
 	spareSet: "spareHoses",
+	upcomingInspection: "upcomingInspection",
+	upcomingReplacement: "upcomingReplacement",
 } as const;
 
 export type HoseFilterKey = keyof typeof HOSE_FILTER_LABEL_KEYS;
