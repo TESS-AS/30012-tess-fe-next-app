@@ -28,6 +28,7 @@ import { Files, CheckCircle, ChevronDown, Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
+import { AddToListButton } from "./add-to-list-button";
 import { PriceBox } from "./price-box";
 import { ProductDocumentsDrawer } from "./product-documents-drawer";
 import { AddToKsuCard } from "../assortments/AddToKsuCard";
@@ -690,6 +691,16 @@ export function ProductInfo({
 										locale === "no"
 											? "Totalpris eks. mva"
 											: "Total excl. VAT"
+									}
+									leadingAccessory={
+										selectedItemNumber ? (
+											<AddToListButton
+												itemNumber={selectedItemNumber}
+												itemName={name}
+												unit={unit}
+												quantity={effectiveQuantity}
+											/>
+										) : null
 									}
 									locale={locale}
 								/>

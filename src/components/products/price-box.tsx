@@ -60,6 +60,10 @@ interface PriceBoxProps {
 	addingLabel: string;
 	loadingPriceLabel: string;
 	totalLabel: string;
+	/** Rendered immediately before the "Legg i kurv" button in both the
+	 *  compact and full price-box layouts. Used by the product page to
+	 *  slot in the "Lagre i mine lister" bookmark toggle. */
+	leadingAccessory?: ReactNode;
 	locale: string;
 }
 
@@ -106,6 +110,7 @@ export function PriceBox(props: PriceBoxProps) {
 		addingLabel,
 		loadingPriceLabel,
 		totalLabel,
+		leadingAccessory,
 		locale,
 	} = props;
 
@@ -186,7 +191,10 @@ export function PriceBox(props: PriceBoxProps) {
 					className="flex flex-[1.5] items-center justify-between gap-3 border-l px-4 py-3"
 					style={{ borderColor: "#C1C4C2", backgroundColor: "#F8F9F8" }}>
 					{totalBlock}
-					{addButton(false)}
+					<div className="flex items-center gap-2">
+						{leadingAccessory}
+						{addButton(false)}
+					</div>
 				</div>
 			</div>
 		);
@@ -337,9 +345,15 @@ export function PriceBox(props: PriceBoxProps) {
 				</div>
 				<div className="hidden items-center gap-4 sm:flex">
 					{totalBlock}
-					{addButton(false)}
+					<div className="flex items-center gap-2">
+						{leadingAccessory}
+						{addButton(false)}
+					</div>
 				</div>
-				<div className="sm:hidden">{addButton(true)}</div>
+				<div className="flex items-center gap-2 sm:hidden">
+					{leadingAccessory}
+					{addButton(true)}
+				</div>
 			</div>
 		</div>
 	);

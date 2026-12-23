@@ -136,6 +136,13 @@ const MineBestillinger = dynamic(
 		})),
 	{ ssr: false },
 );
+const MineLister = dynamic(
+	() =>
+		import("./(components)/mine-lister/mine-lister").then((m) => ({
+			default: m.MineLister,
+		})),
+	{ ssr: false },
+);
 const ThmActiveProjects = dynamic(
 	() =>
 		import("./(components)/thm-projects/ThmActiveProjects").then((m) => ({
@@ -324,7 +331,8 @@ export default function ProfilePage() {
 			isEquinor &&
 			(tabParam === "ordrehistorikk" ||
 				tabParam === "mine-bestillinger" ||
-				tabParam === "rekvisisjoner")
+				tabParam === "rekvisisjoner" ||
+				tabParam === "mine-lister")
 		) {
 			setActiveMode("hose");
 			setActiveTab("hose-orders");
@@ -514,6 +522,7 @@ export default function ProfilePage() {
 			// E-handel tabs
 			"mine-bestillinger": t("ProfilePage.tabs.myOrders"),
 			rekvisisjoner: t("ProfilePage.tabs.requisitions"),
+			"mine-lister": t("MineLister.title"),
 			ordrehistorikk: t("ProfilePage.tabs.orderHistory"),
 			dimensions: t("ProfilePage.tabs.dimensions"),
 			"dimensions-setup": t("ProfilePage.tabs.dimensionsSetup"),
@@ -711,6 +720,15 @@ export default function ProfilePage() {
 													},
 												],
 											},
+											// PBI 4633 — Mine lister sits as a top-level item
+											// under E-handel, between the Ordre group and
+											// users/dimensions, per Mathias's "between Ordre
+											// and Brukere" note.
+											{
+												href: "mine-lister",
+												label: t("MineLister.title"),
+												icon: "/icons/profile/navbar/list.svg",
+											},
 											// {
 											// 	href: "dimensions",
 											// 	label: t("ProfilePage.sidebar.dimensions"),
@@ -884,6 +902,16 @@ export default function ProfilePage() {
 							value="rekvisisjoner"
 							className="mt-0">
 							<Rekvisisjoner />
+						</TabsContent>
+
+						<TabsContent
+							value="mine-lister"
+							className="mt-0">
+							{activeTab === "mine-lister" && (
+								<MineLister
+									customerNumber={profile.defaultCustomerNumber}
+								/>
+							)}
 						</TabsContent>
 
 						<TabsContent

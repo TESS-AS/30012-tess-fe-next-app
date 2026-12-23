@@ -1,2164 +1,2244 @@
 {
-	"Index": {
-		"title": "Home"
-	},
-	"NotFound": {
-		"title": "Page Not Found",
-		"description": "The page you are looking for does not exist."
-	},
-	"LocaleSwitcher": {
-		"label": "Change language",
-		"locale": "{locale, select, en {English} no {Norwegian} other {Unknown}}"
-	},
-	"Home": {
-		"title": "Home Page No",
-		"myProfile": "My Profile",
-		"bannerTitle": "Velkommen til TESS!",
-		"browseOurTopCategories": "Product categories",
-		"ourCategories": "Our categories",
-		"seeCategories": "See Categories",
-		"learnMore": "Learn More",
-		"welcome": {
-			"title": "Welcome to TESSIX – digital platform from TESS",
-			"intro": "You must be logged in to see prices, stock status and shop.",
-			"developing": "We develop TESSIX all the time.",
-			"haveSuggestion": "Do you have suggestions that make your workday easier?",
-			"giveFeedback": "Give feedback",
-			"haveUser": "Do you already have a user?",
-			"logIn": "Log in",
-			"missingAccess": "Missing access?",
-			"createAccount": "Create new user account",
-			"needHelp": "Need help?",
-			"see": "See",
-			"faq": "frequently asked questions",
-			"orContactUs": "or contact us at"
-		}
-	},
-	"Onboarding": {
-		"title": "Welcome!",
-		"intro": "To get your contract prices, we need to know who you are trading with.",
-		"companySectionTitle": "Which company do you belong to?",
-		"companyLabel": "Company",
-		"companyPlaceholder": "Write your company",
-		"departmentLabel": "Your department (not mandatory)",
-		"departmentPlaceholder": "Write your department",
-		"orgSearchTitle": "Company search",
-		"notMandatory": "not mandatory",
-		"orgSearchHelper": "Org. no. helps us connect your account faster",
-		"orgNumberLabel": "Organization number",
-		"orgNumberPlaceholder": "Write organization number",
-		"orgNumberHint": "6–20 characters - fetches name and address automatically",
-		"orgNumberError": "Organization number must be between 6 and 20 characters",
-		"orgSearchError": "Could not find company with this organization number",
-		"search": "Search",
-		"postalCodeTitle": "Help us find your TESS service center by entering postal code.",
-		"postalCodeLabel": "Postal code",
-		"postalCodePlaceholder": "Enter postal code",
-		"tessContactsTitle": "Tag TESS contacts",
-		"tessContactsHelper": "Add TESS employees who should be notified once you finish registration.",
-		"tessContactsLabel": "TESS contacts",
-		"tessContactsSearchPlaceholder": "Search by name or email...",
-		"tessContactsEmpty": "No results",
-		"helpText": "Unsure? Get help on",
-		"helpTextOr": "or send e-mail to",
-		"submit": "Send",
-		"submitting": "Sending...",
-		"submitted": "Sent",
-		"submitSuccess": "Information sent!",
-		"submitSuccessMessage": "Your information has been sent to support. We will contact you soon.",
-		"submitError": "Could not submit information",
-		"submitErrorTitle": "Submission error"
-	},
-	"UserStateBanner": {
-		"connecting": {
-			"greeting": "Hello, {name}!",
-			"message": "We are now connecting your account to the company agreement. This gives you the correct prices automatically. You don't need to do anything. We will notify you here when everything is ready. Browse our product range while you wait."
-		},
-		"connected": {
-			"title": "Account is updated",
-			"message": "Your account is now linked to your company agreement. You have access to your prices and can order goods."
-		},
-		"onboarding": {
-			"title": "Welcome to TESSIX online store",
-			"message": "Your account has been created and is ready to use. You can start shopping right away."
-		}
-	},
-	"Products": {
-		"noProducts": "Ingen produkter funnet"
-	},
-	"Category": {
-		"noResults": "Ingen resultater funnet",
-		"subcategories": "subcategories",
-		"viewAll": "See all categories"
-	},
-	"Product": {
-		"notFound": "TESS - Teknisk Faghandel | Netthandel",
-		"backToPrevious": "Back",
-		"seeAllVariants": "See all variants",
-		"seeProductVariants": "See product variants",
-		"copied": "Copied!",
-		"productDescription": "Product Description",
-		"selectSize": "Select size",
-		"selectedSize": "Size: {size}",
-		"adding": "Adding to cart...",
-		"addToCart": "Add to cart",
-		"addToWishlist": "Add to wishlist",
-		"relatedProducts": "Related Products",
-		"viewAll": "View all",
-		"specifications": "Specifications",
-		"technicalInfo": "Technical Information",
-		"application": "Application",
-		"users": "Users",
-		"remarks": "Remarks",
-		"description": "Description",
-		"readMore": "Read more",
-		"readLess": "Read less",
-		"details": "Details",
-		"noVariants": "No variants found",
-		"addedToCart": "Added to cart",
-		"errorAddingToCart": "Error adding to cart",
-		"selectWarehouse": "Select warehouse",
-		"selectWarehouseFirst": "Please select a warehouse first",
-		"noBalanceForWarehouse": "No balance available for this warehouse",
-		"noWarehouses": "No warehouses",
-		"noWarehousesAvailable": "No warehouses available",
-		"showingFirst": "Showing first",
-		"warehouses": "Warehouses",
-		"noDescriptionAvailable": "No description is available for this product.",
-		"variantTitle": "Select product variant",
-		"loadingVariant": "Loading variant...",
-		"unknownAttribute": "Unknown",
-		"itemNumber": "Item number",
-		"inStockDelivery": "In stock – delivered within 2–3 days",
-		"loadingPrice": "Loading price...",
-		"excludingVat": "excl. VAT",
-		"stockInfo": "Items not in stock can still be ordered – 3 extra days delivery time.",
-		"documentsTitle": "Documentation",
-		"noDocumentsAvailable": "No documents are available for this product.",
-		"noRelatedProducts": "No related products are available for this product.",
-		"allVariants": "All variants",
-		"technicalData": "Technical data",
-		"noSpecifications": "No technical specifications available.",
-		"addAttribute": "Add attribute",
-		"image": "Image",
-		"unit": "Unit",
-		"price": "Price",
-		"quantity": "Quantity",
-		"warehouse": "Warehouse",
-		"cart": "Cart",
-		"selected": "Selected",
-		"select": "Select",
-		"uniqueSellingPoints": "Attributes",
-		"clickToExpand": "Click to expand column",
-		"clickToExpandHint": "Tip: Click a column header to see the full content."
-	},
-	"BreadCrumbs": {
-		"home": "Home",
-		"category": "Category",
-		"product": "Product",
-		"cart": "Cart",
-		"checkout": "Checkout",
-		"profile": "Profile",
-		"ehandel": "E-commerce",
-		"hoseManagement": "Hose Management",
-		"faq": "FAQ",
-		"hosesAndPipes": "Hoses & pipes",
-		"hoseConfigurator": "Hose configurator",
-		"searchResult": "Search result"
-	},
-	"HoseConfigurator": {
-		"steps": {
-			"usage": "Application area",
-			"connections": "Connections and lengths",
-			"summary": "Summary"
-		},
-		"step1": {
-			"formTitle": "Select usage data:",
-			"medium": "Medium",
-			"workingPressure": "Working pressure (bar)",
-			"temperature": "Temperature (°C)",
-			"temperatureFrom": "From",
-			"temperatureTo": "To",
-			"hoseSize": "Hose size",
-			"moreRequirements": "More requirements",
-			"selectPlaceholder": "Select ...",
-			"noSelection": "No selection",
-			"loadingSizes": "Loading sizes...",
-			"loadingMediums": "Loading mediums...",
-			"rangeHint": "Valid range: {min} – {max}",
-			"findHose": "Find hose",
-			"searching": "Searching..."
-		},
-		"results": {
-			"recommendedTitle": "TESS recommends the following product",
-			"othersTitle": "Other products that meet your requirements",
-			"goToProduct": "Go to product",
-			"idleHint": "Enter usage data and click “Find hose” to see recommended products.",
-			"loading": "Fetching matching hoses...",
-			"noResults": "No hoses match the selected criteria.",
-			"error": "Could not fetch hoses. Please try again.",
-			"matches": {
-				"medium": "Fits selected medium",
-				"pressure": "Withstands selected working pressure",
-				"temperature": "Withstands selected temperature"
-			},
-			"products": {
-				"57435": {
-					"name": "HYDRAULIKKSLANGE 57435, 2 LAG",
-					"description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
-				},
-				"533": {
-					"name": "HYDRAULIKKSLANGE 533, 2 LAG",
-					"description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
-				},
-				"547": {
-					"name": "HYDRAULIKKSLANGE 547, 4 LAG",
-					"description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 4 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 C; exceeds EN 857 4SP."
-				},
-				"549": {
-					"name": "HYDRAULIKKSLANGE 549, 4 LAG",
-					"description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 4 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 C; exceeds EN 857 4SP."
-				},
-				"57434": {
-					"name": "HYDRAULIKKSLANGE 57434, 1 LAG",
-					"description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 1 layer steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 A; exceeds EN 857 1SC."
-				}
-			}
-		},
-		"options": {
-			"medium": {
-				"hydraulicOil": "Hydraulic oil",
-				"water": "Water",
-				"air": "Air"
-			},
-			"more": {
-				"antistatic": "Antistatic",
-				"fireSafe": "Fire safe",
-				"foodGrade": "Food grade"
-			}
-		},
-		"step2": {
-			"yourHose": "Your hose",
-			"expandImage": "Expand image",
-			"itemNumber": "Item number",
-			"itemName": "Item name",
-			"documentation": "Documentation ({count})",
-			"stockStatus": "Stock status",
-			"noStock": "No stock",
-			"loadError": "Could not load product details. Please try again.",
-			"desiredLength": "Desired length MTR",
-			"fullLengths": "Number of full lengths",
-			"unit": "PCS",
-			"decreaseQuantity": "Decrease quantity",
-			"increaseQuantity": "Increase quantity",
-			"coilNote": "Sold in coils of up to {max} MTR",
-			"lengthInfoTitle": "Hose length",
-			"lengthInfoText": "Hose length is measured from sealing surface to sealing surface.",
-			"technicalSpecs": "Technical specifications",
-			"specifyEnds": "Specify end 1 and 2",
-			"end1": "End 1",
-			"end2": "End 2",
-			"endsEqual": "End 1 is the same as end 2",
-			"selectEnd": "Select end",
-			"selectOption": "Select",
-			"loadingOptions": "Loading options…",
-			"noRotationAngles": "No angles available.",
-			"angleHelp": "How do I choose the correct angle?",
-			"angleDrawer": {
-				"title": "How do I choose the correct angle?",
-				"expand": "Expand",
-				"close": "Close",
-				"rotationTitle": "Coupling rotation",
-				"exampleTitle": "Example",
-				"exampleText": "End 1 is furthest from the observer. End 2 is rotated clockwise.",
-				"cancel": "Cancel"
-			},
-			"selectOptions": "Select options",
-			"fields": {
-				"fittingType": "Fitting type",
-				"connection": "Connection",
-				"size": "Size",
-				"design": "Design",
-				"material": "Material"
-			},
-			"fittingOptions": {
-				"jic": "JIC",
-				"bsp": "BSP",
-				"orfs": "ORFS"
-			},
-			"connectionOptions": {
-				"female": "Female",
-				"male": "Male"
-			},
-			"designOptions": {
-				"straight": "Straight",
-				"angle45": "45°",
-				"angle90": "90°"
-			},
-			"materialOptions": {
-				"carbonSteel": "Carbon steel",
-				"stainless": "Stainless steel"
-			},
-			"options": {
-				"testCleaning": "Test and cleaning",
-				"innerCleaning": "Internal cleaning",
-				"flushing": "Flushing",
-				"testCertificate": "Test certificate",
-				"protection": "Protection",
-				"spiralProtection": "Spiral protection",
-				"protectionSleeve": "Protection sleeve",
-				"heatFireProtection": "Heat/fire protection",
-				"marking": "Marking",
-				"tessIdStandard": "TESS-ID/THM (standard)",
-				"rfid": "RFID",
-				"hoseTag": "Hose tag"
-			},
-			"pressureTestTitle": "Pressure test",
-			"pressureTestText": "All hoses are pressure tested after assembly and before shipping.",
-			"back": "Back",
-			"toSummary": "To summary",
-			"loadingSummary": "Loading assembly..."
-		},
-		"step3": {
-			"titleSuffix": "Check the specifications before adding the configured hose to the shopping cart.",
-			"specifications": "Specifications",
-			"edit": "Edit",
-			"productBrand": "LU-VA®",
-			"specs": {
-				"itemNumber": "Item number",
-				"itemName": "Item name",
-				"medium": "Medium",
-				"mediumValue": "Hydraulic oil",
-				"size": "Size",
-				"pressure": "Working pressure",
-				"temperature": "Temperature",
-				"more": "More options"
-			},
-			"setup": {
-				"title": "Hose setup",
-				"subtitle": "3D images and drawings of the setup",
-				"quantity": "Number of full lengths: {count} PCS",
-				"fittingSummary": "JIC Female, 1/2\"",
-				"fittingMeta": "Straight 0° · Carbon steel",
-				"length": "Length: 15 MTR / 15 000 mm",
-				"lengthDynamic": "Length: {length} MTR",
-				"lengthNote": "Hose length is measured from sealing surface to sealing surface."
-			},
-			"optionsTitle": "Options",
-			"noOptions": "No options selected",
-			"options": {
-				"innerCleaning": "Internal cleaning",
-				"flushing": "Flushing",
-				"testCertificate": "Test certificate",
-				"spiralProtection": "Spiral protection",
-				"protectionSleeve": "Protection sleeve",
-				"heatFireProtection": "Heat/fire protection",
-				"rfid": "RFID",
-				"hoseTag": "Hose tag"
-			},
-			"pricing": {
-				"title": "Total price",
-				"price": "Price",
-				"discount": "Discount",
-				"sumAfterDiscount": "Sum after discount (excl. VAT)",
-				"vat": "VAT (25%)",
-				"total": "Total incl. VAT"
-			},
-			"addToCart": "Add to cart",
-			"addingToCart": "Adding…",
-			"addToCartError": "Could not add to cart",
-			"addToCartMissingData": "Missing product or warehouse information",
-			"assemblyError": "Could not load the hose assembly. Please try again.",
-			"assemblyLoading": "Loading hose assembly...",
-			"parts": {
-				"end1": "End 1",
-				"end2": "End 2",
-				"ferrule": "Ferrule",
-				"insert": "Insert"
-			},
-			"backToConfig": "Back to configuration",
-			"back": "Back"
-		}
-	},
-	"Profile": {
-		"tabs": {
-			"mine-bestillinger": "My Orders",
-			"rekvisisjoner": "Requisitions",
-			"ordre-historikk": "Order History",
-			"hose-oversikt": "Hose Overview",
-			"hose-inspections": "Hose Inspections",
-			"hose-replacement": "Hose Replacement",
-			"hose-requests": "Hose Requests",
-			"hose-risk-class": "Hose Risk Class",
-			"dimensions": "Dimensions",
-			"personal-info": "Personal Info",
-			"addresses": "Addresses",
-			"orders": "Orders",
-			"wishlist": "Wishlist",
-			"password": "Change Password",
-			"ratings": "Ratings"
-		},
-		"hoseDetail": "Hose Detail",
-		"orderDetail": "Order Details"
-	},
-	"Common": {
-		"filters": "Filters",
-		"reset": "Reset",
-		"error": {
-			"title": "Noe gikk galt!",
-			"tryAgain": "Prøv igjen",
-			"categoryLoad": "Vi kunne ikke laste kategorien innhold.",
-			"subcategoryLoad": "Vi kunne ikke laste subkategorien innhold."
-		},
-		"sort": "Sorter",
-		"search": "Search",
-		"searchProducts": "Describe what you need ...",
-		"searchAttributes": "Search for filter ...",
-		"showMore": "Show more",
-		"showLess": "Show less",
-		"attributes": "More filters (attributes)",
-		"selectAll": "Select all",
-		"itemNumber": "Item number",
-		"itemName": "Item name"
-	},
-	"Search": {
-		"categories": "Search in categories",
-		"suggestions": "Suggestions",
-		"noSuggestions": "No Suggestions found",
-		"noProductsFound": "No products found",
-		"seeMoreCategories": "See more categories",
-		"resultsTitle": "Search results",
-		"inMainWarehouse": "In stock",
-		"itemNumber": "Item number",
-		"variantCount": "{count} variants",
-		"seeAllResults": "See all <green>{count}</green> results for <green>«{query}»</green>",
-		"exactHit": {
-			"prefix": "Exact match",
-			"default": "",
-			"itemNumber": "Item number",
-			"sap": "SAP",
-			"gtin": "GTIN",
-			"skf": "SKF",
-			"supplier": "Supplier",
-			"name": "Name"
-		},
-		"noResults": {
-			"title": "No results found",
-			"description": "Sorry. We couldn’t find any products matching \"{query}\"",
-			"tipsTitle": "Tips for better search results:",
-			"tips": {
-				"checkSpelling": "Check the spelling or try alternative spellings",
-				"useFewerWords": "Use fewer or more general keywords",
-				"searchByType": "Try searching by product type or category",
-				"searchBySpec": "Try searching by technical specifications"
-			},
-			"help": {
-				"title": "Missing an item?",
-				"description": "Our experts will help you find the right products for your needs.",
-				"email": "Email: netthandel@tess.no"
-			}
-		},
-		"resultsBanner": {
-			"forQuery": "<b>Search results for</b> <g>«{query}»</g> · <b>{count}</b> products",
-			"forQueryWithFamilies": "<b>Search results for</b> <g>«{query}»</g> · <b>{count}</b> products in <b>{families}</b> product families",
-			"forCategory": "<b>{name}</b> · <b>{count}</b> products",
-			"forCategoryWithFamilies": "<b>{name}</b> · <b>{count}</b> products in <b>{families}</b> product families"
-		},
-		"productCount": "{count} products"
-	},
-	"Seo": {
-		"defaultTitle": "TESS - Teknisk Faghandel | Netthandel",
-		"defaultDescription": "Tess er din pålitelige leverandør av byggematerialer, sikkerhetsutstyr og industrielle produkter. Handle trygt og raskt på nett."
-	},
-	"CustomerSwitcher": {
-		"title": "Switch account",
-		"customer": "Customer",
-		"customerSearchPlaceholder": "Search by name or number",
-		"customerCount": "{shown} of {total} customers{company, select, undefined {} other { in {company}}}",
-		"customerNumberLabel": "Customer: {number}",
-		"company": "Company",
-		"companyPlaceholder": "Select company",
-		"pricesAutoNote": "Prices update automatically for the customer.",
-		"switched": "Switched to {name} – prices updated",
-		"switchFailed": "Could not switch account"
-	},
-	"CustomerWebPromo": {
-		"switcher": {
-			"news": "News",
-			"future": "Future Customer Web"
-		},
-		"customerWeb": {
-			"title": "The future customer web for THM – shaping the solution together",
-			"description": "We are now building the next-generation customer web for TESS Hose Management (THM). This is more than just an update – we are developing a modern platform that combines e-commerce with advanced decision support, giving you full insight and control over hoses and equipment.",
-			"feedbackPrompt": "Do you have wishes or suggestions?",
-			"feedbackSubtext": "Leave us feedback – your experience is important to us.",
-			"feedbackButton": "Give feedback"
-		},
-		"otherSection": {
-			"title": "Another section – sample text",
-			"description": "This view shows the content when the user selects the “Future Customer Web” option.",
-			"cta": "Read more"
-		},
-		"imageAlt": "THM customer web promo",
-		"imageCaption": "Sample image. Actual solution may vary."
-	},
-	"Footer": {
-		"companyName": "TESS AS",
-		"companyDescription": "Your trusted partner in technical supplies and services since 1968.",
-		"company": "Company",
-		"support": "Support",
-		"legal": "Legal",
-		"about": "About Us",
-		"careers": "Careers",
-		"contact": "Contact",
-		"help": "Help Center",
-		"shipping": "Shipping",
-		"returns": "Returns",
-		"terms": "Terms of Service",
-		"privacy": "Privacy Policy",
-		"cookies": "Cookie Policy",
-		"rights": "All rights reserved."
-	},
-	"Faq": {
-		"title": "Frequently Asked Questions (FAQ)",
-		"categories": {
-			"1": "Before login and registration",
-			"2": "Prices and agreements",
-			"3": "Products, catalogs and delivery addresses",
-			"4": "Ordering and orders",
-			"5": "Delivery, opening hours and support"
-		},
-		"questions": {
-			"accountFromBefore": "I have an account from before, why do I have to register again?",
-			"howToGetAccess": "How do I get access to shop in the online store?",
-			"howToBecomeCustomer": "How do I become a TESS customer?",
-			"wrongNameWhenRegistering": "I wrote the wrong name when I created my user account. How do I change it?",
-			"openingHours": "Opening hours?",
-			"delivery": "Deliveries from TESS?",
-			"forgotPassword": "Forgot password?",
-			"addToOrder": "Can I add an item to the order?",
-			"orderHistoryAndStatus": "Where can I see our order history and order status?",
-			"whyNoPrices": "Why don't I see prices?",
-			"agreementPricesInStore": "Do we have our agreement prices in the online store?",
-			"notFound": "I can't find the answer I'm looking for. What should I do?",
-			"whereFindCatalog": "Where do I find our product catalog / assortment?",
-			"missingProduct": "I can't find the product I want to buy. What should I do?",
-			"howToAddDeliveryAddresses": "How do I add and save delivery addresses?",
-			"contactErrors": "Who do I contact about errors or missing items in the webshop?",
-			"specificProduct": "I want to know more about a specific product. Who do I contact?"
-		},
-		"answers": {
-			"accountFromBefore": "We have launched a new and more secure online store.\nFor security reasons we cannot automatically transfer old users.\nTherefore everyone must create a new user before they can shop again.",
-			"howToGetAccess": "You must have a customer number with TESS to be able to shop.\n\nHere's how to do it:\n1. Go to tessix.no and choose @@LOGIN_LINK@@.\n2. Create a user with your email address.\n3. Fill in which company you belong to, and which TESS service center you use.\n4. Submit the form. We will connect your user to the correct customer number, prices and stock.\n\nYou will receive a welcome email when you are ready to shop.",
-			"howToBecomeCustomer": "If your company does not yet have a customer number with TESS, you can become a customer by:\n• contacting the switchboard/reception at tess@tess.no, or\n• filling out @@KUNDESKJEMA_LINK@@ on our website.",
-			"howToBecomeCustomerLinkText": "the customer form",
-			"wrongNameWhenRegistering": "You can change your name under “My settings”.\nGo to your profile, open “My settings”, update the name and save the changes.",
-			"openingHours": "The online store is open 24/7.\nMost service centers are open from 07:00 to 16:00.",
-			"delivery": "For questions about delivery, contact your local sales representative or your nearest TESS service center.\nYou can also contact our central customer center.",
-			"forgotPassword": "If you log in with an email address:\n1. Go to tessix.no and select “Log in or create user”.\n2. Enter your email address and click “Next”.\n3. If the address is registered, you will see “Forgotten your password?”.\n4. Click there and follow the instructions to receive an email with a link to set a new password.\n\nIf you log in via your company's SSO, use your company's own procedure for forgotten passwords or contact the IT department.",
-			"addToOrder": "It is not possible to add items to an order that has already been sent.\nYou must place a new order.",
-			"orderHistoryAndStatus": "When you are logged in, go to “My page”.\nYou will find “My page” by clicking on the profile icon and selecting “Go to my page”.",
-			"whyNoPrices": "If you don't see prices, or the prices seem wrong, check the following first:\n• Is the user created and approved in the online store?\n• Are you logged in?\n• Is the user linked to the correct customer number and local warehouse in your profile?\n\nIf all of this is in place and the prices still don't match, or something is unclear, contact netthandel@tess.no.",
-			"agreementPricesInStore": "Yes. When your user is linked to the correct customer number, you will see the company's agreement prices in the online store.\nThe prices displayed are already discounted according to your discount agreement.\nYou will see the discount when you add a product to the shopping cart.",
-			"notFound": "Contact your regular TESS customer contact.\nIf you don't have a customer contact, you can send an email to netthandel@tess.no.",
-			"whereFindCatalog": "If you have multiple catalogs, you can select them in the search field at the top of the page.\n• Click on the catalog selector next to the search field, and select the desired product catalog or assortment.\n\nIf you are missing catalogs that you believe you should have access to, send an email to netthandel@tess.no.\nWe will check your access and help you further.",
-			"missingProduct": "Contact your customer contact or your local TESS service center.\nThey can help you find the right product or an alternative.",
-			"howToAddDeliveryAddresses": "You select the delivery address during checkout when ordering items.\nYou can then use a saved address or enter a new one.\nThe first time, you must create and save the delivery address yourself.\nOnce the address is saved, you can select it during checkout.",
-			"contactErrors": "If you experience technical errors, login problems, or other issues, you can send an email to netthandel@tess.no.\nYou can also call TESS Online Store at 32 84 41 50.",
-			"specificProduct": "Contact your customer contact or your local TESS service center.\nThey will give you more information about the product and help you with your choice."
-		},
-		"feedback": {
-			"question": "Did you find what you were looking for?",
-			"yes": "Yes",
-			"no": "No",
-			"thanks": "Thanks for your feedback!",
-			"closing": "We hope you found what you needed. Have a great day!",
-			"helpText": "Contact us and we’ll do our best to help you. We also use your input to improve the FAQ page.",
-			"whatWereYouLookingFor": "What were you looking for?",
-			"placeholder": "Tell us what you were looking for",
-			"contactQuestion": "Would you like to be contacted regarding the answer? We will contact you via your registered email.",
-			"send": "Send message",
-			"submittedMessage": "Thank you! Your feedback has been submitted."
-		},
-		"servicesenter": "service center",
-		"kundesenter": "customer service",
-		"loginOrCreateUser": "Log in or create user"
-	},
-	"Kjopsbetingelser": {
-		"title": "Terms and Conditions for the Customer (e-commerce)",
-		"sections": {
-			"customerTerms": {
-				"title": "Customer Terms",
-				"content": "For contract customers of TESS, conditions defined in the individual agreement apply."
-			},
-			"salesTerms": {
-				"title": "Sales Terms",
-				"content": "Prices are net excl. VAT. Delivery terms are ExW TESS according to Incoterms 2010 or NL09."
-			},
-			"deliveries": {
-				"title": "Deliveries",
-				"content": "At the customer’s expense."
-			},
-			"ownership": {
-				"title": "Ownership",
-				"content": "The seller retains ownership of the sold goods until the purchase price, including interest and costs, has been paid in full (ref: The Mortgage Act, in particular §3-15). Invoicing fee: NOK 65,- + VAT."
-			},
-			"returns": {
-				"title": "Returns",
-				"content": "Returns are accepted by agreement with your local TESS representative. If you are not connected to a local TESS branch, returns must be agreed with the Customer Center at TESS headquarters. See email and phone number in the footer. Cut hoses, assembled units, discontinued or custom-made products are normally not accepted for return. Unless otherwise agreed, the buyer covers the direct costs of returning goods. Direct costs will be shipping or transport costs, and any other direct costs such as purchase of new packaging. The term does not cover any administrative costs the return may have for the business."
-			},
-			"payment": {
-				"title": "Payment with Visa or Mastercard",
-				"content": "When you pay with Visa or Mastercard, the entire purchase amount is reserved on the card when the order is registered, but only charged upon shipment of the goods. If we cannot deliver an item line, we will not charge this amount from the card."
-			},
-			"disclaimer": {
-				"title": "Disclaimer",
-				"content": "Further reservations are made for documented changes from subcontractors, changed raw material prices, possible currency fluctuations, and typographical errors. Alloy surcharges, raw material surcharges, and possible environmental fees may apply to certain product groups."
-			},
-			"form": {
-				"title": "Form",
-				"content": "You can find the withdrawal form <link>here</link>."
-			}
-		}
-	},
-	"Cart": {
-		"archived": "Cart archived",
-		"errorArchiving": "Error archiving cart",
-		"showStockStatus": "Show stock status for:",
-		"yourCart": "Your Cart",
-		"archiveCart": "Archive Cart",
-		"viewCartHistory": "View Cart History",
-		"outOfStock": "Some items are out of stock at your selected warehouse",
-		"outOfStockMessage": "Some items are out of stock at your selected warehouse, and it may take up to 3 extra days to deliver them. Change the warehouse per item before placing the order if you want faster delivery.",
-		"cartHistory": "Cart History",
-		"date": "Date",
-		"userId": "User Id",
-		"article": "Articles",
-		"total": "Total Amount",
-		"view": "View",
-		"hide": "Hide",
-		"image": "Image",
-		"productNumber": "Product Number",
-		"itemNumber": "Item Number",
-		"quantity": "Quantity",
-		"warehouse": "Warehouse",
-		"company": "Company",
-		"page": "Page",
-		"of": "of",
-		"itemRemoved": "Item removed from cart",
-		"hoseNotOrderable": "This hose cannot be ordered. Remove it from the cart to continue.",
-		"hoseNotOrderableCheckout": "One or more hoses cannot be ordered. Remove them from the cart to continue.",
-		"kit": {
-			"length": "Length: {length} mm",
-			"inStock": "In stock ({warehouse})",
-			"outOfStock": "Out of stock ({warehouse})",
-			"seeDetails": "See details",
-			"name": "Name",
-			"itemNumber": "Item number",
-			"mainComponents": "Main components ({count})",
-			"hose": "Hose",
-			"ferrule": "Ferrule",
-			"insert": "Insert",
-			"lengthLabel": "Length",
-			"changeLength": "Change hose length",
-			"unitMm": "mm",
-			"lengthChanged": "Changed: {from}mm → {to}mm",
-			"lengthChangedCurrent": "Changed: {to}mm",
-			"dismissLengthChange": "Dismiss length change",
-			"extraEquipment": "Extra equipment ({count})",
-			"services": "Additional services ({count})",
-			"end": "End {end}",
-			"endYes": "End {end}: Yes",
-			"addProtection": "Add protection",
-			"editEquipment": "Edit",
-			"removeEquipment": "Remove",
-			"serviceNames": {
-				"pressingItem": "Pressing",
-				"jetCleanItem": "Jet cleaning",
-				"pressureTestItem": "Pressure test",
-				"electricControl": "Electrical control",
-				"pinPrickItem": "Pin prick",
-				"hoseProtection": "Hose protection",
-				"spiralGuard": "Spiral guard",
-				"welding": "Welding",
-				"marking": "Marking",
-				"finalInspection": "Final inspection"
-			}
-		},
-		"review": {
-			"title": "Review and confirm",
-			"hoseOption": "Hose: {id} ({current} of {total})",
-			"newId": "1 new ID will be created from the specifications of ID: {id}",
-			"newIds": "{count} new IDs will be created from the specifications of ID: {id}",
-			"mainComponents": "Main components ({count})",
-			"hose": "Hose",
-			"ferrule": "Ferrule",
-			"insert": "Insert",
-			"seeDetails": "See details",
-			"name": "Name",
-			"itemNumber": "Item number",
-			"otherArticles": "Other articles on the hose ({count}/10)",
-			"additionSlot": "Addition {letter} end {end}",
-			"extraEquipment": "Extra equipment ({count})",
-			"protectTitle": "Protect the hose (optional)",
-			"protectBody": "Protection reduces wear at attachment points and exposed areas.",
-			"addProtection": "Add protection",
-			"copyPrevious": "Copy from previous",
-			"positionTitle": "Position and details",
-			"otherInfo": "Other info",
-			"equipmentSubunit": "Equipment subunit",
-			"subunitHint": "Physical location, if known.",
-			"saveToCart": "Save and go to cart",
-			"updateFailed": "Could not update the hose.",
-			"stepReview": "Review",
-			"stepPosition": "Position and details",
-			"next": "Next",
-			"back": "Back",
-			"positionPanel": {
-				"title": "Position and details",
-				"searchPlaceholder": "Search for S2",
-				"resultsCount": "{count, plural, =0 {No results} =1 {1 result} other {# results}}",
-				"noResults": "No results",
-				"createOption": "Create new position «{name}»",
-				"createSuccess": "«{name}» created and selected.",
-				"createFailed": "Could not create new position.",
-				"s2Helper": "Confirm where the hose belongs.",
-				"equipmentDetailLabel": "Additional equipment details",
-				"equipmentDetailHelper": "Change if something is wrong.",
-				"placementLabel": "Placement (optional)",
-				"placementHelper": "Physical placement, if known.",
-				"saveButton": "Save and go to cart"
-			}
-		}
-	},
-	"Login": {
-		"title": "Login",
-		"loginToViewCart": "Please login to view your cart"
-	},
-	"AuthDialog": {
-		"welcome": "Welcome",
-		"welcomeDescription": "Select how you want to log in.",
-		"loginOrCreateUser": "Log in or create user",
-		"forPrivateAndBusiness": "For private individuals and business customers",
-		"loginAs": "Log in as",
-		"employee": "employee",
-		"loginWithBESso": "Login with BE SSO",
-		"loginWithTenantBe": "Tenant login BE",
-		"or": "or",
-		"needHelp": "Need help logging in?",
-		"contactUs": "Contact us",
-		"copyright": "2025 TESS",
-		"honest": "Honest, reliable and professional",
-		"honestDescription": "At TESS you meet professionals both in front of and behind the desk. We give you the best accessibility in the market with over 130 local service centers."
-	},
-	"OrderSummary": {
-		"title": "Order Summary",
-		"originalPrice": "Original Price:",
-		"discounts": "Discounts",
-		"sumAfterDiscount": "Sum after discount (excl. VAT)",
-		"deliverySurcharge": "Surcharge",
-		"vat": "VAT(25%)",
-		"totalIncVat": "Total incl. VAT",
-		"continueToPayment": "Continue to delivery",
-		"exportToExcel": "Export to Excel",
-		"punchoutCart": "Punchout Cart",
-		"punchoutCartStep1": "Continue to payment",
-		"punchoutCartStep2": "Complete order",
-		"punchoutCartStep3": "Confirm",
-		"or": "or",
-		"continueShopping": "Continue shopping",
-		"termsText": "I accept",
-		"termsLink": "terms",
-		"termsEnd": "for purchase"
-	},
-	"OrderConfirmation": {
-		"title": "Thank you for your purchase!",
-		"description": "Your order will be processed within 24 hours on business days. We will send you an email when it is shipped.",
-		"trackOrder": "Track order",
-		"continueShopping": "Continue shopping",
-		"orderNumber": "Order number",
-		"date": "Date",
-		"paymentMethod": "Payment method",
-		"name": "Name",
-		"company": "Company",
-		"address": "Address",
-		"phone": "Phone",
-		"email": "Email",
-		"helpText": "Need help in the meantime? Contact us at"
-	},
-	"Checkout": {
-		"variantModalHeader": {
-			"viewAllDetails": "View all details →",
-			"fallbackDescription": "Pick a variant from the table below to see details and add it to your cart."
-		},
-		"placerBanner": {
-			"title": "Shipping to placer",
-			"body": "Order will ship to {name} – {address}"
-		},
-		"modals": {
-			"feedback": {
-				"title": "Purchase Feedback",
-				"description": "We would love to hear about your purchase experience. Your feedback helps us improve.",
-				"question": "How was your purchase experience?",
-				"ratings": {
-					"1": "1 - Very poor",
-					"2": "2 - Poor",
-					"3": "3 - Okay",
-					"4": "4 - Good",
-					"5": "5 - Very good"
-				},
-				"commentLabel": "Any comments? (optional)",
-				"commentPlaceholder": "Tell us what worked well or what we can improve",
-				"submit": "Send feedback"
-			},
-			"tracking": {
-				"title": "Track delivery of order #{orderNumber}",
-				"orderDate": "Order Date",
-				"email": "Email",
-				"phone": "Phone",
-				"paymentMethod": "Payment Method",
-				"deliveryAddress": "Delivery Address",
-				"totalPrice": "Total Price",
-				"currency": "NOK",
-				"status": {
-					"paymentReceived": "Payment received",
-					"orderPlaced": "Order placed",
-					"viaInvoice": "Via invoice"
-				},
-				"buttons": {
-					"orderDetails": "Order Details",
-					"cancelOrder": "Cancel Order"
-				}
-			},
-			"contact": {
-				"title": "Contact Person",
-				"firstName": "First Name",
-				"lastName": "Last Name",
-				"email": "Email",
-				"phone": "Phone",
-				"save": "Save Contact Person",
-				"cancel": "Cancel"
-			},
-			"payment": {
-				"title": "Payment Method",
-				"invoice": "Invoice",
-				"save": "Save Payment Method",
-				"cancel": "Cancel"
-			},
-			"delivery": {
-				"title": "Choose Delivery Method",
-				"addressDelivery": "Delivery to Address",
-				"estimatedTime": "Estimated delivery time: 2 to 7 business days",
-				"save": "Save Delivery Method",
-				"cancel": "Cancel"
-			},
-			"address": {
-				"selector": {
-					"placeholder": "Select a saved address",
-					"user": "User",
-					"customer": "Customer",
-					"organization": "Organization",
-					"addAddress": "Add address"
-				},
-				"title": "Your Address",
-				"save": "Use Address",
-				"cancel": "Cancel",
-				"savedAddresses": "Saved Addresses",
-				"addressName": "Address Name",
-				"addressNameExample": "Example: Home, Work, Office",
-				"street": "Street Name",
-				"streetExample": "Example: Main Street",
-				"houseNumber": "House Number",
-				"houseNumberExample": "Example: 15",
-				"addExtra": "Add Additional Information",
-				"extraInfo": "Additional Information (optional)",
-				"extraInfoExample": "Example: c/o, floor, entrance, etc.",
-				"postalCode": "Postal Code",
-				"postalCodeExample": "Example: 0155",
-				"city": "City",
-				"cityPlaceholderAuto": "(will be filled automatically after postal code is validated)",
-				"cityPlaceholderManual": "Enter city",
-				"saveAsUserAddress": "Save as user address"
-			}
-		},
-		"steps": {
-			"delivery": "Delivery",
-			"payment": "Payment",
-			"confirm": "Confirm"
-		},
-		"confirmation": {
-			"yourItems": "Your items",
-			"contactPerson": "Contact Person",
-			"address": "Address",
-			"delivery": "Delivery",
-			"payment": "Payment",
-			"deliveryMethod": "Delivery to Address",
-			"deliveryTime": "Estimated delivery time: 2 to 7 business days",
-			"invoice": "Invoice",
-			"cardPayment": "Card Payment",
-			"project": "Project",
-			"department": "Department",
-			"category": "Category",
-			"notSpecified": "–"
-		},
-		"errors": {
-			"selectAddress": "Please select an address",
-			"orderSubmissionFailed": "Order submission failed",
-			"dimensionsRequired": "Please fill in all required dimension fields",
-			"phoneRequired": "Phone number is missing. Please fill it in before continuing."
-		},
-		"excelExportSuccess": "Excel file exported successfully",
-		"excelArchiveCartTitle": "Archive cart after export?",
-		"excelArchiveCartDescription": "After the Excel file is generated, do you want to archive the current cart? Choose Keep cart to continue shopping with the same lines.",
-		"excelArchiveCartNo": "Keep cart",
-		"excelArchiveCartYes": "Yes, archive cart",
-		"feedback": {
-			"rating": "Rating",
-			"comment": "Comment",
-			"ratings": {
-				"1": "1 - Very poor",
-				"2": "2 - Poor",
-				"3": "3 - Fair",
-				"4": "4 - Good",
-				"5": "5 - Very good"
-			}
-		},
-		"contactPerson": {
-			"title": "Contact Person",
-			"edit": "Edit Contact Person",
-			"firstName": "First Name",
-			"lastName": "Last Name",
-			"email": "Email",
-			"phone": "Phone Number",
-			"emailExample": "Example: name@example.com",
-			"phoneExample": "Example: +47 123 45 678",
-			"save": "Save Contact Person",
-			"cancel": "Cancel",
-			"fetchedFromProfile": "Fetched from profile",
-			"phoneMissing": "Phone number missing – please fill it in!"
-		},
-		"address": {
-			"title": "Your Address",
-			"edit": "Edit Address",
-			"savedAddresses": "Saved Addresses",
-			"addressName": "Address Name",
-			"addressNameExample": "Example: Home, Work, Office",
-			"street": "Street Name",
-			"streetExample": "Example: Main Street",
-			"houseNumber": "House Number",
-			"houseNumberExample": "Example: 15",
-			"addExtra": "Add Additional Information",
-			"extraInfo": "Additional Information (optional)",
-			"extraInfoExample": "Example: c/o, floor, entrance, etc.",
-			"postalCode": "Postal Code",
-			"postalCodeExample": "Example: 0155",
-			"city": "City",
-			"cityPlaceholderAuto": "(filled automatically after postal code validation)",
-			"cityPlaceholderManual": "Enter city",
-			"saveAsUserAddress": "Save as User Address",
-			"useAddress": "Use Address",
-			"cancel": "Cancel",
-			"homeAddress": "Home Address"
-		},
-		"delivery": {
-			"title": "Choose Delivery Method",
-			"warning": {
-				"title": "Some items are not in stock at your selected store",
-				"message": "Some items are not in stock at your selected store, and it may take up to 3 extra days for delivery.",
-				"closeLabel": "Close warning"
-			},
-			"options": {
-				"address": {
-					"title": "Delivery to Address",
-					"estimate": "Estimated delivery time: 2 to 7 business days"
-				}
-			}
-		},
-		"payment": {
-			"title": "Choose Payment Method",
-			"invoice": "Invoice"
-		},
-		"invoice": {
-			"title": "Additional Information for Invoice",
-			"description": "The information appears on the invoice and helps the finance department with correct accounting."
-		},
-		"dimensions": {
-			"label": "User Dimension Input:",
-			"selectLabel": "User Dimensions",
-			"selectPlaceholder": "Select",
-			"reference": "Reference",
-			"dimension1": "Reference 1",
-			"dimension2": "Reference 2",
-			"dimension3": "Reference 3",
-			"searchPlaceholder": "Type or search",
-			"searchOrSelect": "Type or select",
-			"optional": "Optional",
-			"recent": "Recently used",
-			"storedValues": "Stored values",
-			"useAsFreeText": "Use «{value}» as free text",
-			"filteredBy": "Suggestions filtered by {reference}",
-			"modes": {
-				"select": "Select",
-				"search": "Search",
-				"manual": "Manual"
-			}
-		}
-	},
-	"HosesAndEquipments": {
-		"title": "Hoses and Equipment",
-		"location": "Location",
-		"customer": "Customer",
-		"selectS1Location": "Select S1",
-		"selectCustomer": "Select customer",
-		"loadingMore": "Loading more...",
-		"removeLocation": "Remove location",
-		"columns": {
-			"id": "ID",
-			"customerId": "CUSTOMER ID",
-			"description": "DESCRIPTION",
-			"s1Location": "S1 LOCATION, VESSEL, UNIT",
-			"s2Equipment": "S2 EQUIPMENT",
-			"orderNumber": "ORDER NUMBER (PO)",
-			"installationDate": "INSTALLATION DATE",
-			"productionDate": "PRODUCTION DATE",
-			"fillingDate": "FILLING DATE",
-			"nextInspectionDate": "NEXT INSPECTION DATE",
-			"handlinger": "HANDLINGER"
-		},
-		"tooltip": {
-			"id": "ID",
-			"hose": "Hose",
-			"ferrule1": "Ferrule 1",
-			"ferrule2": "Ferrule 2",
-			"insert1": "Insert 1",
-			"insert2": "Insert 2"
-		},
-		"welcome": {
-			"headerLabel": "Hose management",
-			"title": "Welcome to TESS Ordering",
-			"intro": "Here you order items for your company. Items are automatically added to the order system.",
-			"checkIds": "Check the ID numbers before confirming.",
-			"checkIdsTail": "You cannot change them afterwards.",
-			"incompleteHoses": "Hoses with incomplete information must be ordered via request.",
-			"incompleteHosesTail": "You can do both here.",
-			"dontShowAgain": "Don't show this message again",
-			"cta": "Go to ordering"
-		},
-		"errors": {
-			"selectItemsFirst": "Please select items to contact about"
-		},
-		"selection": {
-			"summary": "{selected} selected | {buyable} purchasable | {request} must be requested",
-			"tooltipTitle": "Some of the selected hoses cannot be purchased directly.",
-			"tooltipBody": "They may be missing data or require clarification. Send a request for a quote, or contact us for assistance.",
-			"singleBlockedTitle": "This hose cannot be purchased directly.",
-			"singleBlockedBody": "The hose may be a special variant that requires drawings or special assembly. Send a request for a quote or contact us for assistance.",
-			"addToCart": "Add {count} to cart",
-			"requestHoses": "Request {count} hoses",
-			"contactSupport": "Contact TESS support",
-			"contactSupportHint": "Talk to a specialist about the hose",
-			"sendRfq": "Send RFQ",
-			"sendRfqHint": "Get an offer with price and delivery",
-			"moreActions": "More actions",
-			"clear": "Clear selection",
-			"nonePurchasable": "None of the selected hoses can be added to the cart"
-		},
-		"review": {
-			"title": "Review and confirm",
-			"hoseOption": "Hose: {id} ({current} of {total})",
-			"newId": "1 new ID will be created from the specifications of ID: {id}",
-			"newIds": "{count} new IDs will be created from the specifications of ID: {id}",
-			"mainComponents": "Main components ({count})",
-			"hose": "Hose",
-			"ferrule": "Ferrule",
-			"insert": "Insert",
-			"positionTitle": "Position and details",
-			"saveToCart": "Save and go to cart",
-			"back": "Back"
-		},
-		"success": {
-			"supportMessageSent": "Message sent to TESS support",
-			"requestSent": "Request sent",
-			"equipmentDiscarded": "Equipment discarded"
-		},
-		"pagination": {
-			"itemsPerPage": "items per page",
-			"perPageOption": "{size} per page"
-		},
-		"activeFilters": "Active filters",
-		"removeFilter": "Remove filter"
-	},
-	"HoseOverview": {
-		"title": "My Overview",
-		"equipmentOverview": "Equipment Overview",
-		"structure": "STRUCTURE (S1+S2)",
-		"noUnits": "No units",
-		"legend": {
-			"s2": "S2",
-			"equipment": "Equipment",
-			"equipmentSubcategory": "Equipment Subcategory"
-		},
-		"inspection": {
-			"title": "Inspection",
-			"rejected": "Rejected inspections",
-			"approvedWithRemarks": "Approved with remarks",
-			"overdue": "Overdue inspections",
-			"planned": "Planned inspections"
-		},
-		"replacement": {
-			"title": "Hose Replacement",
-			"overdue": "Overdue replacements",
-			"planned": "Planned replacements"
-		}
-	},
-	"HoseDetailsPage": {
-		"backToList": "Back to list",
-		"hoseEquipment": "Hose/Equipment",
-		"keyInformation": "Key Information",
-		"images": "Images",
-		"viewAll": "View all",
-		"status": "Status",
-		"edit": "Edit",
-		"cancel": "Cancel",
-		"addToCart": "Add to cart",
-		"adding": "Adding...",
-		"export": "Export",
-		"more": "More"
-	},
-	"HoseAccordion": {
-		"title": "Hose",
-		"seeDetails": "See details",
-		"posId": "POS ID:",
-		"description": "Description",
-		"lengthMm": "Length (mm)",
-		"workingPressureBar": "Working Pressure (BAR)",
-		"workingPressurePsi": "Working Pressure (PSI)",
-		"hoseType": "Hose Type",
-		"class": "Class",
-		"ferrule1": "Ferrule 1",
-		"ferrule2": "Ferrule 2",
-		"insert1": "Insert 1",
-		"insert2": "Insert 2",
-		"couplingOrientation": "Coupling Orientation",
-		"pinPricked": "Pin Pricked",
-		"mediumTemperature": "Medium / Temperature",
-		"function": "Function",
-		"hoseWarranty": "Hose Warranty",
-		"warrantyComment": "Warranty Comment",
-		"rfid": "RFID",
-		"genericHoseType": "Generic Hose Type",
-		"couplingTypeEnd1": "Coupling Type End 1",
-		"genericDimEnd1": "Generic Dim End 1",
-		"genderEnd1": "Gender End 1",
-		"angleEnd1": "Angle End 1",
-		"materialQualityEnd1": "Material Quality End 1",
-		"couplingTypeEnd2": "Coupling Type End 2",
-		"genericDimEnd2": "Generic Dim End 2",
-		"genderEnd2": "Gender End 2",
-		"angleEnd2": "Angle End 2",
-		"materialQualityEnd2": "Material Quality End 2",
-		"generalCommentPtc": "General Comment (PTC)",
-		"commentEnd1Ptc": "Comment End 1 (PTC)",
-		"commentEnd2Ptc": "Comment End 2 (PTC)",
-		"additionalComment": "Additional Comment",
-		"originalHoseComment": "Original Hose Comment",
-		"placeholders": {
-			"psi": "PSI",
-			"yesNo": "Yes/No",
-			"addComment": "Add comment",
-			"mediumTemperature": "Specify medium / temperature",
-			"function": "Specify function",
-			"rfid": "RFID",
-			"genericHoseType": "Specify generic hose type",
-			"couplingEnd1": "Specify coupling (end 1)",
-			"dimensionEnd1": "Dimension (end 1)",
-			"gender": "Male / Female",
-			"angleEnd1": "Angle (end 1)",
-			"materialEnd1": "Material (end 1)",
-			"couplingEnd2": "Specify coupling (end 2)",
-			"dimensionEnd2": "Dimension (end 2)",
-			"angleEnd2": "Angle (end 2)",
-			"materialEnd2": "Material (end 2)",
-			"additionalInfo": "Additional info",
-			"originalComment": "Original comment",
-			"commentEnd1": "Comment for end 1",
-			"commentEnd2": "Comment for end 2",
-			"angle": "0°"
-		}
-	},
-	"S2EquipmentsAccordion": {
-		"title": "S2 Equipment"
-	},
-	"AdditionalEquipmentAccordion": {
-		"title": "Additional Equipment on Hose"
-	},
-	"OtherDetailsAccordion": {
-		"title": "Other Details"
-	},
-	"InspectionsAccordion": {
-		"title": "Inspection"
-	},
-	"DocumentsAccordion": {
-		"title": "Documents",
-		"addDocument": "Add document"
-	},
-	"HistoricAccordion": {
-		"title": "History",
-		"current": "(current)",
-		"columns": {
-			"workOrderNumber": "WORK ORDER NUMBER (WO)",
-			"description": "DESCRIPTION",
-			"content": "CONTENT"
-		}
-	},
-	"HoseInspections": {
-		"title": "Inspections",
-		"location": "Location",
-		"selectS1Location": "Select S1",
-		"loadingMore": "Loading more...",
-		"removeLocation": "Remove location",
-		"type": "Type",
-		"completedInspections": "Completed inspections",
-		"plannedInspections": "Planned inspections",
-		"period": "Period",
-		"selectPeriod": "Select period",
-		"last12Months": "Last 12 months",
-		"last24Months": "Last 24 months",
-		"currentYear": "Current Year",
-		"next12Months": "Next 12 months",
-		"next24Months": "Next 24 months",
-		"loadingData": "Loading data...",
-		"couldNotLoadData": "Could not load data.",
-		"noDataInPeriod": "No data in selected period.",
-		"completed": "Completed",
-		"planned": "Planned"
-	},
-	"HoseReplacement": {
-		"title": "Future Hose Replacements",
-		"notificationTitle": "Some items are out of stock",
-		"notificationMessage": "Some items are not in stock at your selected warehouse, and it may take up to 3 extra days to get them delivered.",
-		"structure": "STRUCTURE (S1+S2)",
-		"total": "TOTAL",
-		"estimatedCosts": "Estimated costs"
-	},
-	"HoseRiskClass": {
-		"title": "Criticality",
-		"subtitle": "Percentage of (S1) TESS Princess IMO: 789548",
-		"riskClass": "Risk Class",
-		"rkLabel": "RK = Risk Class"
-	},
-	"HoseRequests": {
-		"title": "My Requests",
-		"subtitle": "Collection page with all requests linked to your customer number (Request for quote)",
-		"emptyState": {
-			"title": "No requests yet.",
-			"instruction1": "How to do it: describe the need, select products and send to TESS.",
-			"instruction2": "After sending, the RFQ will appear here with status and date.",
-			"instruction3": "From Equipment List: select units → Actions → Send request.",
-			"goToEquipmentList": "Go to equipment list"
-		},
-		"rfqListTitle": "Requests (RFQ)",
-		"equipmentOnRfq": "Equipment on RFQ# 2211879",
-		"cancelRequest": "Cancel request",
-		"columns": {
-			"rfqNumber": "RFQ#",
-			"requestType": "Request Type",
-			"created": "Created",
-			"status": "Status"
-		},
-		"equipmentTable": {
-			"equipment": "Equipment",
-			"description": "Description",
-			"showing": "Showing",
-			"of": "of"
-		}
-	},
-	"AssetIdSelector": {
-		"status": "Status"
-	},
-	"CartAddedModal": {
-		"item": "item",
-		"items": "items",
-		"addedToCart": "added to cart",
-		"noItemsSelected": "No items selected",
-		"showLess": "Show less",
-		"showAll": "Show all",
-		"navigatingToCart": "Navigating to cart",
-		"goToCart": "Go to cart"
-	},
-	"HoseSearchBar": {
-		"placeholder": "Search by ID number, order number, vessel or equipment...",
-		"clearSearch": "Clear search",
-		"search": "Search"
-	},
-	"HoseActionsDropdown": {
-		"action": "ACTION",
-		"selected": "Selected",
-		"addToCart": "Add to cart",
-		"adding": "Adding...",
-		"contactSupport": "Contact TESS support",
-		"sendRfq": "Send request for quote (RFQ)",
-		"reportReplacement": "Report hose replacements",
-		"discardEquipment": "Discard equipment",
-		"printCertificate": "Print TESS pressure test certificate",
-		"printTags": "Print visual ID tags (barcode)",
-		"printTestCertificates": "Print pressure test certificates",
-		"exportToExcel": "Export overview data to Excel",
-		"selectAll": "Select all",
-		"deselectAll": "Deselect all",
-		"selectAllOnPage": "Select all on this page",
-		"deselectAllOnPage": "Deselect all on this page"
-	},
-	"SidebarNav": {
-		"hoseManagement": "Hose Management",
-		"hoseHandbook": "Hose handbook",
-		"hoseHandbookHint": "Open the hose handbook in a new tab",
-		"eCommerce": "E-Commerce",
-		"myPage": "My page"
-	},
-	"MineBestillinger": {
-		"title": "My Orders",
-		"subtitle": "Your completed orders here in the e-commerce.",
-		"searchPlaceholder": "Search by order ID or customer name",
-		"search": "Search",
-		"status": "Status",
-		"all": "All",
-		"received": "Received",
-		"confirmed": "Confirmed",
-		"picked": "Picked",
-		"inTransit": "In Transit",
-		"delivered": "Delivered",
-		"cancelled": "Cancelled",
-		"orderNumber": "Order Number",
-		"orderRef": "Order Reference",
-		"orderDate": "Order Date",
-		"price": "Price",
-		"units": "Items",
-		"quantity": "Quantity",
-		"actions": "Actions"
-	},
-	"ReorderOrder": {
-		"ariaLabel": "Add order to cart",
-		"success": "{count, plural, one {# item added to cart} other {# items added to cart}}",
-		"error": "Could not add the order to cart",
-		"noItems": "No items to add to cart"
-	},
-	"AddUserModal": {
-		"title": "Add New User",
-		"contactInfo": "Contact Information",
-		"firstName": "First Name",
-		"lastName": "Last Name",
-		"email": "Email",
-		"emailPlaceholder": "name@company.com",
-		"titlePlaceholder": "Title",
-		"phone": "Phone Number",
-		"phonePlaceholder": "+47 444 44 444",
-		"permissions": "Permissions",
-		"superuserInfoTitle": "Users you create will inherit your settings",
-		"superuserInfoDesc": "As a superuser, you can create users with the same customer number. New users will automatically inherit your settings.",
-		"customerAccess": "Customer Access",
-		"defaultWarehouse": "Default TESS Warehouse",
-		"customerCatalog": "Customer Catalog",
-		"tessCompany": "TESS Company",
-		"selectCustomers": "Select relevant customers",
-		"selectCatalog": "Select catalog",
-		"selectWarehouse": "Select warehouse",
-		"selectCompany": "Select company",
-		"userRights": "User Rights and Status",
-		"role": "Role",
-		"superuser": "Superuser",
-		"superuserDesc": "Create new users with custom settings, approve requisitions, set budgets for employees, create dimensions",
-		"employee": "Employee",
-		"employeeDesc": "Purchase products (within assigned budget), view order history, contact customer service",
-		"addUser": "Add User",
-		"close": "Close",
-		"contactsSection": "Contacts (TESS employees)",
-		"contactsHint": "Tag TESS employees who can administer this user. Max 20.",
-		"contactsSearchPlaceholder": "Search TESS employee (name or email)...",
-		"contactsNoResults": "No matches",
-		"contactsSearching": "Searching...",
-		"contactsMaxReached": "Max 20 contacts selected",
-		"contactsSuccess": "Contacts saved",
-		"contactsError": "Could not save contacts"
-	},
-	"DeleteUserModal": {
-		"title": "Delete user?",
-		"message": "The user will lose access to all orders, order history and will not be able to log in.",
-		"warning": "This action cannot be undone.",
-		"cancel": "No, cancel",
-		"confirm": "Yes, delete user"
-	},
-	"UsersBrukere": {
-		"title": "Users",
-		"subtitle": "Here you can manage users.",
-		"searchPlaceholder": "Search for users",
-		"addUser": "Add new user",
-		"customizeColumns": "Customize columns",
-		"editSelected": "Edit ({count})",
-		"totalUsers": "Total users",
-		"columns": {
-			"name": "NAME",
-			"email": "EMAIL",
-			"role": "USER ROLE",
-			"customerAccess": "CUSTOMER ACCESS",
-			"catalog": "CATALOG",
-			"warehouse": "WAREHOUSE",
-			"company": "TESS COMPANY",
-			"budget": "BUDGET KR",
-			"contacts": "CONTACT PERSON",
-			"taggedBy": "TAGGED BY",
-			"createdAt": "CREATED",
-			"action": "ACTION"
-		},
-		"deleteDialog": {
-			"title": "Delete user",
-			"description": "Are you sure you want to delete {name}? This cannot be undone.",
-			"cancel": "Cancel",
-			"confirm": "Delete user",
-			"deleting": "Deleting...",
-			"success": "User deleted",
-			"error": "Could not delete the user",
-			"blockedTitle": "User cannot be deleted",
-			"blockedIntro": "Clean up the following before trying again:"
-		},
-		"actions": {
-			"viewDetails": "View details",
-			"setBudget": "Set budget",
-			"editUser": "Edit user",
-			"addContact": "Add contact",
-			"deleteUser": "Delete user"
-		},
-		"addContact": {
-			"title": "Add TESS contacts",
-			"searchPlaceholder": "Search TESS employee...",
-			"hint": "Type to search for TESS employees",
-			"empty": "No results",
-			"cancel": "Cancel",
-			"confirm": "Add ({count})",
-			"success": "Contacts added",
-			"error": "Could not add contacts"
-		},
-		"counts": {
-			"customers": "{count} customers",
-			"catalogs": "{count} catalogs",
-			"warehouses": "{count} warehouses",
-			"companies": "{count} companies",
-			"contacts": "{count} contacts"
-		},
-		"filters": {
-			"open": "Filter {label}",
-			"searchPlaceholder": "Search...",
-			"clear": "Clear",
-			"empty": "No results",
-			"done": "Done"
-		},
-		"andMore": "and {count} more"
-	},
-	"HoseColumnsDropdown": {
-		"addColumn": "Customize columns"
-	},
-	"HoseFiltersDropdown": {
-		"filter": "Filter",
-		"clearAll": "Clear all filters",
-		"inspection": "Inspection",
-		"rejectedInspections": "Rejected inspections",
-		"withRemarks": "With remarks",
-		"overdue": "Overdue",
-		"hoseReplacement": "Hose Replacement",
-		"activeTemporary": "Active temporary hose replacements",
-		"dueInSixMonths": "Due in less than 6 months",
-		"byAge": "By age",
-		"age5to6": "Hoses 5-6 years old",
-		"age7to8": "Hoses 7-8 years old",
-		"age8to10": "Hoses 8-10 years old",
-		"age10plus": "Hoses older than 10 years",
-		"spareHoses": "Spare hoses",
-		"upcomingInspection": "Upcoming inspections",
-		"upcomingReplacement": "Upcoming replacements"
-	},
-	"Dimensions": {
-		"title": "Accounting Dimensions",
-		"subtitle": "Organize projects, departments, work orders, etc. in hierarchical structure with budgets. Accounting dimensions you add here will appear in checkout for all your users.",
-		"showingProjectFor": "Showing project for",
-		"projects": {
-			"all": "All"
-		},
-		"defaultTypes": {
-			"department": "Department",
-			"project": "Project",
-			"workorder": "Work Order"
-		},
-		"emptyState": {
-			"title": "No dimensions yet",
-			"description": "Get started by creating your first dimension. You can organize it into categories and elements."
-		},
-		"actions": {
-			"createNew": "Create new dimension",
-			"editTypes": "Edit dimension types"
-		},
-		"table": {
-			"name": "NAME",
-			"nameTooltip": "This field is used to identify the dimension.",
-			"type": "TYPE",
-			"typeTooltip": "Select a dimension type from the list.",
-			"budget": "BUDGET",
-			"budgetTooltip": "Set a budget for the dimension.",
-			"action": "ACTION"
-		},
-		"validation": {
-			"nameRequired": "Please fill in name",
-			"typeRequired": "Please select type",
-			"budgetRequired": "Please fill in budget",
-			"dimensionTypeRequired": "Please select a dimension type"
-		},
-		"messages": {
-			"created": "Dimension created",
-			"createError": "Could not create dimension. Please try again.",
-			"updated": "Dimension updated",
-			"updateError": "An error occurred while updating dimension",
-			"deleted": "The dimension was deleted",
-			"deleteError": "Could not delete the dimension. Please try again.",
-			"notFound": "Could not find the dimension to update"
-		}
-	},
-	"DimensionsDeleteModal": {
-		"confirmMessage": "Are you sure you want to delete \"{name}\"?",
-		"warningMessage": "This will also delete all underlying elements.",
-		"cancel": "No, cancel",
-		"confirm": "Yes, I'm sure"
-	},
-	"DimensionsNewRow": {
-		"namePlaceholder": "Enter name",
-		"typePlaceholder": "Set type",
-		"currency": "kr",
-		"save": "Save"
-	},
-	"DimensionsDimensionRow": {
-		"expand": "Expand",
-		"collapse": "Collapse",
-		"currency": "kr",
-		"cancel": "Cancel",
-		"save": "Save",
-		"addSubcategory": "Add subcategory",
-		"editDimension": "Edit dimension",
-		"deleteDimension": "Delete dimension"
-	},
-	"DimensionSetup": {
-		"title": "Setup",
-		"description": "You have three dimensions. Give each one a name, for example Department or Project. The name is what users see at checkout. Each dimension belongs to one in the level above, for example a project under a department.",
-		"structure": "Structure",
-		"inUse": "{count} of 3 dimensions in use",
-		"slot": "Dimension {slot}",
-		"top": "top",
-		"under": "under {parent}",
-		"placeholder": "Not in use",
-		"labelHint": "Name at checkout",
-		"emptyHint": "Leave the field empty to not use the dimension.",
-		"showList": "Show list",
-		"save": "Save",
-		"saving": "Saving …",
-		"saveSuccess": "Names saved",
-		"saveError": "Could not save the names",
-		"loadError": "Could not load the dimensions"
-	},
-	"DimensionsTypeModal": {
-		"title": "Set dimension types",
-		"dimension": "Dimension",
-		"active": "Active",
-		"type": "Type",
-		"typePlaceholder": "Enter type",
-		"example": "Example: Project, department, work order, etc.",
-		"checkoutInfo": "Dimension appears at checkout\nand is required to be filled out by all employees",
-		"successMessage": "Dimension types updated",
-		"errorMessage": "Could not update dimension types",
-		"saveButton": "Save dimension types"
-	},
-	"DimensionsProjectPicker": {
-		"searchPlaceholder": " Search project...",
-		"noProjectsFound": "No projects found."
-	},
-	"OrdreDetaljer": {
-		"contactPerson": "Contact Person",
-		"address": "Address",
-		"delivery": "Delivery",
-		"estimatedDeliveryTime": "Estimated delivery time",
-		"payment": "Payment",
-		"yourItems": "Your Items",
-		"orderSummary": "Order Summary",
-		"originalPrice": "Original price (excl. VAT)",
-		"discount": "Discount",
-		"subtotal": "Sum after discount (excl. VAT)",
-		"vat": "VAT ({rate}%)",
-		"currency": "kr"
-	},
-	"OrdreHistorikk": {
-		"title": "Order History",
-		"subtitle": "All company orders (e-commerce, service center, supply solutions, via email, etc.)",
-		"searchPlaceholder": "Search by order ID or customer name",
-		"search": "Search",
-		"status": "Status",
-		"all": "All",
-		"received": "Received",
-		"confirmed": "Confirmed",
-		"picked": "Picked",
-		"inTransit": "In Transit",
-		"delivered": "Delivered",
-		"cancelled": "Cancelled",
-		"orderNumber": "Order Number",
-		"orderRef": "Order Reference",
-		"orderDate": "Order Date",
-		"price": "Price",
-		"units": "Items",
-		"quantity": "Quantity",
-		"actions": "Actions"
-	},
-	"ProductDetailsModal": {
-		"title": "Product Details",
-		"description": "Description",
-		"productDetails": "Product Details",
-		"insert": "Insert",
-		"inner": "Inner",
-		"marking": "Marking",
-		"temperature": "Temperature °c:",
-		"outer": "Outer",
-		"closeWindow": "Close Window"
-	},
-	"Rekvisisjoner": {
-		"title": "Requisitions",
-		"subtitle": "Manage and approve incoming requisitions from employees and external systems.",
-		"searchPlaceholder": "Search by order ID or customer name",
-		"search": "Search",
-		"status": "Status",
-		"orderId": "Order ID",
-		"orderer": "Orderer",
-		"created": "Created",
-		"price": "Price",
-		"approve": "Approve",
-		"reject": "Reject",
-		"restore": "Restore",
-		"units": "Units",
-		"quantity": "Quantity",
-		"itemsAddedToCart": "{count} items added to cart",
-		"showLess": "Show less",
-		"showAll": "Show all",
-		"goToCart": "Go to cart",
-		"placer": {
-			"shipTo": "Ship to: {name} – {address}"
-		}
-	},
-	"ProfilePage": {
-		"loadingProfile": "Loading profile...",
-		"tabs": {
-			"myOrders": "My Orders",
-			"requisitions": "Requisitions",
-			"orderHistory": "Order History",
-			"dimensions": "Dimensions",
-			"dimensionsSetup": "Dimension setup",
-			"usage": "Usage",
-			"users": "Users",
-			"catalog": "Catalog",
-			"settings": "Settings",
-			"overview": "Overview",
-			"hosesEquipment": "Hoses/Equipment",
-			"inspections": "Inspections",
-			"hoseReplacement": "Hose Replacement",
-			"riskClass": "Risk Class",
-			"requests": "Requests",
-			"recentActivities": "Recent Activities"
-		},
-		"unsavedChanges": {
-			"title": "Unsaved changes",
-			"descriptionLine1": "You have unsaved changes.",
-			"descriptionLine2": "Do you want to discard these changes?",
-			"cancel": "No, go back",
-			"discard": "Discard changes"
-		},
-		"sidebar": {
-			"orders": "Orders",
-			"myOrders": "My Orders",
-			"requisitions": "Requisitions",
-			"orderHistory": "Order History",
-			"dimensions": "Dimensions",
-			"dimensionsManage": "Manage",
-			"dimensionsSetup": "Setup",
-			"usage": "Usage",
-			"users": "Users",
-			"catalog": "Catalog",
-			"settings": "Settings",
-			"logout": "Log out",
-			"overview": "Overview",
-			"hosesEquipment": "Hoses/Equipment",
-			"inspections": "Inspections",
-			"hoseReplacement": "Hose Replacement",
-			"riskClass": "Risk Class",
-			"requests": "Requests",
-			"recentActivities": "Recent Activities",
-			"support": "Support",
-			"help": "Help"
-		}
-	},
-	"ViewUserModal": {
-		"contactInfo": "Contact Information",
-		"firstName": "First Name",
-		"lastName": "Last Name",
-		"email": "Email",
-		"title": "Title",
-		"phone": "Phone Number",
-		"access": "Access",
-		"customerAccess": "Customer Access",
-		"catalog": "Customer Catalog",
-		"standardWarehouse": "Standard TESS Warehouse",
-		"tessCompany": "TESS Company",
-		"userRightsAndStatus": "User Rights and Status",
-		"role": "Role",
-		"roleDescriptions": {
-			"administrator": "Create new users with custom settings, approve requisitions, set budgets for employees, create dimensions",
-			"superbruker": "Create new users with custom settings, approve requisitions, set budgets for employees, create dimensions",
-			"ansatt": "Can only shop on behalf of themselves"
-		},
-		"edit": "Edit",
-		"delete": "Delete User",
-		"contacts": "Contacts",
-		"taggedBy": "Tagged by",
-		"noContacts": "No contacts",
-		"removeContact": "Remove contact",
-		"contactRemoved": "Contact removed",
-		"contactRemoveError": "Could not remove contact"
-	},
-	"BulkEditConfirmationModal": {
-		"title": "Change Settings",
-		"selectedUsers": "Selected Users ({count})",
-		"changesWillApply": "Changes will apply to:",
-		"successUpdatingUsers": "Users updated",
-		"errorUpdatingUsers": "Could not update users",
-		"warning": {
-			"title": "Select only the fields you want to change",
-			"subtitle": "You can add more options for the users. Fields you don't select will not be changed.",
-			"howItWorks": "How the update works:",
-			"point1": "New options are added – previous access is retained.",
-			"point2": "To remove access, it must be done for each user."
-		},
-		"access": "Access",
-		"customerAccess": "Customer Access",
-		"customerAccessPlaceholder": "{count} customers selected",
-		"customerAccessSearchPlaceholder": "Search for customer...",
-		"catalog": "Customer Catalog",
-		"catalogPlaceholder": "{count} catalogs selected",
-		"catalogSearchPlaceholder": "Search for catalog...",
-		"standardWarehouse": "Standard TESS Warehouse",
-		"warehousePlaceholder": "{count} warehouses selected",
-		"warehouseSearchPlaceholder": "Search for warehouse...",
-		"tessCompany": "TESS Company",
-		"companyPlaceholder": "{count} companies selected",
-		"companySearchPlaceholder": "Search for company...",
-		"role": "User role",
-		"rolePlaceholder": "Select role",
-		"roles": {
-			"customer": "Customer",
-			"employee": "Employee",
-			"superuser": "Superuser"
-		},
-		"updateUsers": "Update {count} users",
-		"close": "Close"
-	},
-	"ConfirmChangesModal": {
-		"title": "Confirm Changes",
-		"description": "You are about to update {count} users. All filled fields will be changed for these users.",
-		"cancel": "Cancel",
-		"confirm": "Confirm Changes"
-	},
-	"RejectOrderChangeModal": {
-		"title": "Reject order changes",
-		"message": "Are you sure you want to reject the supplier's changes? You must contact the supplier to resolve the deviation.",
-		"cancel": "No, cancel",
-		"confirm": "Yes, reject"
-	},
-	"ApproveOrderChangeModal": {
-		"title": "Approve order changes",
-		"message": "Do you want to approve order #{orderId}? This will update the order with the confirmed values.",
-		"cancel": "No, cancel",
-		"confirm": "Yes, approve"
-	},
-	"InnstillingerTab": {
-		"loadingProfile": "Loading profile...",
-		"loadingAccess": "Loading access...",
-		"saveChanges": "Save changes",
-		"userRights": "User Rights",
-		"yourRole": "Your role:",
-		"roleLabel": {
-			"admin": "Admin",
-			"superuser": "Superuser",
-			"employee": "Employee",
-			"customer": "Customer"
-		},
-		"roleDescription": {
-			"admin": "You have all administrator rights. You can create users and change settings.",
-			"superuser": "You can create users with custom settings, approve requisitions, set budgets for employees, and create dimensions.",
-			"employee": "You can only shop on behalf of yourself.",
-			"customer": "You can only shop on behalf of yourself."
-		},
-		"superuserBanner": {
-			"title": "Changing standard warehouse is possible",
-			"line1": "Some choices are pre-set for you, but can be changed.",
-			"line2": "Other settings are fixed by administrator and cannot be changed."
-		},
-		"employeeBanner": {
-			"title": "Your accesses are fixed",
-			"line": "Your settings are set by the user who added you."
-		},
-		"customerAccessLabel": "Customer access:",
-		"tessCompanyLabel": "TESS company:",
-		"catalogLabel": "Customer catalog:"
-	},
-	"ThmTerms": {
-		"titles": {
-			"workOrderHoses": {
-				"label": "Hoses in Survey Workorder:"
-			}
-		},
-		"posId": {
-			"label": "POS ID"
-		},
-		"s2": {
-			"label": "S2"
-		},
-		"status": {
-			"label": "Status"
-		},
-		"uploaded": {
-			"label": "Uploaded"
-		},
-		"synced": {
-			"label": "Synced"
-		},
-		"bildestatus": {
-			"label": "Bildestatus"
-		},
-		"hoseStd": {
-			"label": "Hose Std"
-		},
-		"hoseDim": {
-			"label": "Hose Dim"
-		},
-		"itemDescription": {
-			"label": "Item description"
-		},
-		"s1Code": {
-			"label": "S1 Code"
-		},
-		"s1Name": {
-			"label": "S1 Name"
-		},
-		"s2Code": {
-			"label": "S2 Code"
-		},
-		"s2Name": {
-			"label": "S2 Name"
-		},
-		"equipmentSubunit": {
-			"label": "Equipment subunit"
-		},
-		"customerEq": {
-			"label": "Customer eq"
-		},
-		"customerNumber": {
-			"label": "Customer no.",
-			"help": "The customer number at TESS."
-		},
-		"numberOfHoses": {
-			"label": "No of hoses"
-		},
-		"genericHoseTypeName": {
-			"label": "Generic hose type"
-		},
-		"generalCommentPtc": {
-			"label": "General comment"
-		},
-		"originalHoseComment": {
-			"label": "Original hose comment"
-		},
-		"outerCover": {
-			"label": "Outer cover"
-		},
-		"gs1": {
-			"label": "GS1"
-		},
-		"hoselengthMm": {
-			"label": "Hose length (mm)",
-			"help": "Length of the hose in millimetres."
-		},
-		"wpBar": {
-			"label": "WP (bar)",
-			"help": "Maximum working pressure of the hose, in bar."
-		},
-		"hoseDimensionName": {
-			"label": "Hose dimension"
-		},
-		"hoseOtherInfo": {
-			"label": "Hose other info"
-		},
-		"pinPricked": {
-			"label": "Pin pricked"
-		},
-		"hoseMediumTemperature": {
-			"label": "Hose medium temp"
-		},
-		"hoseFunction": {
-			"label": "Hose function"
-		},
-		"registrationComment": {
-			"label": "Registration comment"
-		},
-		"drawingNumber": {
-			"label": "Drawing no."
-		},
-		"posNumber": {
-			"label": "Pos no."
-		},
-		"artNumber": {
-			"label": "Art no."
-		},
-		"customerArtNumber": {
-			"label": "Customer art no."
-		},
-		"criticalityName": {
-			"label": "Criticality"
-		},
-		"pollutionExposure": {
-			"label": "Pollution exposure"
-		},
-		"uxExposure": {
-			"label": "UX exposure"
-		},
-		"inspectedDate": {
-			"label": "Inspected date",
-			"help": "Date the hose was last inspected."
-		},
-		"inspector": {
-			"label": "Inspector",
-			"help": "Person who inspected the hose."
-		},
-		"hoseCondition": {
-			"label": "Hose condition"
-		},
-		"approved": {
-			"label": "Approved"
-		},
-		"replacementComplexity": {
-			"label": "Replacement complexity"
-		},
-		"typeFittingEnd1": {
-			"label": "Type fitting end 1"
-		},
-		"genericDimensionEnd1": {
-			"label": "Generic dim end 1"
-		},
-		"genderEnd1": {
-			"label": "Gender end 1"
-		},
-		"angleEnd1": {
-			"label": "Angle end 1"
-		},
-		"materialQualityEnd1": {
-			"label": "Material end 1"
-		},
-		"typeSubCategoryEnd1": {
-			"label": "Sub category end 1"
-		},
-		"typeFittingEnd2": {
-			"label": "Type fitting end 2"
-		},
-		"genericDimensionEnd2": {
-			"label": "Generic dim end 2"
-		},
-		"genderEnd2": {
-			"label": "Gender end 2"
-		},
-		"angleEnd2": {
-			"label": "Angle end 2"
-		},
-		"materialQualityEnd2": {
-			"label": "Material end 2"
-		},
-		"typeSubCategoryEnd2": {
-			"label": "Sub category end 2"
-		},
-		"ptcWorkOrderNumber": {
-			"label": "PTC work order no."
-		},
-		"statusId": {
-			"label": "Status ID"
-		},
-		"workOrderNumber": {
-			"label": "Work Order"
-		},
-		"listView": {
-			"label": "Hose list in WO"
-		},
-		"dashboard": {
-			"label": "Dashboard"
-		},
-		"description": {
-			"label": "Description"
-		},
-		"customerName": {
-			"label": "Customer"
-		},
-		"s1PlantVesselUnit": {
-			"label": "S1 Plant, Vessel, Unit",
-			"help": "The plant, vessel or unit the work order applies to (S1 level)."
-		},
-		"dateCreated": {
-			"label": "Date created"
-		},
-		"numberOfIds": {
-			"label": "No of IDs",
-			"help": "Number of hose IDs registered on the work order."
-		},
-		"createdBy": {
-			"label": "Created by"
-		},
-		"assignedTo": {
-			"label": "Assigned to"
-		}
-	},
-	"Kundekatalog": {
-		"addCartToCatalogue": "Add all items in the cart to a customer catalogue",
-		"addFailed": "Could not add to the customer catalogue.",
-		"addItem": "Add to customer catalogue",
-		"added": "Added to the customer catalogue.",
-		"adjust": "Adjust the customer catalogue",
-		"adminLabel": "Administrator:",
-		"adminSearchLabel": "Search for the customer catalogue you want to manage",
-		"adminSubtitle": "Select a customer catalogue and manage it here.",
-		"adminTitle": "Manage customer catalogues",
-		"chooseCategories": "Choose which categories the customer catalogue should include.",
-		"clearSearch": "Clear search",
-		"copyBody": "Start from an existing customer catalogue and adjust it.",
-		"copyCategories": "Choose which categories to copy from the customer catalogue.",
-		"copyFromLabel": "Choose the customer catalogue to copy",
-		"createButton": "Create customer catalogue",
-		"createFailed": "Could not create the customer catalogue. Try again or contact an administrator.",
-		"createNew": "Create new customer catalogue",
-		"createSubtitle": "Make a customer catalogue with the items the customer needs.",
-		"createTitle": "Create new customer catalogue",
-		"created": "Customer catalogue created.",
-		"createdFromExcel": "Customer catalogue created from the Excel template.",
-		"creating": "Creating …",
-		"customersLinked": "{count} customers linked to this customer catalogue",
-		"customizeSourceTitle": "Adjust the source catalogue",
-		"customizeTess": "Adjust the selection from the TESS catalogue",
-		"customizeTessTitle": "Adjust the TESS catalogue",
-		"delete": "Delete customer catalogue",
-		"deleteConfirmTitle": "Delete the customer catalogue?",
-		"deleteFailed": "Could not delete the customer catalogue.",
-		"deleteForbidden": "You do not have access to delete this customer catalogue.",
-		"deleteInUse": "The customer catalogue is the default for {users} user(s) and cannot be deleted.",
-		"deleted": "Customer catalogue “{name}” deleted.",
-		"deleting": "Deleting …",
-		"drawerTitle": "Create and adjust customer catalogue",
-		"editName": "Edit name",
-		"excelIntro": "Use the Excel template to create or update a customer catalogue. Download the template, fill it in in Excel and upload it here.",
-		"excelNewBody": "Download the template, fill it in in Excel and upload it to create a new customer catalogue.",
-		"exportBody": "Download the customer catalogue as an Excel file with products and categories.",
-		"exportTitle": "Export the customer catalogue",
-		"groupStructure": "Group structure:",
-		"listTitle": "Customer catalogues ({count})",
-		"loadFailed": "Could not load the customer catalogue.",
-		"loading": "Loading …",
-		"menu": "Customer catalogues",
-		"nameAria": "Customer catalogue name",
-		"nameLabel": "Customer catalogue:",
-		"namePlaceholder": "Name the customer catalogue …",
-		"newBody": "The customer catalogue is created with the categories and subcategories from the TESS catalogue.",
-		"nextStepBody": "You can now add items to the customer catalogue from Tessix.no. To change categories or structure, go to “Manage customer catalogues” in the menu.",
-		"noSource": "None (new customer catalogue)",
-		"noneFound": "No customer catalogues found.",
-		"nothingToAdd": "No items to add.",
-		"optionCopy": "Copy a customer catalogue you have access to",
-		"optionExcel": "Create customer catalogue from Excel template",
-		"optionNew": "Create new customer catalogue",
-		"optionOwn": "Create customer catalogue with your own groups",
-		"ownGroupsBody": "The customer catalogue is created without groups. You create and arrange them yourself. Best for small catalogues.",
-		"selectFirst": "Choose a customer catalogue first.",
-		"selectFromList": "Select a customer catalogue in the list to manage it.",
-		"selectLabel": "Choose customer catalogue",
-		"selectPlaceholder": "Choose customer catalogue …",
-		"updated": "The customer catalogue is updated",
-		"upload": "Upload customer catalogue",
-		"uploaded": "Uploaded:",
-		"uploading": "Uploading …"
-	},
-	"HmOverview": {
-		"title": "My overview",
-		"export": "Export",
-		"exportTooltip": "Download as Excel (.xlsx)",
-		"exportFailed": "Could not create the Excel file",
-		"cardTitle": "System (S1 + S2)",
-		"counts": "{s1} S1 · {h} hoses",
-		"countsFiltered": "{s1} S1 · {h} of {hAll} hoses",
-		"searchPlaceholder": "Search S1 or S2",
-		"onlyDeviations": "Only show deviations",
-		"expandAll": "Expand all",
-		"collapseAll": "Collapse all",
-		"customize": "Customise columns",
-		"customizeTitle": "Customise columns",
-		"colsShown": "{n} of 12 columns shown",
-		"alwaysShownCols": "System, Status, Hoses",
-		"alwaysShown": "Always shown",
-		"selectAll": "Select all",
-		"xOfY": "{x} of {y}",
-		"ptHint": "For customers that pressure test hoses instead of, or in addition to, inspections.",
-		"savedHint": "Your choice is saved for next time.",
-		"reset": "Reset to default",
-		"done": "Done",
-		"activeFilters": "Active filters:",
-		"chipDeviations": "Only deviations",
-		"chipSearch": "Search: “{q}”",
-		"clearAll": "Clear all filters",
-		"noMatch": "No systems match “{q}”",
-		"clearSearch": "Clear search",
-		"total": "Total",
-		"totalLabel": "Total · {n} S1",
-		"nS2": "{n} S2",
-		"expandRow": "Expand {name}",
-		"collapseRow": "Collapse {name}",
-		"openCount": "Open {n} – {what}",
-		"status": {
-			"action": "Action required",
-			"follow": "Follow up",
-			"ok": "OK"
-		},
-		"group": {
-			"insp": "Inspections",
-			"repl": "Hose replacements",
-			"pt": "Pressure test"
-		},
-		"col": {
-			"hoses": "Hoses",
-			"failed": "Failed",
-			"remarks": "Remarks",
-			"inspOverdue": "Inspection overdue",
-			"inspUpcoming": "Inspection upcoming",
-			"replOverdue": "Replacement overdue",
-			"replUpcoming": "Replacement upcoming",
-			"ptOverdue": "Pressure test overdue",
-			"pt3": "Pressure test next 3 months",
-			"pt6": "Pressure test next 6 months",
-			"level": "Level",
-			"system": "System",
-			"status": "Status"
-		},
-		"colShort": {
-			"failed": "Failed",
-			"remarks": "Remarks",
-			"inspOverdue": "Overdue",
-			"inspUpcoming": "Upcoming",
-			"replOverdue": "Overdue",
-			"replUpcoming": "Upcoming",
-			"ptOverdue": "Overdue",
-			"pt3": "Next 3 months",
-			"pt6": "Next 6 months"
-		}
-	}
+  "Index": {
+    "title": "Home"
+  },
+  "NotFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist."
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "locale": "{locale, select, en {English} no {Norwegian} other {Unknown}}"
+  },
+  "Home": {
+    "title": "Home Page No",
+    "myProfile": "My Profile",
+    "bannerTitle": "Velkommen til TESS!",
+    "browseOurTopCategories": "Product categories",
+    "ourCategories": "Our categories",
+    "seeCategories": "See Categories",
+    "learnMore": "Learn More",
+    "welcome": {
+      "title": "Welcome to TESSIX – digital platform from TESS",
+      "intro": "You must be logged in to see prices, stock status and shop.",
+      "developing": "We develop TESSIX all the time.",
+      "haveSuggestion": "Do you have suggestions that make your workday easier?",
+      "giveFeedback": "Give feedback",
+      "haveUser": "Do you already have a user?",
+      "logIn": "Log in",
+      "missingAccess": "Missing access?",
+      "createAccount": "Create new user account",
+      "needHelp": "Need help?",
+      "see": "See",
+      "faq": "frequently asked questions",
+      "orContactUs": "or contact us at"
+    }
+  },
+  "Onboarding": {
+    "title": "Welcome!",
+    "intro": "To get your contract prices, we need to know who you are trading with.",
+    "companySectionTitle": "Which company do you belong to?",
+    "companyLabel": "Company",
+    "companyPlaceholder": "Write your company",
+    "departmentLabel": "Your department (not mandatory)",
+    "departmentPlaceholder": "Write your department",
+    "orgSearchTitle": "Company search",
+    "notMandatory": "not mandatory",
+    "orgSearchHelper": "Org. no. helps us connect your account faster",
+    "orgNumberLabel": "Organization number",
+    "orgNumberPlaceholder": "Write organization number",
+    "orgNumberHint": "6–20 characters - fetches name and address automatically",
+    "orgNumberError": "Organization number must be between 6 and 20 characters",
+    "orgSearchError": "Could not find company with this organization number",
+    "search": "Search",
+    "postalCodeTitle": "Help us find your TESS service center by entering postal code.",
+    "postalCodeLabel": "Postal code",
+    "postalCodePlaceholder": "Enter postal code",
+    "tessContactsTitle": "Tag TESS contacts",
+    "tessContactsHelper": "Add TESS employees who should be notified once you finish registration.",
+    "tessContactsLabel": "TESS contacts",
+    "tessContactsSearchPlaceholder": "Search by name or email...",
+    "tessContactsEmpty": "No results",
+    "helpText": "Unsure? Get help on",
+    "helpTextOr": "or send e-mail to",
+    "submit": "Send",
+    "submitting": "Sending...",
+    "submitted": "Sent",
+    "submitSuccess": "Information sent!",
+    "submitSuccessMessage": "Your information has been sent to support. We will contact you soon.",
+    "submitError": "Could not submit information",
+    "submitErrorTitle": "Submission error"
+  },
+  "UserStateBanner": {
+    "connecting": {
+      "greeting": "Hello, {name}!",
+      "message": "We are now connecting your account to the company agreement. This gives you the correct prices automatically. You don't need to do anything. We will notify you here when everything is ready. Browse our product range while you wait."
+    },
+    "connected": {
+      "title": "Account is updated",
+      "message": "Your account is now linked to your company agreement. You have access to your prices and can order goods."
+    },
+    "onboarding": {
+      "title": "Welcome to TESSIX online store",
+      "message": "Your account has been created and is ready to use. You can start shopping right away."
+    }
+  },
+  "Products": {
+    "noProducts": "Ingen produkter funnet"
+  },
+  "Category": {
+    "noResults": "Ingen resultater funnet",
+    "subcategories": "subcategories",
+    "viewAll": "See all categories"
+  },
+  "Product": {
+    "notFound": "TESS - Teknisk Faghandel | Netthandel",
+    "backToPrevious": "Back",
+    "seeAllVariants": "See all variants",
+    "seeProductVariants": "See product variants",
+    "copied": "Copied!",
+    "productDescription": "Product Description",
+    "selectSize": "Select size",
+    "selectedSize": "Size: {size}",
+    "adding": "Adding to cart...",
+    "addToCart": "Add to cart",
+    "addToWishlist": "Add to wishlist",
+    "relatedProducts": "Related Products",
+    "viewAll": "View all",
+    "specifications": "Specifications",
+    "technicalInfo": "Technical Information",
+    "application": "Application",
+    "users": "Users",
+    "remarks": "Remarks",
+    "description": "Description",
+    "readMore": "Read more",
+    "readLess": "Read less",
+    "details": "Details",
+    "noVariants": "No variants found",
+    "addedToCart": "Added to cart",
+    "errorAddingToCart": "Error adding to cart",
+    "selectWarehouse": "Select warehouse",
+    "selectWarehouseFirst": "Please select a warehouse first",
+    "noBalanceForWarehouse": "No balance available for this warehouse",
+    "noWarehouses": "No warehouses",
+    "noWarehousesAvailable": "No warehouses available",
+    "showingFirst": "Showing first",
+    "warehouses": "Warehouses",
+    "noDescriptionAvailable": "No description is available for this product.",
+    "variantTitle": "Select product variant",
+    "loadingVariant": "Loading variant...",
+    "unknownAttribute": "Unknown",
+    "itemNumber": "Item number",
+    "inStockDelivery": "In stock – delivered within 2–3 days",
+    "loadingPrice": "Loading price...",
+    "excludingVat": "excl. VAT",
+    "stockInfo": "Items not in stock can still be ordered – 3 extra days delivery time.",
+    "documentsTitle": "Documentation",
+    "noDocumentsAvailable": "No documents are available for this product.",
+    "noRelatedProducts": "No related products are available for this product.",
+    "allVariants": "All variants",
+    "technicalData": "Technical data",
+    "noSpecifications": "No technical specifications available.",
+    "addAttribute": "Add attribute",
+    "image": "Image",
+    "unit": "Unit",
+    "price": "Price",
+    "quantity": "Quantity",
+    "warehouse": "Warehouse",
+    "cart": "Cart",
+    "selected": "Selected",
+    "select": "Select",
+    "uniqueSellingPoints": "Attributes",
+    "clickToExpand": "Click to expand column",
+    "clickToExpandHint": "Tip: Click a column header to see the full content."
+  },
+  "BreadCrumbs": {
+    "home": "Home",
+    "category": "Category",
+    "product": "Product",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "profile": "Profile",
+    "ehandel": "E-commerce",
+    "hoseManagement": "Hose Management",
+    "faq": "FAQ",
+    "hosesAndPipes": "Hoses & pipes",
+    "hoseConfigurator": "Hose configurator",
+    "searchResult": "Search result"
+  },
+  "HoseConfigurator": {
+    "steps": {
+      "usage": "Application area",
+      "connections": "Connections and lengths",
+      "summary": "Summary"
+    },
+    "step1": {
+      "formTitle": "Select usage data:",
+      "medium": "Medium",
+      "workingPressure": "Working pressure (bar)",
+      "temperature": "Temperature (°C)",
+      "temperatureFrom": "From",
+      "temperatureTo": "To",
+      "hoseSize": "Hose size",
+      "moreRequirements": "More requirements",
+      "selectPlaceholder": "Select ...",
+      "noSelection": "No selection",
+      "loadingSizes": "Loading sizes...",
+      "loadingMediums": "Loading mediums...",
+      "rangeHint": "Valid range: {min} – {max}",
+      "findHose": "Find hose",
+      "searching": "Searching..."
+    },
+    "results": {
+      "recommendedTitle": "TESS recommends the following product",
+      "othersTitle": "Other products that meet your requirements",
+      "goToProduct": "Go to product",
+      "idleHint": "Enter usage data and click “Find hose” to see recommended products.",
+      "loading": "Fetching matching hoses...",
+      "noResults": "No hoses match the selected criteria.",
+      "error": "Could not fetch hoses. Please try again.",
+      "matches": {
+        "medium": "Fits selected medium",
+        "pressure": "Withstands selected working pressure",
+        "temperature": "Withstands selected temperature"
+      },
+      "products": {
+        "57435": {
+          "name": "HYDRAULIKKSLANGE 57435, 2 LAG",
+          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
+        },
+        "533": {
+          "name": "HYDRAULIKKSLANGE 533, 2 LAG",
+          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
+        },
+        "547": {
+          "name": "HYDRAULIKKSLANGE 547, 4 LAG",
+          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 4 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 C; exceeds EN 857 4SP."
+        },
+        "549": {
+          "name": "HYDRAULIKKSLANGE 549, 4 LAG",
+          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 4 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 C; exceeds EN 857 4SP."
+        },
+        "57434": {
+          "name": "HYDRAULIKKSLANGE 57434, 1 LAG",
+          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 1 layer steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 A; exceeds EN 857 1SC."
+        }
+      }
+    },
+    "options": {
+      "medium": {
+        "hydraulicOil": "Hydraulic oil",
+        "water": "Water",
+        "air": "Air"
+      },
+      "more": {
+        "antistatic": "Antistatic",
+        "fireSafe": "Fire safe",
+        "foodGrade": "Food grade"
+      }
+    },
+    "step2": {
+      "yourHose": "Your hose",
+      "expandImage": "Expand image",
+      "itemNumber": "Item number",
+      "itemName": "Item name",
+      "documentation": "Documentation ({count})",
+      "stockStatus": "Stock status",
+      "noStock": "No stock",
+      "loadError": "Could not load product details. Please try again.",
+      "desiredLength": "Desired length MTR",
+      "fullLengths": "Number of full lengths",
+      "unit": "PCS",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "coilNote": "Sold in coils of up to {max} MTR",
+      "lengthInfoTitle": "Hose length",
+      "lengthInfoText": "Hose length is measured from sealing surface to sealing surface.",
+      "technicalSpecs": "Technical specifications",
+      "specifyEnds": "Specify end 1 and 2",
+      "end1": "End 1",
+      "end2": "End 2",
+      "endsEqual": "End 1 is the same as end 2",
+      "selectEnd": "Select end",
+      "selectOption": "Select",
+      "loadingOptions": "Loading options…",
+      "noRotationAngles": "No angles available.",
+      "angleHelp": "How do I choose the correct angle?",
+      "angleDrawer": {
+        "title": "How do I choose the correct angle?",
+        "expand": "Expand",
+        "close": "Close",
+        "rotationTitle": "Coupling rotation",
+        "exampleTitle": "Example",
+        "exampleText": "End 1 is furthest from the observer. End 2 is rotated clockwise.",
+        "cancel": "Cancel"
+      },
+      "selectOptions": "Select options",
+      "fields": {
+        "fittingType": "Fitting type",
+        "connection": "Connection",
+        "size": "Size",
+        "design": "Design",
+        "material": "Material"
+      },
+      "fittingOptions": {
+        "jic": "JIC",
+        "bsp": "BSP",
+        "orfs": "ORFS"
+      },
+      "connectionOptions": {
+        "female": "Female",
+        "male": "Male"
+      },
+      "designOptions": {
+        "straight": "Straight",
+        "angle45": "45°",
+        "angle90": "90°"
+      },
+      "materialOptions": {
+        "carbonSteel": "Carbon steel",
+        "stainless": "Stainless steel"
+      },
+      "options": {
+        "testCleaning": "Test and cleaning",
+        "innerCleaning": "Internal cleaning",
+        "flushing": "Flushing",
+        "testCertificate": "Test certificate",
+        "protection": "Protection",
+        "spiralProtection": "Spiral protection",
+        "protectionSleeve": "Protection sleeve",
+        "heatFireProtection": "Heat/fire protection",
+        "marking": "Marking",
+        "tessIdStandard": "TESS-ID/THM (standard)",
+        "rfid": "RFID",
+        "hoseTag": "Hose tag"
+      },
+      "pressureTestTitle": "Pressure test",
+      "pressureTestText": "All hoses are pressure tested after assembly and before shipping.",
+      "back": "Back",
+      "toSummary": "To summary",
+      "loadingSummary": "Loading assembly..."
+    },
+    "step3": {
+      "titleSuffix": "Check the specifications before adding the configured hose to the shopping cart.",
+      "specifications": "Specifications",
+      "edit": "Edit",
+      "productBrand": "LU-VA®",
+      "specs": {
+        "itemNumber": "Item number",
+        "itemName": "Item name",
+        "medium": "Medium",
+        "mediumValue": "Hydraulic oil",
+        "size": "Size",
+        "pressure": "Working pressure",
+        "temperature": "Temperature",
+        "more": "More options"
+      },
+      "setup": {
+        "title": "Hose setup",
+        "subtitle": "3D images and drawings of the setup",
+        "quantity": "Number of full lengths: {count} PCS",
+        "fittingSummary": "JIC Female, 1/2\"",
+        "fittingMeta": "Straight 0° · Carbon steel",
+        "length": "Length: 15 MTR / 15 000 mm",
+        "lengthDynamic": "Length: {length} MTR",
+        "lengthNote": "Hose length is measured from sealing surface to sealing surface."
+      },
+      "optionsTitle": "Options",
+      "noOptions": "No options selected",
+      "options": {
+        "innerCleaning": "Internal cleaning",
+        "flushing": "Flushing",
+        "testCertificate": "Test certificate",
+        "spiralProtection": "Spiral protection",
+        "protectionSleeve": "Protection sleeve",
+        "heatFireProtection": "Heat/fire protection",
+        "rfid": "RFID",
+        "hoseTag": "Hose tag"
+      },
+      "pricing": {
+        "title": "Total price",
+        "price": "Price",
+        "discount": "Discount",
+        "sumAfterDiscount": "Sum after discount (excl. VAT)",
+        "vat": "VAT (25%)",
+        "total": "Total incl. VAT"
+      },
+      "addToCart": "Add to cart",
+      "addingToCart": "Adding…",
+      "addToCartError": "Could not add to cart",
+      "addToCartMissingData": "Missing product or warehouse information",
+      "assemblyError": "Could not load the hose assembly. Please try again.",
+      "assemblyLoading": "Loading hose assembly...",
+      "parts": {
+        "end1": "End 1",
+        "end2": "End 2",
+        "ferrule": "Ferrule",
+        "insert": "Insert"
+      },
+      "backToConfig": "Back to configuration",
+      "back": "Back"
+    }
+  },
+  "Profile": {
+    "tabs": {
+      "mine-bestillinger": "My Orders",
+      "rekvisisjoner": "Requisitions",
+      "ordre-historikk": "Order History",
+      "hose-oversikt": "Hose Overview",
+      "hose-inspections": "Hose Inspections",
+      "hose-replacement": "Hose Replacement",
+      "hose-requests": "Hose Requests",
+      "hose-risk-class": "Hose Risk Class",
+      "dimensions": "Dimensions",
+      "personal-info": "Personal Info",
+      "addresses": "Addresses",
+      "orders": "Orders",
+      "wishlist": "Wishlist",
+      "password": "Change Password",
+      "ratings": "Ratings"
+    },
+    "hoseDetail": "Hose Detail",
+    "orderDetail": "Order Details"
+  },
+  "Common": {
+    "filters": "Filters",
+    "reset": "Reset",
+    "error": {
+      "title": "Noe gikk galt!",
+      "tryAgain": "Prøv igjen",
+      "categoryLoad": "Vi kunne ikke laste kategorien innhold.",
+      "subcategoryLoad": "Vi kunne ikke laste subkategorien innhold."
+    },
+    "sort": "Sorter",
+    "search": "Search",
+    "searchProducts": "Describe what you need ...",
+    "searchAttributes": "Search for filter ...",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "attributes": "More filters (attributes)",
+    "selectAll": "Select all",
+    "itemNumber": "Item number",
+    "itemName": "Item name"
+  },
+  "Search": {
+    "categories": "Search in categories",
+    "suggestions": "Suggestions",
+    "noSuggestions": "No Suggestions found",
+    "noProductsFound": "No products found",
+    "seeMoreCategories": "See more categories",
+    "resultsTitle": "Search results",
+    "inMainWarehouse": "In stock",
+    "itemNumber": "Item number",
+    "variantCount": "{count} variants",
+    "seeAllResults": "See all <green>{count}</green> results for <green>«{query}»</green>",
+    "exactHit": {
+      "prefix": "Exact match",
+      "default": "",
+      "itemNumber": "Item number",
+      "sap": "SAP",
+      "gtin": "GTIN",
+      "skf": "SKF",
+      "supplier": "Supplier",
+      "name": "Name"
+    },
+    "noResults": {
+      "title": "No results found",
+      "description": "Sorry. We couldn’t find any products matching \"{query}\"",
+      "tipsTitle": "Tips for better search results:",
+      "tips": {
+        "checkSpelling": "Check the spelling or try alternative spellings",
+        "useFewerWords": "Use fewer or more general keywords",
+        "searchByType": "Try searching by product type or category",
+        "searchBySpec": "Try searching by technical specifications"
+      },
+      "help": {
+        "title": "Missing an item?",
+        "description": "Our experts will help you find the right products for your needs.",
+        "email": "Email: netthandel@tess.no"
+      }
+    },
+    "resultsBanner": {
+      "forQuery": "<b>Search results for</b> <g>«{query}»</g> · <b>{count}</b> products",
+      "forQueryWithFamilies": "<b>Search results for</b> <g>«{query}»</g> · <b>{count}</b> products in <b>{families}</b> product families",
+      "forCategory": "<b>{name}</b> · <b>{count}</b> products",
+      "forCategoryWithFamilies": "<b>{name}</b> · <b>{count}</b> products in <b>{families}</b> product families"
+    },
+    "productCount": "{count} products"
+  },
+  "Seo": {
+    "defaultTitle": "TESS - Teknisk Faghandel | Netthandel",
+    "defaultDescription": "Tess er din pålitelige leverandør av byggematerialer, sikkerhetsutstyr og industrielle produkter. Handle trygt og raskt på nett."
+  },
+  "CustomerSwitcher": {
+    "title": "Switch account",
+    "customer": "Customer",
+    "customerSearchPlaceholder": "Search by name or number",
+    "customerCount": "{shown} of {total} customers{company, select, undefined {} other { in {company}}}",
+    "customerNumberLabel": "Customer: {number}",
+    "company": "Company",
+    "companyPlaceholder": "Select company",
+    "pricesAutoNote": "Prices update automatically for the customer.",
+    "switched": "Switched to {name} – prices updated",
+    "switchFailed": "Could not switch account"
+  },
+  "CustomerWebPromo": {
+    "switcher": {
+      "news": "News",
+      "future": "Future Customer Web"
+    },
+    "customerWeb": {
+      "title": "The future customer web for THM – shaping the solution together",
+      "description": "We are now building the next-generation customer web for TESS Hose Management (THM). This is more than just an update – we are developing a modern platform that combines e-commerce with advanced decision support, giving you full insight and control over hoses and equipment.",
+      "feedbackPrompt": "Do you have wishes or suggestions?",
+      "feedbackSubtext": "Leave us feedback – your experience is important to us.",
+      "feedbackButton": "Give feedback"
+    },
+    "otherSection": {
+      "title": "Another section – sample text",
+      "description": "This view shows the content when the user selects the “Future Customer Web” option.",
+      "cta": "Read more"
+    },
+    "imageAlt": "THM customer web promo",
+    "imageCaption": "Sample image. Actual solution may vary."
+  },
+  "Footer": {
+    "companyName": "TESS AS",
+    "companyDescription": "Your trusted partner in technical supplies and services since 1968.",
+    "company": "Company",
+    "support": "Support",
+    "legal": "Legal",
+    "about": "About Us",
+    "careers": "Careers",
+    "contact": "Contact",
+    "help": "Help Center",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "rights": "All rights reserved."
+  },
+  "Faq": {
+    "title": "Frequently Asked Questions (FAQ)",
+    "categories": {
+      "1": "Before login and registration",
+      "2": "Prices and agreements",
+      "3": "Products, catalogs and delivery addresses",
+      "4": "Ordering and orders",
+      "5": "Delivery, opening hours and support"
+    },
+    "questions": {
+      "accountFromBefore": "I have an account from before, why do I have to register again?",
+      "howToGetAccess": "How do I get access to shop in the online store?",
+      "howToBecomeCustomer": "How do I become a TESS customer?",
+      "wrongNameWhenRegistering": "I wrote the wrong name when I created my user account. How do I change it?",
+      "openingHours": "Opening hours?",
+      "delivery": "Deliveries from TESS?",
+      "forgotPassword": "Forgot password?",
+      "addToOrder": "Can I add an item to the order?",
+      "orderHistoryAndStatus": "Where can I see our order history and order status?",
+      "whyNoPrices": "Why don't I see prices?",
+      "agreementPricesInStore": "Do we have our agreement prices in the online store?",
+      "notFound": "I can't find the answer I'm looking for. What should I do?",
+      "whereFindCatalog": "Where do I find our product catalog / assortment?",
+      "missingProduct": "I can't find the product I want to buy. What should I do?",
+      "howToAddDeliveryAddresses": "How do I add and save delivery addresses?",
+      "contactErrors": "Who do I contact about errors or missing items in the webshop?",
+      "specificProduct": "I want to know more about a specific product. Who do I contact?"
+    },
+    "answers": {
+      "accountFromBefore": "We have launched a new and more secure online store.\nFor security reasons we cannot automatically transfer old users.\nTherefore everyone must create a new user before they can shop again.",
+      "howToGetAccess": "You must have a customer number with TESS to be able to shop.\n\nHere's how to do it:\n1. Go to tessix.no and choose @@LOGIN_LINK@@.\n2. Create a user with your email address.\n3. Fill in which company you belong to, and which TESS service center you use.\n4. Submit the form. We will connect your user to the correct customer number, prices and stock.\n\nYou will receive a welcome email when you are ready to shop.",
+      "howToBecomeCustomer": "If your company does not yet have a customer number with TESS, you can become a customer by:\n• contacting the switchboard/reception at tess@tess.no, or\n• filling out @@KUNDESKJEMA_LINK@@ on our website.",
+      "howToBecomeCustomerLinkText": "the customer form",
+      "wrongNameWhenRegistering": "You can change your name under “My settings”.\nGo to your profile, open “My settings”, update the name and save the changes.",
+      "openingHours": "The online store is open 24/7.\nMost service centers are open from 07:00 to 16:00.",
+      "delivery": "For questions about delivery, contact your local sales representative or your nearest TESS service center.\nYou can also contact our central customer center.",
+      "forgotPassword": "If you log in with an email address:\n1. Go to tessix.no and select “Log in or create user”.\n2. Enter your email address and click “Next”.\n3. If the address is registered, you will see “Forgotten your password?”.\n4. Click there and follow the instructions to receive an email with a link to set a new password.\n\nIf you log in via your company's SSO, use your company's own procedure for forgotten passwords or contact the IT department.",
+      "addToOrder": "It is not possible to add items to an order that has already been sent.\nYou must place a new order.",
+      "orderHistoryAndStatus": "When you are logged in, go to “My page”.\nYou will find “My page” by clicking on the profile icon and selecting “Go to my page”.",
+      "whyNoPrices": "If you don't see prices, or the prices seem wrong, check the following first:\n• Is the user created and approved in the online store?\n• Are you logged in?\n• Is the user linked to the correct customer number and local warehouse in your profile?\n\nIf all of this is in place and the prices still don't match, or something is unclear, contact netthandel@tess.no.",
+      "agreementPricesInStore": "Yes. When your user is linked to the correct customer number, you will see the company's agreement prices in the online store.\nThe prices displayed are already discounted according to your discount agreement.\nYou will see the discount when you add a product to the shopping cart.",
+      "notFound": "Contact your regular TESS customer contact.\nIf you don't have a customer contact, you can send an email to netthandel@tess.no.",
+      "whereFindCatalog": "If you have multiple catalogs, you can select them in the search field at the top of the page.\n• Click on the catalog selector next to the search field, and select the desired product catalog or assortment.\n\nIf you are missing catalogs that you believe you should have access to, send an email to netthandel@tess.no.\nWe will check your access and help you further.",
+      "missingProduct": "Contact your customer contact or your local TESS service center.\nThey can help you find the right product or an alternative.",
+      "howToAddDeliveryAddresses": "You select the delivery address during checkout when ordering items.\nYou can then use a saved address or enter a new one.\nThe first time, you must create and save the delivery address yourself.\nOnce the address is saved, you can select it during checkout.",
+      "contactErrors": "If you experience technical errors, login problems, or other issues, you can send an email to netthandel@tess.no.\nYou can also call TESS Online Store at 32 84 41 50.",
+      "specificProduct": "Contact your customer contact or your local TESS service center.\nThey will give you more information about the product and help you with your choice."
+    },
+    "feedback": {
+      "question": "Did you find what you were looking for?",
+      "yes": "Yes",
+      "no": "No",
+      "thanks": "Thanks for your feedback!",
+      "closing": "We hope you found what you needed. Have a great day!",
+      "helpText": "Contact us and we’ll do our best to help you. We also use your input to improve the FAQ page.",
+      "whatWereYouLookingFor": "What were you looking for?",
+      "placeholder": "Tell us what you were looking for",
+      "contactQuestion": "Would you like to be contacted regarding the answer? We will contact you via your registered email.",
+      "send": "Send message",
+      "submittedMessage": "Thank you! Your feedback has been submitted."
+    },
+    "servicesenter": "service center",
+    "kundesenter": "customer service",
+    "loginOrCreateUser": "Log in or create user"
+  },
+  "Kjopsbetingelser": {
+    "title": "Terms and Conditions for the Customer (e-commerce)",
+    "sections": {
+      "customerTerms": {
+        "title": "Customer Terms",
+        "content": "For contract customers of TESS, conditions defined in the individual agreement apply."
+      },
+      "salesTerms": {
+        "title": "Sales Terms",
+        "content": "Prices are net excl. VAT. Delivery terms are ExW TESS according to Incoterms 2010 or NL09."
+      },
+      "deliveries": {
+        "title": "Deliveries",
+        "content": "At the customer’s expense."
+      },
+      "ownership": {
+        "title": "Ownership",
+        "content": "The seller retains ownership of the sold goods until the purchase price, including interest and costs, has been paid in full (ref: The Mortgage Act, in particular §3-15). Invoicing fee: NOK 65,- + VAT."
+      },
+      "returns": {
+        "title": "Returns",
+        "content": "Returns are accepted by agreement with your local TESS representative. If you are not connected to a local TESS branch, returns must be agreed with the Customer Center at TESS headquarters. See email and phone number in the footer. Cut hoses, assembled units, discontinued or custom-made products are normally not accepted for return. Unless otherwise agreed, the buyer covers the direct costs of returning goods. Direct costs will be shipping or transport costs, and any other direct costs such as purchase of new packaging. The term does not cover any administrative costs the return may have for the business."
+      },
+      "payment": {
+        "title": "Payment with Visa or Mastercard",
+        "content": "When you pay with Visa or Mastercard, the entire purchase amount is reserved on the card when the order is registered, but only charged upon shipment of the goods. If we cannot deliver an item line, we will not charge this amount from the card."
+      },
+      "disclaimer": {
+        "title": "Disclaimer",
+        "content": "Further reservations are made for documented changes from subcontractors, changed raw material prices, possible currency fluctuations, and typographical errors. Alloy surcharges, raw material surcharges, and possible environmental fees may apply to certain product groups."
+      },
+      "form": {
+        "title": "Form",
+        "content": "You can find the withdrawal form <link>here</link>."
+      }
+    }
+  },
+  "Cart": {
+    "archived": "Cart archived",
+    "errorArchiving": "Error archiving cart",
+    "showStockStatus": "Show stock status for:",
+    "yourCart": "Your Cart",
+    "archiveCart": "Archive Cart",
+    "viewCartHistory": "View Cart History",
+    "outOfStock": "Some items are out of stock at your selected warehouse",
+    "outOfStockMessage": "Some items are out of stock at your selected warehouse, and it may take up to 3 extra days to deliver them. Change the warehouse per item before placing the order if you want faster delivery.",
+    "cartHistory": "Cart History",
+    "date": "Date",
+    "userId": "User Id",
+    "article": "Articles",
+    "total": "Total Amount",
+    "view": "View",
+    "hide": "Hide",
+    "image": "Image",
+    "productNumber": "Product Number",
+    "itemNumber": "Item Number",
+    "quantity": "Quantity",
+    "warehouse": "Warehouse",
+    "company": "Company",
+    "page": "Page",
+    "of": "of",
+    "itemRemoved": "Item removed from cart",
+    "hoseNotOrderable": "This hose cannot be ordered. Remove it from the cart to continue.",
+    "hoseNotOrderableCheckout": "One or more hoses cannot be ordered. Remove them from the cart to continue.",
+    "kit": {
+      "length": "Length: {length} mm",
+      "inStock": "In stock ({warehouse})",
+      "outOfStock": "Out of stock ({warehouse})",
+      "seeDetails": "See details",
+      "name": "Name",
+      "itemNumber": "Item number",
+      "mainComponents": "Main components ({count})",
+      "hose": "Hose",
+      "ferrule": "Ferrule",
+      "insert": "Insert",
+      "lengthLabel": "Length",
+      "changeLength": "Change hose length",
+      "unitMm": "mm",
+      "lengthChanged": "Changed: {from}mm → {to}mm",
+      "lengthChangedCurrent": "Changed: {to}mm",
+      "dismissLengthChange": "Dismiss length change",
+      "extraEquipment": "Extra equipment ({count})",
+      "services": "Additional services ({count})",
+      "end": "End {end}",
+      "endYes": "End {end}: Yes",
+      "addProtection": "Add protection",
+      "editEquipment": "Edit",
+      "removeEquipment": "Remove",
+      "serviceNames": {
+        "pressingItem": "Pressing",
+        "jetCleanItem": "Jet cleaning",
+        "pressureTestItem": "Pressure test",
+        "electricControl": "Electrical control",
+        "pinPrickItem": "Pin prick",
+        "hoseProtection": "Hose protection",
+        "spiralGuard": "Spiral guard",
+        "welding": "Welding",
+        "marking": "Marking",
+        "finalInspection": "Final inspection"
+      }
+    },
+    "review": {
+      "title": "Review and confirm",
+      "hoseOption": "Hose: {id} ({current} of {total})",
+      "newId": "1 new ID will be created from the specifications of ID: {id}",
+      "newIds": "{count} new IDs will be created from the specifications of ID: {id}",
+      "mainComponents": "Main components ({count})",
+      "hose": "Hose",
+      "ferrule": "Ferrule",
+      "insert": "Insert",
+      "seeDetails": "See details",
+      "name": "Name",
+      "itemNumber": "Item number",
+      "otherArticles": "Other articles on the hose ({count}/10)",
+      "additionSlot": "Addition {letter} end {end}",
+      "extraEquipment": "Extra equipment ({count})",
+      "protectTitle": "Protect the hose (optional)",
+      "protectBody": "Protection reduces wear at attachment points and exposed areas.",
+      "addProtection": "Add protection",
+      "copyPrevious": "Copy from previous",
+      "positionTitle": "Position and details",
+      "otherInfo": "Other info",
+      "equipmentSubunit": "Equipment subunit",
+      "subunitHint": "Physical location, if known.",
+      "saveToCart": "Save and go to cart",
+      "updateFailed": "Could not update the hose.",
+      "stepReview": "Review",
+      "stepPosition": "Position and details",
+      "next": "Next",
+      "back": "Back",
+      "positionPanel": {
+        "title": "Position and details",
+        "searchPlaceholder": "Search for S2",
+        "resultsCount": "{count, plural, =0 {No results} =1 {1 result} other {# results}}",
+        "noResults": "No results",
+        "createOption": "Create new position «{name}»",
+        "createSuccess": "«{name}» created and selected.",
+        "createFailed": "Could not create new position.",
+        "s2Helper": "Confirm where the hose belongs.",
+        "equipmentDetailLabel": "Additional equipment details",
+        "equipmentDetailHelper": "Change if something is wrong.",
+        "placementLabel": "Placement (optional)",
+        "placementHelper": "Physical placement, if known.",
+        "saveButton": "Save and go to cart"
+      }
+    }
+  },
+  "Login": {
+    "title": "Login",
+    "loginToViewCart": "Please login to view your cart"
+  },
+  "AuthDialog": {
+    "welcome": "Welcome",
+    "welcomeDescription": "Select how you want to log in.",
+    "loginOrCreateUser": "Log in or create user",
+    "forPrivateAndBusiness": "For private individuals and business customers",
+    "loginAs": "Log in as",
+    "employee": "employee",
+    "loginWithBESso": "Login with BE SSO",
+    "loginWithTenantBe": "Tenant login BE",
+    "or": "or",
+    "needHelp": "Need help logging in?",
+    "contactUs": "Contact us",
+    "copyright": "2025 TESS",
+    "honest": "Honest, reliable and professional",
+    "honestDescription": "At TESS you meet professionals both in front of and behind the desk. We give you the best accessibility in the market with over 130 local service centers."
+  },
+  "OrderSummary": {
+    "title": "Order Summary",
+    "originalPrice": "Original Price:",
+    "discounts": "Discounts",
+    "sumAfterDiscount": "Sum after discount (excl. VAT)",
+    "deliverySurcharge": "Surcharge",
+    "vat": "VAT(25%)",
+    "totalIncVat": "Total incl. VAT",
+    "continueToPayment": "Continue to delivery",
+    "exportToExcel": "Export to Excel",
+    "punchoutCart": "Punchout Cart",
+    "punchoutCartStep1": "Continue to payment",
+    "punchoutCartStep2": "Complete order",
+    "punchoutCartStep3": "Confirm",
+    "or": "or",
+    "continueShopping": "Continue shopping",
+    "termsText": "I accept",
+    "termsLink": "terms",
+    "termsEnd": "for purchase"
+  },
+  "OrderConfirmation": {
+    "title": "Thank you for your purchase!",
+    "description": "Your order will be processed within 24 hours on business days. We will send you an email when it is shipped.",
+    "trackOrder": "Track order",
+    "continueShopping": "Continue shopping",
+    "orderNumber": "Order number",
+    "date": "Date",
+    "paymentMethod": "Payment method",
+    "name": "Name",
+    "company": "Company",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "helpText": "Need help in the meantime? Contact us at"
+  },
+  "Checkout": {
+    "variantModalHeader": {
+      "viewAllDetails": "View all details →",
+      "fallbackDescription": "Pick a variant from the table below to see details and add it to your cart."
+    },
+    "placerBanner": {
+      "title": "Shipping to placer",
+      "body": "Order will ship to {name} – {address}"
+    },
+    "modals": {
+      "feedback": {
+        "title": "Purchase Feedback",
+        "description": "We would love to hear about your purchase experience. Your feedback helps us improve.",
+        "question": "How was your purchase experience?",
+        "ratings": {
+          "1": "1 - Very poor",
+          "2": "2 - Poor",
+          "3": "3 - Okay",
+          "4": "4 - Good",
+          "5": "5 - Very good"
+        },
+        "commentLabel": "Any comments? (optional)",
+        "commentPlaceholder": "Tell us what worked well or what we can improve",
+        "submit": "Send feedback"
+      },
+      "tracking": {
+        "title": "Track delivery of order #{orderNumber}",
+        "orderDate": "Order Date",
+        "email": "Email",
+        "phone": "Phone",
+        "paymentMethod": "Payment Method",
+        "deliveryAddress": "Delivery Address",
+        "totalPrice": "Total Price",
+        "currency": "NOK",
+        "status": {
+          "paymentReceived": "Payment received",
+          "orderPlaced": "Order placed",
+          "viaInvoice": "Via invoice"
+        },
+        "buttons": {
+          "orderDetails": "Order Details",
+          "cancelOrder": "Cancel Order"
+        }
+      },
+      "contact": {
+        "title": "Contact Person",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "phone": "Phone",
+        "save": "Save Contact Person",
+        "cancel": "Cancel"
+      },
+      "payment": {
+        "title": "Payment Method",
+        "invoice": "Invoice",
+        "save": "Save Payment Method",
+        "cancel": "Cancel"
+      },
+      "delivery": {
+        "title": "Choose Delivery Method",
+        "addressDelivery": "Delivery to Address",
+        "estimatedTime": "Estimated delivery time: 2 to 7 business days",
+        "save": "Save Delivery Method",
+        "cancel": "Cancel"
+      },
+      "address": {
+        "selector": {
+          "placeholder": "Select a saved address",
+          "user": "User",
+          "customer": "Customer",
+          "organization": "Organization",
+          "addAddress": "Add address"
+        },
+        "title": "Your Address",
+        "save": "Use Address",
+        "cancel": "Cancel",
+        "savedAddresses": "Saved Addresses",
+        "addressName": "Address Name",
+        "addressNameExample": "Example: Home, Work, Office",
+        "street": "Street Name",
+        "streetExample": "Example: Main Street",
+        "houseNumber": "House Number",
+        "houseNumberExample": "Example: 15",
+        "addExtra": "Add Additional Information",
+        "extraInfo": "Additional Information (optional)",
+        "extraInfoExample": "Example: c/o, floor, entrance, etc.",
+        "postalCode": "Postal Code",
+        "postalCodeExample": "Example: 0155",
+        "city": "City",
+        "cityPlaceholderAuto": "(will be filled automatically after postal code is validated)",
+        "cityPlaceholderManual": "Enter city",
+        "saveAsUserAddress": "Save as user address"
+      }
+    },
+    "steps": {
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "confirm": "Confirm"
+    },
+    "confirmation": {
+      "yourItems": "Your items",
+      "contactPerson": "Contact Person",
+      "address": "Address",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "deliveryMethod": "Delivery to Address",
+      "deliveryTime": "Estimated delivery time: 2 to 7 business days",
+      "invoice": "Invoice",
+      "cardPayment": "Card Payment",
+      "project": "Project",
+      "department": "Department",
+      "category": "Category",
+      "notSpecified": "–"
+    },
+    "errors": {
+      "selectAddress": "Please select an address",
+      "orderSubmissionFailed": "Order submission failed",
+      "dimensionsRequired": "Please fill in all required dimension fields",
+      "phoneRequired": "Phone number is missing. Please fill it in before continuing."
+    },
+    "excelExportSuccess": "Excel file exported successfully",
+    "excelArchiveCartTitle": "Archive cart after export?",
+    "excelArchiveCartDescription": "After the Excel file is generated, do you want to archive the current cart? Choose Keep cart to continue shopping with the same lines.",
+    "excelArchiveCartNo": "Keep cart",
+    "excelArchiveCartYes": "Yes, archive cart",
+    "feedback": {
+      "rating": "Rating",
+      "comment": "Comment",
+      "ratings": {
+        "1": "1 - Very poor",
+        "2": "2 - Poor",
+        "3": "3 - Fair",
+        "4": "4 - Good",
+        "5": "5 - Very good"
+      }
+    },
+    "contactPerson": {
+      "title": "Contact Person",
+      "edit": "Edit Contact Person",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "emailExample": "Example: name@example.com",
+      "phoneExample": "Example: +47 123 45 678",
+      "save": "Save Contact Person",
+      "cancel": "Cancel",
+      "fetchedFromProfile": "Fetched from profile",
+      "phoneMissing": "Phone number missing – please fill it in!"
+    },
+    "address": {
+      "title": "Your Address",
+      "edit": "Edit Address",
+      "savedAddresses": "Saved Addresses",
+      "addressName": "Address Name",
+      "addressNameExample": "Example: Home, Work, Office",
+      "street": "Street Name",
+      "streetExample": "Example: Main Street",
+      "houseNumber": "House Number",
+      "houseNumberExample": "Example: 15",
+      "addExtra": "Add Additional Information",
+      "extraInfo": "Additional Information (optional)",
+      "extraInfoExample": "Example: c/o, floor, entrance, etc.",
+      "postalCode": "Postal Code",
+      "postalCodeExample": "Example: 0155",
+      "city": "City",
+      "cityPlaceholderAuto": "(filled automatically after postal code validation)",
+      "cityPlaceholderManual": "Enter city",
+      "saveAsUserAddress": "Save as User Address",
+      "useAddress": "Use Address",
+      "cancel": "Cancel",
+      "homeAddress": "Home Address"
+    },
+    "delivery": {
+      "title": "Choose Delivery Method",
+      "warning": {
+        "title": "Some items are not in stock at your selected store",
+        "message": "Some items are not in stock at your selected store, and it may take up to 3 extra days for delivery.",
+        "closeLabel": "Close warning"
+      },
+      "options": {
+        "address": {
+          "title": "Delivery to Address",
+          "estimate": "Estimated delivery time: 2 to 7 business days"
+        }
+      }
+    },
+    "payment": {
+      "title": "Choose Payment Method",
+      "invoice": "Invoice"
+    },
+    "invoice": {
+      "title": "Additional Information for Invoice",
+      "description": "The information appears on the invoice and helps the finance department with correct accounting."
+    },
+    "dimensions": {
+      "label": "User Dimension Input:",
+      "selectLabel": "User Dimensions",
+      "selectPlaceholder": "Select",
+      "reference": "Reference",
+      "dimension1": "Reference 1",
+      "dimension2": "Reference 2",
+      "dimension3": "Reference 3",
+      "searchPlaceholder": "Type or search",
+      "searchOrSelect": "Type or select",
+      "optional": "Optional",
+      "recent": "Recently used",
+      "storedValues": "Stored values",
+      "useAsFreeText": "Use «{value}» as free text",
+      "filteredBy": "Suggestions filtered by {reference}",
+      "modes": {
+        "select": "Select",
+        "search": "Search",
+        "manual": "Manual"
+      }
+    }
+  },
+  "HosesAndEquipments": {
+    "title": "Hoses and Equipment",
+    "location": "Location",
+    "customer": "Customer",
+    "selectS1Location": "Select S1",
+    "selectCustomer": "Select customer",
+    "loadingMore": "Loading more...",
+    "removeLocation": "Remove location",
+    "columns": {
+      "id": "ID",
+      "customerId": "CUSTOMER ID",
+      "description": "DESCRIPTION",
+      "s1Location": "S1 LOCATION, VESSEL, UNIT",
+      "s2Equipment": "S2 EQUIPMENT",
+      "orderNumber": "ORDER NUMBER (PO)",
+      "installationDate": "INSTALLATION DATE",
+      "productionDate": "PRODUCTION DATE",
+      "fillingDate": "FILLING DATE",
+      "nextInspectionDate": "NEXT INSPECTION DATE",
+      "handlinger": "HANDLINGER"
+    },
+    "tooltip": {
+      "id": "ID",
+      "hose": "Hose",
+      "ferrule1": "Ferrule 1",
+      "ferrule2": "Ferrule 2",
+      "insert1": "Insert 1",
+      "insert2": "Insert 2"
+    },
+    "welcome": {
+      "headerLabel": "Hose management",
+      "title": "Welcome to TESS Ordering",
+      "intro": "Here you order items for your company. Items are automatically added to the order system.",
+      "checkIds": "Check the ID numbers before confirming.",
+      "checkIdsTail": "You cannot change them afterwards.",
+      "incompleteHoses": "Hoses with incomplete information must be ordered via request.",
+      "incompleteHosesTail": "You can do both here.",
+      "dontShowAgain": "Don't show this message again",
+      "cta": "Go to ordering"
+    },
+    "errors": {
+      "selectItemsFirst": "Please select items to contact about"
+    },
+    "selection": {
+      "summary": "{selected} selected | {buyable} purchasable | {request} must be requested",
+      "tooltipTitle": "Some of the selected hoses cannot be purchased directly.",
+      "tooltipBody": "They may be missing data or require clarification. Send a request for a quote, or contact us for assistance.",
+      "singleBlockedTitle": "This hose cannot be purchased directly.",
+      "singleBlockedBody": "The hose may be a special variant that requires drawings or special assembly. Send a request for a quote or contact us for assistance.",
+      "addToCart": "Add {count} to cart",
+      "requestHoses": "Request {count} hoses",
+      "contactSupport": "Contact TESS support",
+      "contactSupportHint": "Talk to a specialist about the hose",
+      "sendRfq": "Send RFQ",
+      "sendRfqHint": "Get an offer with price and delivery",
+      "moreActions": "More actions",
+      "clear": "Clear selection",
+      "nonePurchasable": "None of the selected hoses can be added to the cart"
+    },
+    "review": {
+      "title": "Review and confirm",
+      "hoseOption": "Hose: {id} ({current} of {total})",
+      "newId": "1 new ID will be created from the specifications of ID: {id}",
+      "newIds": "{count} new IDs will be created from the specifications of ID: {id}",
+      "mainComponents": "Main components ({count})",
+      "hose": "Hose",
+      "ferrule": "Ferrule",
+      "insert": "Insert",
+      "positionTitle": "Position and details",
+      "saveToCart": "Save and go to cart",
+      "back": "Back"
+    },
+    "success": {
+      "supportMessageSent": "Message sent to TESS support",
+      "requestSent": "Request sent",
+      "equipmentDiscarded": "Equipment discarded"
+    },
+    "pagination": {
+      "itemsPerPage": "items per page",
+      "perPageOption": "{size} per page"
+    },
+    "activeFilters": "Active filters",
+    "removeFilter": "Remove filter"
+  },
+  "HoseOverview": {
+    "title": "My Overview",
+    "equipmentOverview": "Equipment Overview",
+    "structure": "STRUCTURE (S1+S2)",
+    "noUnits": "No units",
+    "legend": {
+      "s2": "S2",
+      "equipment": "Equipment",
+      "equipmentSubcategory": "Equipment Subcategory"
+    },
+    "inspection": {
+      "title": "Inspection",
+      "rejected": "Rejected inspections",
+      "approvedWithRemarks": "Approved with remarks",
+      "overdue": "Overdue inspections",
+      "planned": "Planned inspections"
+    },
+    "replacement": {
+      "title": "Hose Replacement",
+      "overdue": "Overdue replacements",
+      "planned": "Planned replacements"
+    }
+  },
+  "HoseDetailsPage": {
+    "backToList": "Back to list",
+    "hoseEquipment": "Hose/Equipment",
+    "keyInformation": "Key Information",
+    "images": "Images",
+    "viewAll": "View all",
+    "status": "Status",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "addToCart": "Add to cart",
+    "adding": "Adding...",
+    "export": "Export",
+    "more": "More"
+  },
+  "HoseAccordion": {
+    "title": "Hose",
+    "seeDetails": "See details",
+    "posId": "POS ID:",
+    "description": "Description",
+    "lengthMm": "Length (mm)",
+    "workingPressureBar": "Working Pressure (BAR)",
+    "workingPressurePsi": "Working Pressure (PSI)",
+    "hoseType": "Hose Type",
+    "class": "Class",
+    "ferrule1": "Ferrule 1",
+    "ferrule2": "Ferrule 2",
+    "insert1": "Insert 1",
+    "insert2": "Insert 2",
+    "couplingOrientation": "Coupling Orientation",
+    "pinPricked": "Pin Pricked",
+    "mediumTemperature": "Medium / Temperature",
+    "function": "Function",
+    "hoseWarranty": "Hose Warranty",
+    "warrantyComment": "Warranty Comment",
+    "rfid": "RFID",
+    "genericHoseType": "Generic Hose Type",
+    "couplingTypeEnd1": "Coupling Type End 1",
+    "genericDimEnd1": "Generic Dim End 1",
+    "genderEnd1": "Gender End 1",
+    "angleEnd1": "Angle End 1",
+    "materialQualityEnd1": "Material Quality End 1",
+    "couplingTypeEnd2": "Coupling Type End 2",
+    "genericDimEnd2": "Generic Dim End 2",
+    "genderEnd2": "Gender End 2",
+    "angleEnd2": "Angle End 2",
+    "materialQualityEnd2": "Material Quality End 2",
+    "generalCommentPtc": "General Comment (PTC)",
+    "commentEnd1Ptc": "Comment End 1 (PTC)",
+    "commentEnd2Ptc": "Comment End 2 (PTC)",
+    "additionalComment": "Additional Comment",
+    "originalHoseComment": "Original Hose Comment",
+    "placeholders": {
+      "psi": "PSI",
+      "yesNo": "Yes/No",
+      "addComment": "Add comment",
+      "mediumTemperature": "Specify medium / temperature",
+      "function": "Specify function",
+      "rfid": "RFID",
+      "genericHoseType": "Specify generic hose type",
+      "couplingEnd1": "Specify coupling (end 1)",
+      "dimensionEnd1": "Dimension (end 1)",
+      "gender": "Male / Female",
+      "angleEnd1": "Angle (end 1)",
+      "materialEnd1": "Material (end 1)",
+      "couplingEnd2": "Specify coupling (end 2)",
+      "dimensionEnd2": "Dimension (end 2)",
+      "angleEnd2": "Angle (end 2)",
+      "materialEnd2": "Material (end 2)",
+      "additionalInfo": "Additional info",
+      "originalComment": "Original comment",
+      "commentEnd1": "Comment for end 1",
+      "commentEnd2": "Comment for end 2",
+      "angle": "0°"
+    }
+  },
+  "S2EquipmentsAccordion": {
+    "title": "S2 Equipment"
+  },
+  "AdditionalEquipmentAccordion": {
+    "title": "Additional Equipment on Hose"
+  },
+  "OtherDetailsAccordion": {
+    "title": "Other Details"
+  },
+  "InspectionsAccordion": {
+    "title": "Inspection"
+  },
+  "DocumentsAccordion": {
+    "title": "Documents",
+    "addDocument": "Add document"
+  },
+  "HistoricAccordion": {
+    "title": "History",
+    "current": "(current)",
+    "columns": {
+      "workOrderNumber": "WORK ORDER NUMBER (WO)",
+      "description": "DESCRIPTION",
+      "content": "CONTENT"
+    }
+  },
+  "HoseInspections": {
+    "title": "Inspections",
+    "location": "Location",
+    "selectS1Location": "Select S1",
+    "loadingMore": "Loading more...",
+    "removeLocation": "Remove location",
+    "type": "Type",
+    "completedInspections": "Completed inspections",
+    "plannedInspections": "Planned inspections",
+    "period": "Period",
+    "selectPeriod": "Select period",
+    "last12Months": "Last 12 months",
+    "last24Months": "Last 24 months",
+    "currentYear": "Current Year",
+    "next12Months": "Next 12 months",
+    "next24Months": "Next 24 months",
+    "loadingData": "Loading data...",
+    "couldNotLoadData": "Could not load data.",
+    "noDataInPeriod": "No data in selected period.",
+    "completed": "Completed",
+    "planned": "Planned"
+  },
+  "HoseReplacement": {
+    "title": "Future Hose Replacements",
+    "notificationTitle": "Some items are out of stock",
+    "notificationMessage": "Some items are not in stock at your selected warehouse, and it may take up to 3 extra days to get them delivered.",
+    "structure": "STRUCTURE (S1+S2)",
+    "total": "TOTAL",
+    "estimatedCosts": "Estimated costs"
+  },
+  "HoseRiskClass": {
+    "title": "Criticality",
+    "subtitle": "Percentage of (S1) TESS Princess IMO: 789548",
+    "riskClass": "Risk Class",
+    "rkLabel": "RK = Risk Class"
+  },
+  "HoseRequests": {
+    "title": "My Requests",
+    "subtitle": "Collection page with all requests linked to your customer number (Request for quote)",
+    "emptyState": {
+      "title": "No requests yet.",
+      "instruction1": "How to do it: describe the need, select products and send to TESS.",
+      "instruction2": "After sending, the RFQ will appear here with status and date.",
+      "instruction3": "From Equipment List: select units → Actions → Send request.",
+      "goToEquipmentList": "Go to equipment list"
+    },
+    "rfqListTitle": "Requests (RFQ)",
+    "equipmentOnRfq": "Equipment on RFQ# 2211879",
+    "cancelRequest": "Cancel request",
+    "columns": {
+      "rfqNumber": "RFQ#",
+      "requestType": "Request Type",
+      "created": "Created",
+      "status": "Status"
+    },
+    "equipmentTable": {
+      "equipment": "Equipment",
+      "description": "Description",
+      "showing": "Showing",
+      "of": "of"
+    }
+  },
+  "AssetIdSelector": {
+    "status": "Status"
+  },
+  "CartAddedModal": {
+    "item": "item",
+    "items": "items",
+    "addedToCart": "added to cart",
+    "noItemsSelected": "No items selected",
+    "showLess": "Show less",
+    "showAll": "Show all",
+    "navigatingToCart": "Navigating to cart",
+    "goToCart": "Go to cart"
+  },
+  "HoseSearchBar": {
+    "placeholder": "Search by ID number, order number, vessel or equipment...",
+    "clearSearch": "Clear search",
+    "search": "Search"
+  },
+  "HoseActionsDropdown": {
+    "action": "ACTION",
+    "selected": "Selected",
+    "addToCart": "Add to cart",
+    "adding": "Adding...",
+    "contactSupport": "Contact TESS support",
+    "sendRfq": "Send request for quote (RFQ)",
+    "reportReplacement": "Report hose replacements",
+    "discardEquipment": "Discard equipment",
+    "printCertificate": "Print TESS pressure test certificate",
+    "printTags": "Print visual ID tags (barcode)",
+    "printTestCertificates": "Print pressure test certificates",
+    "exportToExcel": "Export overview data to Excel",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "selectAllOnPage": "Select all on this page",
+    "deselectAllOnPage": "Deselect all on this page"
+  },
+  "SidebarNav": {
+    "hoseManagement": "Hose Management",
+    "hoseHandbook": "Hose handbook",
+    "hoseHandbookHint": "Open the hose handbook in a new tab",
+    "eCommerce": "E-Commerce",
+    "myPage": "My page"
+  },
+  "MineBestillinger": {
+    "title": "My Orders",
+    "subtitle": "Your completed orders here in the e-commerce.",
+    "searchPlaceholder": "Search by order ID or customer name",
+    "search": "Search",
+    "status": "Status",
+    "all": "All",
+    "received": "Received",
+    "confirmed": "Confirmed",
+    "picked": "Picked",
+    "inTransit": "In Transit",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "orderNumber": "Order Number",
+    "orderRef": "Order Reference",
+    "orderDate": "Order Date",
+    "price": "Price",
+    "units": "Items",
+    "quantity": "Quantity",
+    "actions": "Actions"
+  },
+  "ReorderOrder": {
+    "ariaLabel": "Add order to cart",
+    "success": "{count, plural, one {# item added to cart} other {# items added to cart}}",
+    "error": "Could not add the order to cart",
+    "noItems": "No items to add to cart"
+  },
+  "AddUserModal": {
+    "title": "Add New User",
+    "contactInfo": "Contact Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "titlePlaceholder": "Title",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+47 444 44 444",
+    "permissions": "Permissions",
+    "superuserInfoTitle": "Users you create will inherit your settings",
+    "superuserInfoDesc": "As a superuser, you can create users with the same customer number. New users will automatically inherit your settings.",
+    "customerAccess": "Customer Access",
+    "defaultWarehouse": "Default TESS Warehouse",
+    "customerCatalog": "Customer Catalog",
+    "tessCompany": "TESS Company",
+    "selectCustomers": "Select relevant customers",
+    "selectCatalog": "Select catalog",
+    "selectWarehouse": "Select warehouse",
+    "selectCompany": "Select company",
+    "userRights": "User Rights and Status",
+    "role": "Role",
+    "superuser": "Superuser",
+    "superuserDesc": "Create new users with custom settings, approve requisitions, set budgets for employees, create dimensions",
+    "employee": "Employee",
+    "employeeDesc": "Purchase products (within assigned budget), view order history, contact customer service",
+    "addUser": "Add User",
+    "close": "Close",
+    "contactsSection": "Contacts (TESS employees)",
+    "contactsHint": "Tag TESS employees who can administer this user. Max 20.",
+    "contactsSearchPlaceholder": "Search TESS employee (name or email)...",
+    "contactsNoResults": "No matches",
+    "contactsSearching": "Searching...",
+    "contactsMaxReached": "Max 20 contacts selected",
+    "contactsSuccess": "Contacts saved",
+    "contactsError": "Could not save contacts"
+  },
+  "DeleteUserModal": {
+    "title": "Delete user?",
+    "message": "The user will lose access to all orders, order history and will not be able to log in.",
+    "warning": "This action cannot be undone.",
+    "cancel": "No, cancel",
+    "confirm": "Yes, delete user"
+  },
+  "UsersBrukere": {
+    "title": "Users",
+    "subtitle": "Here you can manage users.",
+    "searchPlaceholder": "Search for users",
+    "addUser": "Add new user",
+    "customizeColumns": "Customize columns",
+    "editSelected": "Edit ({count})",
+    "totalUsers": "Total users",
+    "columns": {
+      "name": "NAME",
+      "email": "EMAIL",
+      "role": "USER ROLE",
+      "customerAccess": "CUSTOMER ACCESS",
+      "catalog": "CATALOG",
+      "warehouse": "WAREHOUSE",
+      "company": "TESS COMPANY",
+      "budget": "BUDGET KR",
+      "contacts": "CONTACT PERSON",
+      "taggedBy": "TAGGED BY",
+      "createdAt": "CREATED",
+      "action": "ACTION"
+    },
+    "deleteDialog": {
+      "title": "Delete user",
+      "description": "Are you sure you want to delete {name}? This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete user",
+      "deleting": "Deleting...",
+      "success": "User deleted",
+      "error": "Could not delete the user",
+      "blockedTitle": "User cannot be deleted",
+      "blockedIntro": "Clean up the following before trying again:"
+    },
+    "actions": {
+      "viewDetails": "View details",
+      "setBudget": "Set budget",
+      "editUser": "Edit user",
+      "addContact": "Add contact",
+      "deleteUser": "Delete user"
+    },
+    "addContact": {
+      "title": "Add TESS contacts",
+      "searchPlaceholder": "Search TESS employee...",
+      "hint": "Type to search for TESS employees",
+      "empty": "No results",
+      "cancel": "Cancel",
+      "confirm": "Add ({count})",
+      "success": "Contacts added",
+      "error": "Could not add contacts"
+    },
+    "counts": {
+      "customers": "{count} customers",
+      "catalogs": "{count} catalogs",
+      "warehouses": "{count} warehouses",
+      "companies": "{count} companies",
+      "contacts": "{count} contacts"
+    },
+    "filters": {
+      "open": "Filter {label}",
+      "searchPlaceholder": "Search...",
+      "clear": "Clear",
+      "empty": "No results",
+      "done": "Done"
+    },
+    "andMore": "and {count} more"
+  },
+  "HoseColumnsDropdown": {
+    "addColumn": "Customize columns"
+  },
+  "HoseFiltersDropdown": {
+    "filter": "Filter",
+    "clearAll": "Clear all filters",
+    "inspection": "Inspection",
+    "rejectedInspections": "Rejected inspections",
+    "withRemarks": "With remarks",
+    "overdue": "Overdue",
+    "hoseReplacement": "Hose Replacement",
+    "activeTemporary": "Active temporary hose replacements",
+    "dueInSixMonths": "Due in less than 6 months",
+    "byAge": "By age",
+    "age5to6": "Hoses 5-6 years old",
+    "age7to8": "Hoses 7-8 years old",
+    "age8to10": "Hoses 8-10 years old",
+    "age10plus": "Hoses older than 10 years",
+    "spareHoses": "Spare hoses",
+    "upcomingInspection": "Upcoming inspections",
+    "upcomingReplacement": "Upcoming replacements"
+  },
+  "Dimensions": {
+    "title": "Accounting Dimensions",
+    "subtitle": "Organize projects, departments, work orders, etc. in hierarchical structure with budgets. Accounting dimensions you add here will appear in checkout for all your users.",
+    "showingProjectFor": "Showing project for",
+    "projects": {
+      "all": "All"
+    },
+    "defaultTypes": {
+      "department": "Department",
+      "project": "Project",
+      "workorder": "Work Order"
+    },
+    "emptyState": {
+      "title": "No dimensions yet",
+      "description": "Get started by creating your first dimension. You can organize it into categories and elements."
+    },
+    "actions": {
+      "createNew": "Create new dimension",
+      "editTypes": "Edit dimension types"
+    },
+    "table": {
+      "name": "NAME",
+      "nameTooltip": "This field is used to identify the dimension.",
+      "type": "TYPE",
+      "typeTooltip": "Select a dimension type from the list.",
+      "budget": "BUDGET",
+      "budgetTooltip": "Set a budget for the dimension.",
+      "action": "ACTION"
+    },
+    "validation": {
+      "nameRequired": "Please fill in name",
+      "typeRequired": "Please select type",
+      "budgetRequired": "Please fill in budget",
+      "dimensionTypeRequired": "Please select a dimension type"
+    },
+    "messages": {
+      "created": "Dimension created",
+      "createError": "Could not create dimension. Please try again.",
+      "updated": "Dimension updated",
+      "updateError": "An error occurred while updating dimension",
+      "deleted": "The dimension was deleted",
+      "deleteError": "Could not delete the dimension. Please try again.",
+      "notFound": "Could not find the dimension to update"
+    }
+  },
+  "DimensionsDeleteModal": {
+    "confirmMessage": "Are you sure you want to delete \"{name}\"?",
+    "warningMessage": "This will also delete all underlying elements.",
+    "cancel": "No, cancel",
+    "confirm": "Yes, I'm sure"
+  },
+  "DimensionsNewRow": {
+    "namePlaceholder": "Enter name",
+    "typePlaceholder": "Set type",
+    "currency": "kr",
+    "save": "Save"
+  },
+  "DimensionsDimensionRow": {
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "currency": "kr",
+    "cancel": "Cancel",
+    "save": "Save",
+    "addSubcategory": "Add subcategory",
+    "editDimension": "Edit dimension",
+    "deleteDimension": "Delete dimension"
+  },
+  "DimensionSetup": {
+    "title": "Setup",
+    "description": "You have three dimensions. Give each one a name, for example Department or Project. The name is what users see at checkout. Each dimension belongs to one in the level above, for example a project under a department.",
+    "structure": "Structure",
+    "inUse": "{count} of 3 dimensions in use",
+    "slot": "Dimension {slot}",
+    "top": "top",
+    "under": "under {parent}",
+    "placeholder": "Not in use",
+    "labelHint": "Name at checkout",
+    "emptyHint": "Leave the field empty to not use the dimension.",
+    "showList": "Show list",
+    "save": "Save",
+    "saving": "Saving …",
+    "saveSuccess": "Names saved",
+    "saveError": "Could not save the names",
+    "loadError": "Could not load the dimensions"
+  },
+  "DimensionsTypeModal": {
+    "title": "Set dimension types",
+    "dimension": "Dimension",
+    "active": "Active",
+    "type": "Type",
+    "typePlaceholder": "Enter type",
+    "example": "Example: Project, department, work order, etc.",
+    "checkoutInfo": "Dimension appears at checkout\nand is required to be filled out by all employees",
+    "successMessage": "Dimension types updated",
+    "errorMessage": "Could not update dimension types",
+    "saveButton": "Save dimension types"
+  },
+  "DimensionsProjectPicker": {
+    "searchPlaceholder": " Search project...",
+    "noProjectsFound": "No projects found."
+  },
+  "OrdreDetaljer": {
+    "contactPerson": "Contact Person",
+    "address": "Address",
+    "delivery": "Delivery",
+    "estimatedDeliveryTime": "Estimated delivery time",
+    "payment": "Payment",
+    "yourItems": "Your Items",
+    "orderSummary": "Order Summary",
+    "originalPrice": "Original price (excl. VAT)",
+    "discount": "Discount",
+    "subtotal": "Sum after discount (excl. VAT)",
+    "vat": "VAT ({rate}%)",
+    "currency": "kr"
+  },
+  "OrdreHistorikk": {
+    "title": "Order History",
+    "subtitle": "All company orders (e-commerce, service center, supply solutions, via email, etc.)",
+    "searchPlaceholder": "Search by order ID or customer name",
+    "search": "Search",
+    "status": "Status",
+    "all": "All",
+    "received": "Received",
+    "confirmed": "Confirmed",
+    "picked": "Picked",
+    "inTransit": "In Transit",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "orderNumber": "Order Number",
+    "orderRef": "Order Reference",
+    "orderDate": "Order Date",
+    "price": "Price",
+    "units": "Items",
+    "quantity": "Quantity",
+    "actions": "Actions"
+  },
+  "ProductDetailsModal": {
+    "title": "Product Details",
+    "description": "Description",
+    "productDetails": "Product Details",
+    "insert": "Insert",
+    "inner": "Inner",
+    "marking": "Marking",
+    "temperature": "Temperature °c:",
+    "outer": "Outer",
+    "closeWindow": "Close Window"
+  },
+  "Rekvisisjoner": {
+    "title": "Requisitions",
+    "subtitle": "Manage and approve incoming requisitions from employees and external systems.",
+    "searchPlaceholder": "Search by order ID or customer name",
+    "search": "Search",
+    "status": "Status",
+    "orderId": "Order ID",
+    "orderer": "Orderer",
+    "created": "Created",
+    "price": "Price",
+    "approve": "Approve",
+    "reject": "Reject",
+    "restore": "Restore",
+    "units": "Units",
+    "quantity": "Quantity",
+    "itemsAddedToCart": "{count} items added to cart",
+    "showLess": "Show less",
+    "showAll": "Show all",
+    "goToCart": "Go to cart",
+    "placer": {
+      "shipTo": "Ship to: {name} – {address}"
+    }
+  },
+  "ProfilePage": {
+    "loadingProfile": "Loading profile...",
+    "tabs": {
+      "myOrders": "My Orders",
+      "requisitions": "Requisitions",
+      "orderHistory": "Order History",
+      "dimensions": "Dimensions",
+      "dimensionsSetup": "Dimension setup",
+      "usage": "Usage",
+      "users": "Users",
+      "catalog": "Catalog",
+      "settings": "Settings",
+      "overview": "Overview",
+      "hosesEquipment": "Hoses/Equipment",
+      "inspections": "Inspections",
+      "hoseReplacement": "Hose Replacement",
+      "riskClass": "Risk Class",
+      "requests": "Requests",
+      "recentActivities": "Recent Activities"
+    },
+    "unsavedChanges": {
+      "title": "Unsaved changes",
+      "descriptionLine1": "You have unsaved changes.",
+      "descriptionLine2": "Do you want to discard these changes?",
+      "cancel": "No, go back",
+      "discard": "Discard changes"
+    },
+    "sidebar": {
+      "orders": "Orders",
+      "myOrders": "My Orders",
+      "requisitions": "Requisitions",
+      "orderHistory": "Order History",
+      "dimensions": "Dimensions",
+      "dimensionsManage": "Manage",
+      "dimensionsSetup": "Setup",
+      "usage": "Usage",
+      "users": "Users",
+      "catalog": "Catalog",
+      "settings": "Settings",
+      "logout": "Log out",
+      "overview": "Overview",
+      "hosesEquipment": "Hoses/Equipment",
+      "inspections": "Inspections",
+      "hoseReplacement": "Hose Replacement",
+      "riskClass": "Risk Class",
+      "requests": "Requests",
+      "recentActivities": "Recent Activities",
+      "support": "Support",
+      "help": "Help"
+    }
+  },
+  "ViewUserModal": {
+    "contactInfo": "Contact Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "title": "Title",
+    "phone": "Phone Number",
+    "access": "Access",
+    "customerAccess": "Customer Access",
+    "catalog": "Customer Catalog",
+    "standardWarehouse": "Standard TESS Warehouse",
+    "tessCompany": "TESS Company",
+    "userRightsAndStatus": "User Rights and Status",
+    "role": "Role",
+    "roleDescriptions": {
+      "administrator": "Create new users with custom settings, approve requisitions, set budgets for employees, create dimensions",
+      "superbruker": "Create new users with custom settings, approve requisitions, set budgets for employees, create dimensions",
+      "ansatt": "Can only shop on behalf of themselves"
+    },
+    "edit": "Edit",
+    "delete": "Delete User",
+    "contacts": "Contacts",
+    "taggedBy": "Tagged by",
+    "noContacts": "No contacts",
+    "removeContact": "Remove contact",
+    "contactRemoved": "Contact removed",
+    "contactRemoveError": "Could not remove contact"
+  },
+  "BulkEditConfirmationModal": {
+    "title": "Change Settings",
+    "selectedUsers": "Selected Users ({count})",
+    "changesWillApply": "Changes will apply to:",
+    "successUpdatingUsers": "Users updated",
+    "errorUpdatingUsers": "Could not update users",
+    "warning": {
+      "title": "Select only the fields you want to change",
+      "subtitle": "You can add more options for the users. Fields you don't select will not be changed.",
+      "howItWorks": "How the update works:",
+      "point1": "New options are added – previous access is retained.",
+      "point2": "To remove access, it must be done for each user."
+    },
+    "access": "Access",
+    "customerAccess": "Customer Access",
+    "customerAccessPlaceholder": "{count} customers selected",
+    "customerAccessSearchPlaceholder": "Search for customer...",
+    "catalog": "Customer Catalog",
+    "catalogPlaceholder": "{count} catalogs selected",
+    "catalogSearchPlaceholder": "Search for catalog...",
+    "standardWarehouse": "Standard TESS Warehouse",
+    "warehousePlaceholder": "{count} warehouses selected",
+    "warehouseSearchPlaceholder": "Search for warehouse...",
+    "tessCompany": "TESS Company",
+    "companyPlaceholder": "{count} companies selected",
+    "companySearchPlaceholder": "Search for company...",
+    "role": "User role",
+    "rolePlaceholder": "Select role",
+    "roles": {
+      "customer": "Customer",
+      "employee": "Employee",
+      "superuser": "Superuser"
+    },
+    "updateUsers": "Update {count} users",
+    "close": "Close"
+  },
+  "ConfirmChangesModal": {
+    "title": "Confirm Changes",
+    "description": "You are about to update {count} users. All filled fields will be changed for these users.",
+    "cancel": "Cancel",
+    "confirm": "Confirm Changes"
+  },
+  "RejectOrderChangeModal": {
+    "title": "Reject order changes",
+    "message": "Are you sure you want to reject the supplier's changes? You must contact the supplier to resolve the deviation.",
+    "cancel": "No, cancel",
+    "confirm": "Yes, reject"
+  },
+  "ApproveOrderChangeModal": {
+    "title": "Approve order changes",
+    "message": "Do you want to approve order #{orderId}? This will update the order with the confirmed values.",
+    "cancel": "No, cancel",
+    "confirm": "Yes, approve"
+  },
+  "InnstillingerTab": {
+    "loadingProfile": "Loading profile...",
+    "loadingAccess": "Loading access...",
+    "saveChanges": "Save changes",
+    "userRights": "User Rights",
+    "yourRole": "Your role:",
+    "roleLabel": {
+      "admin": "Admin",
+      "superuser": "Superuser",
+      "employee": "Employee",
+      "customer": "Customer"
+    },
+    "roleDescription": {
+      "admin": "You have all administrator rights. You can create users and change settings.",
+      "superuser": "You can create users with custom settings, approve requisitions, set budgets for employees, and create dimensions.",
+      "employee": "You can only shop on behalf of yourself.",
+      "customer": "You can only shop on behalf of yourself."
+    },
+    "superuserBanner": {
+      "title": "Changing standard warehouse is possible",
+      "line1": "Some choices are pre-set for you, but can be changed.",
+      "line2": "Other settings are fixed by administrator and cannot be changed."
+    },
+    "employeeBanner": {
+      "title": "Your accesses are fixed",
+      "line": "Your settings are set by the user who added you."
+    },
+    "customerAccessLabel": "Customer access:",
+    "tessCompanyLabel": "TESS company:",
+    "catalogLabel": "Customer catalog:"
+  },
+  "ThmTerms": {
+    "titles": {
+      "workOrderHoses": {
+        "label": "Hoses in Survey Workorder:"
+      }
+    },
+    "posId": {
+      "label": "POS ID"
+    },
+    "s2": {
+      "label": "S2"
+    },
+    "status": {
+      "label": "Status"
+    },
+    "uploaded": {
+      "label": "Uploaded"
+    },
+    "synced": {
+      "label": "Synced"
+    },
+    "bildestatus": {
+      "label": "Bildestatus"
+    },
+    "hoseStd": {
+      "label": "Hose Std"
+    },
+    "hoseDim": {
+      "label": "Hose Dim"
+    },
+    "itemDescription": {
+      "label": "Item description"
+    },
+    "s1Code": {
+      "label": "S1 Code"
+    },
+    "s1Name": {
+      "label": "S1 Name"
+    },
+    "s2Code": {
+      "label": "S2 Code"
+    },
+    "s2Name": {
+      "label": "S2 Name"
+    },
+    "equipmentSubunit": {
+      "label": "Equipment subunit"
+    },
+    "customerEq": {
+      "label": "Customer eq"
+    },
+    "customerNumber": {
+      "label": "Customer no.",
+      "help": "The customer number at TESS."
+    },
+    "numberOfHoses": {
+      "label": "No of hoses"
+    },
+    "genericHoseTypeName": {
+      "label": "Generic hose type"
+    },
+    "generalCommentPtc": {
+      "label": "General comment"
+    },
+    "originalHoseComment": {
+      "label": "Original hose comment"
+    },
+    "outerCover": {
+      "label": "Outer cover"
+    },
+    "gs1": {
+      "label": "GS1"
+    },
+    "hoselengthMm": {
+      "label": "Hose length (mm)",
+      "help": "Length of the hose in millimetres."
+    },
+    "wpBar": {
+      "label": "WP (bar)",
+      "help": "Maximum working pressure of the hose, in bar."
+    },
+    "hoseDimensionName": {
+      "label": "Hose dimension"
+    },
+    "hoseOtherInfo": {
+      "label": "Hose other info"
+    },
+    "pinPricked": {
+      "label": "Pin pricked"
+    },
+    "hoseMediumTemperature": {
+      "label": "Hose medium temp"
+    },
+    "hoseFunction": {
+      "label": "Hose function"
+    },
+    "registrationComment": {
+      "label": "Registration comment"
+    },
+    "drawingNumber": {
+      "label": "Drawing no."
+    },
+    "posNumber": {
+      "label": "Pos no."
+    },
+    "artNumber": {
+      "label": "Art no."
+    },
+    "customerArtNumber": {
+      "label": "Customer art no."
+    },
+    "criticalityName": {
+      "label": "Criticality"
+    },
+    "pollutionExposure": {
+      "label": "Pollution exposure"
+    },
+    "uxExposure": {
+      "label": "UX exposure"
+    },
+    "inspectedDate": {
+      "label": "Inspected date",
+      "help": "Date the hose was last inspected."
+    },
+    "inspector": {
+      "label": "Inspector",
+      "help": "Person who inspected the hose."
+    },
+    "hoseCondition": {
+      "label": "Hose condition"
+    },
+    "approved": {
+      "label": "Approved"
+    },
+    "replacementComplexity": {
+      "label": "Replacement complexity"
+    },
+    "typeFittingEnd1": {
+      "label": "Type fitting end 1"
+    },
+    "genericDimensionEnd1": {
+      "label": "Generic dim end 1"
+    },
+    "genderEnd1": {
+      "label": "Gender end 1"
+    },
+    "angleEnd1": {
+      "label": "Angle end 1"
+    },
+    "materialQualityEnd1": {
+      "label": "Material end 1"
+    },
+    "typeSubCategoryEnd1": {
+      "label": "Sub category end 1"
+    },
+    "typeFittingEnd2": {
+      "label": "Type fitting end 2"
+    },
+    "genericDimensionEnd2": {
+      "label": "Generic dim end 2"
+    },
+    "genderEnd2": {
+      "label": "Gender end 2"
+    },
+    "angleEnd2": {
+      "label": "Angle end 2"
+    },
+    "materialQualityEnd2": {
+      "label": "Material end 2"
+    },
+    "typeSubCategoryEnd2": {
+      "label": "Sub category end 2"
+    },
+    "ptcWorkOrderNumber": {
+      "label": "PTC work order no."
+    },
+    "statusId": {
+      "label": "Status ID"
+    },
+    "workOrderNumber": {
+      "label": "Work Order"
+    },
+    "listView": {
+      "label": "Hose list in WO"
+    },
+    "dashboard": {
+      "label": "Dashboard"
+    },
+    "description": {
+      "label": "Description"
+    },
+    "customerName": {
+      "label": "Customer"
+    },
+    "s1PlantVesselUnit": {
+      "label": "S1 Plant, Vessel, Unit",
+      "help": "The plant, vessel or unit the work order applies to (S1 level)."
+    },
+    "dateCreated": {
+      "label": "Date created"
+    },
+    "numberOfIds": {
+      "label": "No of IDs",
+      "help": "Number of hose IDs registered on the work order."
+    },
+    "createdBy": {
+      "label": "Created by"
+    },
+    "assignedTo": {
+      "label": "Assigned to"
+    }
+  },
+  "Kundekatalog": {
+    "addCartToCatalogue": "Add all items in the cart to a customer catalogue",
+    "addFailed": "Could not add to the customer catalogue.",
+    "addItem": "Add to customer catalogue",
+    "added": "Added to the customer catalogue.",
+    "adjust": "Adjust the customer catalogue",
+    "adminLabel": "Administrator:",
+    "adminSearchLabel": "Search for the customer catalogue you want to manage",
+    "adminSubtitle": "Select a customer catalogue and manage it here.",
+    "adminTitle": "Manage customer catalogues",
+    "chooseCategories": "Choose which categories the customer catalogue should include.",
+    "clearSearch": "Clear search",
+    "copyBody": "Start from an existing customer catalogue and adjust it.",
+    "copyCategories": "Choose which categories to copy from the customer catalogue.",
+    "copyFromLabel": "Choose the customer catalogue to copy",
+    "createButton": "Create customer catalogue",
+    "createFailed": "Could not create the customer catalogue. Try again or contact an administrator.",
+    "createNew": "Create new customer catalogue",
+    "createSubtitle": "Make a customer catalogue with the items the customer needs.",
+    "createTitle": "Create new customer catalogue",
+    "created": "Customer catalogue created.",
+    "createdFromExcel": "Customer catalogue created from the Excel template.",
+    "creating": "Creating …",
+    "customersLinked": "{count} customers linked to this customer catalogue",
+    "customizeSourceTitle": "Adjust the source catalogue",
+    "customizeTess": "Adjust the selection from the TESS catalogue",
+    "customizeTessTitle": "Adjust the TESS catalogue",
+    "delete": "Delete customer catalogue",
+    "deleteConfirmTitle": "Delete the customer catalogue?",
+    "deleteFailed": "Could not delete the customer catalogue.",
+    "deleteForbidden": "You do not have access to delete this customer catalogue.",
+    "deleteInUse": "The customer catalogue is the default for {users} user(s) and cannot be deleted.",
+    "deleted": "Customer catalogue “{name}” deleted.",
+    "deleting": "Deleting …",
+    "drawerTitle": "Create and adjust customer catalogue",
+    "editName": "Edit name",
+    "excelIntro": "Use the Excel template to create or update a customer catalogue. Download the template, fill it in in Excel and upload it here.",
+    "excelNewBody": "Download the template, fill it in in Excel and upload it to create a new customer catalogue.",
+    "exportBody": "Download the customer catalogue as an Excel file with products and categories.",
+    "exportTitle": "Export the customer catalogue",
+    "groupStructure": "Group structure:",
+    "listTitle": "Customer catalogues ({count})",
+    "loadFailed": "Could not load the customer catalogue.",
+    "loading": "Loading …",
+    "menu": "Customer catalogues",
+    "nameAria": "Customer catalogue name",
+    "nameLabel": "Customer catalogue:",
+    "namePlaceholder": "Name the customer catalogue …",
+    "newBody": "The customer catalogue is created with the categories and subcategories from the TESS catalogue.",
+    "nextStepBody": "You can now add items to the customer catalogue from Tessix.no. To change categories or structure, go to “Manage customer catalogues” in the menu.",
+    "noSource": "None (new customer catalogue)",
+    "noneFound": "No customer catalogues found.",
+    "nothingToAdd": "No items to add.",
+    "optionCopy": "Copy a customer catalogue you have access to",
+    "optionExcel": "Create customer catalogue from Excel template",
+    "optionNew": "Create new customer catalogue",
+    "optionOwn": "Create customer catalogue with your own groups",
+    "ownGroupsBody": "The customer catalogue is created without groups. You create and arrange them yourself. Best for small catalogues.",
+    "selectFirst": "Choose a customer catalogue first.",
+    "selectFromList": "Select a customer catalogue in the list to manage it.",
+    "selectLabel": "Choose customer catalogue",
+    "selectPlaceholder": "Choose customer catalogue …",
+    "updated": "The customer catalogue is updated",
+    "upload": "Upload customer catalogue",
+    "uploaded": "Uploaded:",
+    "uploading": "Uploading …"
+  },
+  "HmOverview": {
+    "title": "My overview",
+    "export": "Export",
+    "exportTooltip": "Download as Excel (.xlsx)",
+    "exportFailed": "Could not create the Excel file",
+    "cardTitle": "System (S1 + S2)",
+    "counts": "{s1} S1 · {h} hoses",
+    "countsFiltered": "{s1} S1 · {h} of {hAll} hoses",
+    "searchPlaceholder": "Search S1 or S2",
+    "onlyDeviations": "Only show deviations",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "customize": "Customise columns",
+    "customizeTitle": "Customise columns",
+    "colsShown": "{n} of 12 columns shown",
+    "alwaysShownCols": "System, Status, Hoses",
+    "alwaysShown": "Always shown",
+    "selectAll": "Select all",
+    "xOfY": "{x} of {y}",
+    "ptHint": "For customers that pressure test hoses instead of, or in addition to, inspections.",
+    "savedHint": "Your choice is saved for next time.",
+    "reset": "Reset to default",
+    "done": "Done",
+    "activeFilters": "Active filters:",
+    "chipDeviations": "Only deviations",
+    "chipSearch": "Search: “{q}”",
+    "clearAll": "Clear all filters",
+    "noMatch": "No systems match “{q}”",
+    "clearSearch": "Clear search",
+    "total": "Total",
+    "totalLabel": "Total · {n} S1",
+    "nS2": "{n} S2",
+    "expandRow": "Expand {name}",
+    "collapseRow": "Collapse {name}",
+    "openCount": "Open {n} – {what}",
+    "status": {
+      "action": "Action required",
+      "follow": "Follow up",
+      "ok": "OK"
+    },
+    "group": {
+      "insp": "Inspections",
+      "repl": "Hose replacements",
+      "pt": "Pressure test"
+    },
+    "col": {
+      "hoses": "Hoses",
+      "failed": "Failed",
+      "remarks": "Remarks",
+      "inspOverdue": "Inspection overdue",
+      "inspUpcoming": "Inspection upcoming",
+      "replOverdue": "Replacement overdue",
+      "replUpcoming": "Replacement upcoming",
+      "ptOverdue": "Pressure test overdue",
+      "pt3": "Pressure test next 3 months",
+      "pt6": "Pressure test next 6 months",
+      "level": "Level",
+      "system": "System",
+      "status": "Status"
+    },
+    "colShort": {
+      "failed": "Failed",
+      "remarks": "Remarks",
+      "inspOverdue": "Overdue",
+      "inspUpcoming": "Upcoming",
+      "replOverdue": "Overdue",
+      "replUpcoming": "Upcoming",
+      "ptOverdue": "Overdue",
+      "pt3": "Next 3 months",
+      "pt6": "Next 6 months"
+    }
+  },
+  "MineLister": {
+    "title": "My lists",
+    "subtitle": "Your own lists of items you order often.",
+    "newList": {
+      "title": "New list",
+      "nameLabel": "List name",
+      "namePlaceholder": "e.g. Maintenance supplies",
+      "descriptionLabel": "Description (optional)",
+      "descriptionPlaceholder": "Short description",
+      "cancel": "Cancel",
+      "create": "Create",
+      "creating": "Creating…",
+      "createdToast": "List created"
+    },
+    "newListButton": "+ New list",
+    "searchPlaceholder": "Search list or item name",
+    "loading": "Loading your lists…",
+    "noResults": "No lists match the search.",
+    "emptyState": "You have no lists yet. Create one to group items you order frequently.",
+    "columns": {
+      "name": "List name",
+      "items": "Items",
+      "updatedAt": "Last updated",
+      "createdBy": "Created by"
+    },
+    "actions": {
+      "addAllToCart": "Add all to cart",
+      "menuAria": "More actions",
+      "rename": "Rename",
+      "delete": "Delete list"
+    },
+    "lines": {
+      "loading": "Loading lines…",
+      "empty": "This list is empty.",
+      "itemNumber": "Item #",
+      "itemName": "Name",
+      "quantity": "Qty",
+      "price": "Price",
+      "remove": "Remove line"
+    },
+    "rename": {
+      "title": "Rename list",
+      "nameLabel": "Name",
+      "descriptionLabel": "Description",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…"
+    },
+    "delete": {
+      "title": "Delete list?",
+      "confirmLine": "\"{name}\" and all its items will be removed. This can't be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting…"
+    },
+    "addAll": {
+      "missingContext": "Missing customer or warehouse — update your selection and retry."
+    },
+    "addAllResult": {
+      "allAddedTitle": "Everything added to cart",
+      "partialTitle": "Some lines could not be added",
+      "noneAddedTitle": "No lines could be added",
+      "addedCount": "{count} items added to cart.",
+      "failedCount": "{count} failed.",
+      "failedHeading": "Failed",
+      "close": "Close"
+    },
+    "productMenu": {
+      "iconAria": "Save to my lists",
+      "title": "Save to my lists",
+      "subtitle": "Only for you",
+      "loading": "Loading lists…",
+      "emptyLists": "You have no lists yet – create one below.",
+      "newListPlaceholder": "New list name",
+      "create": "Create",
+      "addedToast": "Added to \"{name}\"",
+      "goToLists": "Go to My lists",
+      "alreadyInList": "already in list"
+    }
+  }
 }
