@@ -136,6 +136,7 @@ export function HosesAndEquipments({
 	const S1_CODE_1100_STATFJORD_A = "1953155";
 	const S1_CODE_1101_STATFJORD_B = "2077757";
 	const S1_CODE_1102_STATFJORD_C = "1937611";
+	const S1_CODE_1190_ASGARD_A = "1291618";
 
 	const [isAddingToCart, setIsAddingToCart] = useState(false);
 	const [supportOpen, setSupportOpen] = useState(false);
@@ -1303,7 +1304,8 @@ export function HosesAndEquipments({
 							s1.S1Code === S1_CODE_1901_JOHAN_SVERDRUP ||
 							s1.S1Code === S1_CODE_1100_STATFJORD_A ||
 							s1.S1Code === S1_CODE_1101_STATFJORD_B ||
-							s1.S1Code === S1_CODE_1102_STATFJORD_C,
+							s1.S1Code === S1_CODE_1102_STATFJORD_C ||
+							s1.S1Code === S1_CODE_1190_ASGARD_A,
 					)
 					.sort((a, b) => {
 						const plantA = /^\s*(\d+)/.exec(a.S1Name)?.[1];

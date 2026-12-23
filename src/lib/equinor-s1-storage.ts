@@ -38,6 +38,7 @@ export const EQUINOR_S1_CODES = {
 	STATFJORD_A: "1953155",
 	STATFJORD_B: "2077757",
 	STATFJORD_C: "1937611",
+	ASGARD_A: "1291618",
 } as const;
 
 /**
@@ -64,6 +65,7 @@ export const EQUINOR_PLANT_ID_TO_S1: Record<string, string> = {
 	"1100": EQUINOR_S1_CODES.STATFJORD_A,
 	"1101": EQUINOR_S1_CODES.STATFJORD_B,
 	"1102": EQUINOR_S1_CODES.STATFJORD_C,
+	"1190": EQUINOR_S1_CODES.ASGARD_A,
 };
 
 const S1_NAME_TO_CODE: Record<string, string> = {
@@ -108,6 +110,10 @@ const S1_NAME_TO_CODE: Record<string, string> = {
 	"1101 statfjord b": EQUINOR_S1_CODES.STATFJORD_B,
 	"statfjord c": EQUINOR_S1_CODES.STATFJORD_C,
 	"1102 statfjord c": EQUINOR_S1_CODES.STATFJORD_C,
+	"åsgard a": EQUINOR_S1_CODES.ASGARD_A,
+	"asgard a": EQUINOR_S1_CODES.ASGARD_A,
+	"1190 åsgard a": EQUINOR_S1_CODES.ASGARD_A,
+	"1190 asgard a": EQUINOR_S1_CODES.ASGARD_A,
 };
 
 const KNOWN_CODES = new Set<string>(Object.values(EQUINOR_S1_CODES));
