@@ -464,7 +464,9 @@
       "forCategory": "<b>{name}</b> · <b>{count}</b> products",
       "forCategoryWithFamilies": "<b>{name}</b> · <b>{count}</b> products in <b>{families}</b> product families"
     },
-    "productCount": "{count} products"
+    "productCount": "{count} products",
+    "orderItem": "Order item",
+    "viewProduct": "View item"
   },
   "Seo": {
     "defaultTitle": "TESS - Teknisk Faghandel | Netthandel",
@@ -1472,9 +1474,7 @@
     "age7to8": "Hoses 7-8 years old",
     "age8to10": "Hoses 8-10 years old",
     "age10plus": "Hoses older than 10 years",
-    "spareHoses": "Spare hoses",
-    "upcomingInspection": "Upcoming inspections",
-    "upcomingReplacement": "Upcoming replacements"
+    "spareHoses": "Spare hoses"
   },
   "Dimensions": {
     "title": "Accounting Dimensions",
@@ -2240,5 +2240,19 @@
       "goToLists": "Go to My lists",
       "alreadyInList": "already in list"
     }
+  },
+  "Filter": {
+    "countNote": "The numbers are matching items.",
+    "showAll": "Show all {count} {name}",
+    "showLess": "Show fewer",
+    "removeAll": "Remove all",
+    "sortLabel": "Sort",
+    "sort": {
+      "bestMatch": "Best match",
+      "priceLowHigh": "Price low–high",
+      "priceHighLow": "Price high–low"
+    },
+    "mobileTrigger": "Filters",
+    "mobileTitle": "Filters"
   }
 }

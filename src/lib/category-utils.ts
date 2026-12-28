@@ -262,6 +262,8 @@ export interface BeSliderDefinition {
 export function normalizeFilterResponse(
 	filtersResponse: any[],
 	sliders?: BeSliderDefinition[],
+	chips?: any[],
+	menus?: any[],
 ): FilterCategory[] {
 	const result: FilterCategory[] = [];
 
@@ -352,6 +354,68 @@ export function normalizeFilterResponse(
 			result.push({ category: "Attributes", filters: sliderDefinitions });
 		} else {
 			result[result.length - 1].filters.push(...sliderDefinitions);
+		}
+	}
+
+	// 4908/4844: CHIP attributes come in their own top-level list (next to
+	// filters and sliders), values in PIM order. They go first in the panel.
+	// Accepts the /proxy/filter shape ({ children: [{ val, count }] }) and the
+	// { values: [{ value, productcount }] } shape.
+	if (chips && chips.length > 0) {
+		const chipDefinitions: FilterDefinition[] = chips
+			.filter((c) => c && (c.attributeIdentifier || c.key || c.name))
+			.map((c) => ({
+				key: c.key ?? c.name ?? c.attributeIdentifier,
+				attributeIdentifier: c.attributeIdentifier ?? c.key ?? c.name,
+				values: Array.isArray(c.children)
+					? c.children.map((v: any) => ({
+							value: String(v.val ?? v.value ?? ""),
+							type: "",
+							productcount: String(v.count ?? v.productcount ?? 0),
+						}))
+					: Array.isArray(c.values)
+						? c.values
+						: [],
+				display: "chip" as const,
+			}));
+
+		if (result.length === 0) {
+			result.push({ category: "Attributes", filters: chipDefinitions });
+		} else {
+			result[0].filters.unshift(...chipDefinitions);
+		}
+	}
+
+	// 4908/4844: MENU attributes — same shape as CHIP/filters, but rendered as
+	// regular FILT checkbox groups (Albert: "work the exact same way as filters,
+	// except in name"). Inserted after chips so they sit alongside existing
+	// filters inside the accordion.
+	if (menus && menus.length > 0) {
+		const menuDefinitions: FilterDefinition[] = menus
+			.filter((m) => m && (m.attributeIdentifier || m.key || m.name))
+			.map((m) => ({
+				key: m.key ?? m.name ?? m.attributeIdentifier,
+				attributeIdentifier: m.attributeIdentifier ?? m.key ?? m.name,
+				values: Array.isArray(m.children)
+					? m.children.map((v: any) => ({
+							value: String(v.val ?? v.value ?? ""),
+							type: "",
+							productcount: String(v.count ?? v.productcount ?? 0),
+						}))
+					: Array.isArray(m.values)
+						? m.values
+						: [],
+			}));
+
+		if (result.length === 0) {
+			result.push({ category: "Attributes", filters: menuDefinitions });
+		} else {
+			// Place after chips (which sit at the front) but before the pre-existing
+			// filter entries, so PIM order is roughly preserved.
+			const chipCount = result[0].filters.filter(
+				(f) => f.display === "chip",
+			).length;
+			result[0].filters.splice(chipCount, 0, ...menuDefinitions);
 		}
 	}
 

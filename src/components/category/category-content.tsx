@@ -10,6 +10,7 @@ import { Category } from "@/types/categories.types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { SubcategoryChips } from "./subcategory-chips";
 import { Breadcrumb } from "../ui/breadcrumb";
 
 interface CategoryContentProps {
@@ -163,12 +164,22 @@ export default function CategoryContent({
 		);
 	}
 
-	// If no subcategories, show products grid
+	// If no subcategories, show products grid. When the category has siblings
+	// (we're on a sub-leaf), render the subcategory chip row above the grid
+	// so users can hop between sibling sub-categories — matches the
+	// Hydraulikkslanger artboard in Produktliste v2.
 	return (
 		<div className="pt-3 pb-8">
 			<div className="mb-3">
 				<Breadcrumb items={categoryBreadcrumbs} />
 			</div>
+			{categoryData?.subcategories &&
+				categoryData.subcategories.length > 0 && (
+					<SubcategoryChips
+						parentSlug={categoryData.slug}
+						subcategories={categoryData.subcategories}
+					/>
+				)}
 			<ProductGrid
 				categoryNumber={categoryData?.groupId || ""}
 				categoryName={categoryData?.name}

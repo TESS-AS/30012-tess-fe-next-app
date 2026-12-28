@@ -48,6 +48,28 @@ export type CategoryFilterItem = {
 const getCategoryId = (cf: CategoryFilterItem): string =>
 	cf.categoryNumber ?? cf.assortmentNumber ?? "";
 
+/** 4908: count of one value, or null when BE sent none. */
+const valueCount = (v: { productcount?: string | number }): number | null => {
+	if (v.productcount === undefined || v.productcount === null) return null;
+	const n =
+		typeof v.productcount === "string"
+			? parseInt(v.productcount, 10)
+			: Number(v.productcount);
+	return isNaN(n) ? null : n;
+};
+
+/** 4908: values with 0 hits are hidden; selected values always stay so they
+ *  can be unticked. */
+const valuesWithHits = (filter: FilterDefinition, selected: string[] = []) =>
+	(filter.values ?? []).filter((v) => {
+		if (selected.includes(v.value)) return true;
+		const n = valueCount(v);
+		return n === null || n > 0;
+	});
+
+/** How many values a group shows before «Vis alle N». */
+const COLLAPSED_VALUE_COUNT = 5;
+
 interface FilterProps
 	extends React.HTMLAttributes<HTMLDivElement>,
 		VariantProps<typeof filterVariants> {
@@ -153,6 +175,11 @@ export const Filter = React.forwardRef<
 
 		React.useEffect(() => {
 			setLocalSelectedFilters(externalSelectedFilters);
+			// 4908: «Fjern alle» above the list clears everything from outside;
+			// drop the slider lane too so it isn't re-sent on the next change.
+			if (Object.keys(externalSelectedFilters).length === 0) {
+				setLocalSelectedSliders({});
+			}
 		}, [externalSelectedFilters]);
 
 		// Keep local selectedCategory in sync with external filters/category:
@@ -180,6 +207,8 @@ export const Filter = React.forwardRef<
 			const firstThreeKeys: string[] = [];
 			for (const fc of filters) {
 				for (const f of fc.filters) {
+					// 4908: CHIP groups sit outside the accordion
+					if (f.display === "chip") continue;
 					if (!firstThreeKeys.includes(f.attributeIdentifier)) {
 						firstThreeKeys.push(f.attributeIdentifier);
 					}
@@ -436,64 +465,61 @@ export const Filter = React.forwardRef<
 		>({});
 
 		const filteredCategories = React.useMemo(() => {
-			// First, filter out filters with 0 children based on productCount / values length
-			const filtersWithoutEmpty = filters
+			const term = searchTerm.trim().toLowerCase();
+			return filters
 				.map((filterCategory) => {
-					const validFilters = filterCategory.filters.filter((filter) => {
-						// Sliders are range inputs, not value lists — they always
-						// ship with empty `values[]` and a populated `slider`
-						// config. Keep them unconditionally so BE's `sliders[]`
-						// (arbeidstrykk BAR, temperatur, etc.) render in the
-						// sidebar instead of being stripped as "empty".
-						if (filter.slider) return true;
-
-						const firstValue = filter.values?.[0];
-						const initialProductCount =
-							firstValue && "productcount" in firstValue
-								? (firstValue as { productcount: string | number }).productcount
-								: undefined;
-
-						if (
-							initialProductCount !== undefined &&
-							initialProductCount !== null
-						) {
-							const count =
-								typeof initialProductCount === "string"
-									? parseInt(initialProductCount, 10)
-									: Number(initialProductCount);
-							return !isNaN(count) && count > 0;
-						}
-
-						return (filter.values?.length ?? 0) > 0;
-					});
+					const validFilters = filterCategory.filters
+						.map((filter) => {
+							// Sliders are range inputs, not value lists — they always
+							// ship with empty `values[]` and a populated `slider`
+							// config. Keep them unconditionally (unless the search
+							// excludes them by name).
+							if (filter.slider) {
+								return !term || filter.key.toLowerCase().includes(term)
+									? filter
+									: null;
+							}
+							// 4908: hide values with 0 hits per value, not only when the
+							// first value is 0.
+							let values = valuesWithHits(
+								filter,
+								localSelectedFilters[filter.attributeIdentifier],
+							);
+							// 4908: «Søk i filtre» narrows groups AND values. A group whose
+							// name matches keeps all its values.
+							if (term && !filter.key.toLowerCase().includes(term)) {
+								values = values.filter((v) =>
+									v.value.toLowerCase().includes(term),
+								);
+							}
+							return values.length > 0 ? { ...filter, values } : null;
+						})
+						.filter((f): f is FilterDefinition => f !== null);
 
 					return { ...filterCategory, filters: validFilters };
 				})
 				.filter((category) => category.filters.length > 0);
+		}, [filters, searchTerm, localSelectedFilters]);
 
-			// Then apply search term filtering if needed
-			if (!searchTerm) return filtersWithoutEmpty;
-
-			return filtersWithoutEmpty
-				.map((filterCategory) => {
-					const filteredFilters = filterCategory.filters.filter((filter) => {
-						const children = filter.values || [];
-
-						const matchesKey = filter.key
-							.toLowerCase()
-							.includes(searchTerm.toLowerCase());
-
-						const matchesChild = children.some((child) =>
-							child.value.toLowerCase().includes(searchTerm.toLowerCase()),
-						);
-
-						return matchesKey || matchesChild;
-					});
-
-					return { ...filterCategory, filters: filteredFilters };
-				})
-				.filter((category) => category.filters.length > 0);
-		}, [filters, searchTerm]);
+		// 4908/4844: CHIP groups render as buttons at the top of the panel,
+		// outside the accordion.
+		const chipFilters = React.useMemo(
+			() =>
+				filteredCategories.flatMap((fc) =>
+					fc.filters.filter((f) => f.display === "chip"),
+				),
+			[filteredCategories],
+		);
+		const accordionCategories = React.useMemo(
+			() =>
+				filteredCategories
+					.map((fc) => ({
+						...fc,
+						filters: fc.filters.filter((f) => f.display !== "chip"),
+					}))
+					.filter((fc) => fc.filters.length > 0),
+			[filteredCategories],
+		);
 
 		return (
 			<div
@@ -513,6 +539,61 @@ export const Filter = React.forwardRef<
 						{t("Common.reset")}
 					</button>
 				</div>
+				{/* 4908: what the numbers mean */}
+				<p className="-mt-4 text-[12px] leading-[16px] text-[#8A8F8C]">
+					{t("Filter.countNote")}
+				</p>
+				{chipFilters.map((filter) => {
+					const selected =
+						localSelectedFilters[filter.attributeIdentifier] ?? [];
+					return (
+						<div
+							key={filter.attributeIdentifier}
+							className="space-y-2">
+							<h3 className="text-[15px] leading-[19.5px] font-semibold text-[#0F1912]">
+								{filter.key}
+							</h3>
+							<div
+								role="group"
+								aria-label={filter.key}
+								className="flex flex-wrap gap-1.5">
+								{filter.values.map((child) => {
+									const isSelected = selected.includes(child.value);
+									const n = valueCount(child);
+									return (
+										<button
+											key={child.value}
+											type="button"
+											aria-pressed={isSelected}
+											onClick={() =>
+												handleFilterChange(
+													filter.attributeIdentifier,
+													child.value,
+												)
+											}
+											className={cn(
+												"inline-flex items-baseline gap-1 rounded-md border px-2.5 py-1 text-[13px] leading-[18px] transition-colors",
+												isSelected
+													? "border-[#005222] bg-[#005222] text-white"
+													: "border-[#C1C4C2] bg-white text-[#0F1912] hover:border-[#009640]",
+											)}>
+											<span className="font-medium">{child.value}</span>
+											{n !== null && (
+												<span
+													className={cn(
+														"text-[11px]",
+														isSelected ? "text-white/80" : "text-[#8A8F8C]",
+													)}>
+													{n}
+												</span>
+											)}
+										</button>
+									);
+								})}
+							</div>
+						</div>
+					);
+				})}
 				{Array.isArray(categoryFilters) &&
 					categoryFilters.length > 0 &&
 					// Multi-select (Set-based) shows the full list always; legacy
@@ -641,7 +722,7 @@ export const Filter = React.forwardRef<
 				</div>
 
 				<div className="-mt-6 pr-2">
-					{filteredCategories.length === 0 ? (
+					{accordionCategories.length === 0 && chipFilters.length === 0 ? (
 						// Loading skeletons while filters are being fetched
 						<div className="space-y-4">
 							{[0, 1, 2].map((i) => (
@@ -655,7 +736,7 @@ export const Filter = React.forwardRef<
 							))}
 						</div>
 					) : (
-						filteredCategories.map((filterCategory) => (
+						accordionCategories.map((filterCategory) => (
 							<div
 								key={filterCategory.category}
 								className="space-y-4">
@@ -700,7 +781,7 @@ export const Filter = React.forwardRef<
 													<div className="space-y-3">
 														{(expandedFilters[filter.attributeIdentifier]
 															? filter.values
-															: filter.values.slice(0, 5)
+															: filter.values.slice(0, COLLAPSED_VALUE_COUNT)
 														).map((child) => (
 															<div
 																key={child.value}
@@ -740,7 +821,7 @@ export const Filter = React.forwardRef<
 																</label>
 															</div>
 														))}
-														{filter.values.length > 5 && (
+														{filter.values.length > COLLAPSED_VALUE_COUNT && (
 															<button
 																type="button"
 																onClick={() =>
@@ -752,8 +833,11 @@ export const Filter = React.forwardRef<
 																}
 																className="text-[14px] leading-[16.5px] font-normal text-[#5A615D] underline underline-offset-2">
 																{expandedFilters[filter.attributeIdentifier]
-																	? "Vis mindre"
-																	: "Vis mer"}
+																	? t("Filter.showLess")
+																	: t("Filter.showAll", {
+																			count: filter.values.length,
+																			name: filter.key.toLowerCase(),
+																		})}
 															</button>
 														)}
 													</div>
