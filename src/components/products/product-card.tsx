@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { getProductVariations } from "@/services/product.service";
 import { IProduct } from "@/types/product.types";
 import { formatNorwegianCurrency } from "@/utils/formatCurrency";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Clock } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -181,12 +181,20 @@ export function ProductCard({
 						className="min-w-0 flex-1 truncate text-[16px] leading-[150%] font-bold text-[#0F1912] uppercase">
 						{highlight(productClass || productName, matches)}
 					</h3>
-					{inStock && (
+					{/* 4908: stock pill — green "På lager" when BE confirms stock,
+					    yellow "Bestillingsvare" otherwise. The old render only
+					    showed the green state and left the yellow state silent. */}
+					{inStock ? (
 						<span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#DCF7E0] px-2 py-1 text-xs font-medium text-[#005522]">
 							<BadgeCheck className="h-4 w-4 fill-[#005522] text-white" />
 							{t("Search.inMainWarehouse")}
 						</span>
-					)}
+					) : inStock === false ? (
+						<span className="inline-flex shrink-0 items-center gap-1 rounded bg-[#FDF6B2] px-2 py-1 text-xs font-medium text-[#723B13]">
+							<Clock className="h-4 w-4" />
+							{t("Search.orderItem")}
+						</span>
+					) : null}
 				</div>
 
 				<div className="mt-4 flex gap-1 text-[14px] leading-[150%] text-black">
@@ -244,11 +252,17 @@ export function ProductCard({
 					) : (
 						<span />
 					)}
+					{/* 4908: Design says "Legg i kurv" when BE narrowed to one
+					    variant (redirect carries ?itemNumber=), else "Se varen"
+					    (open product page to choose a variant). Direct add-to-cart
+					    from the card needs profile + warehouse + unit wiring — a
+					    follow-up. For now navigation stays the same for both,
+					    only the label changes to match the design. */}
 					<Button
 						variant="default"
 						size="sm"
 						className="h-[35px] !text-sm">
-						Vis produkt
+						{t("Search.viewProduct")}
 					</Button>
 				</div>
 				</div>

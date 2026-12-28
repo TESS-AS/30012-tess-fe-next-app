@@ -500,7 +500,9 @@
       "forCategory": "<b>{name}</b> · <b>{count}</b> produkter",
       "forCategoryWithFamilies": "<b>{name}</b> · <b>{count}</b> produkter i <b>{families}</b> produktfamilier"
     },
-    "productCount": "{count} produkter"
+    "productCount": "{count} produkter",
+    "orderItem": "Bestillingsvare",
+    "viewProduct": "Se varen"
   },
   "Seo": {
     "defaultTitle": "TESS - Teknisk Faghandel | Netthandel",
@@ -1476,9 +1478,7 @@
     "age7to8": "Slanger 7-8 år gamle",
     "age8to10": "Slanger 8-10 år gamle",
     "age10plus": "Slanger eldre enn 10 år",
-    "spareHoses": "Nødslanger",
-    "upcomingInspection": "Kommende inspeksjoner",
-    "upcomingReplacement": "Kommende slangebytter"
+    "spareHoses": "Nødslanger"
   },
   "Dimensions": {
     "title": "Konteringsdimensjoner",
@@ -2242,5 +2242,19 @@
       "alreadyInList": "ligger i lista"
     },
     "newListButton": "+ Ny liste"
+  },
+  "Filter": {
+    "countNote": "Tallene er varer som passer.",
+    "showAll": "Vis alle {count} {name}",
+    "showLess": "Vis færre",
+    "removeAll": "Fjern alle",
+    "sortLabel": "Sorter",
+    "sort": {
+      "bestMatch": "Best treff",
+      "priceLowHigh": "Pris lav–høy",
+      "priceHighLow": "Pris høy–lav"
+    },
+    "mobileTrigger": "Filtre",
+    "mobileTitle": "Filtre"
   }
 }

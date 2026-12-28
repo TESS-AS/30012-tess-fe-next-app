@@ -2,6 +2,20 @@
 
 import { useEffect, useMemo, useRef, useCallback, useState } from "react";
 
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import {
+	Sheet,
+	SheetContent,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+} from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetProfileData } from "@/hooks/useGetProfileData";
 import { useProductFilter } from "@/hooks/useProductFilter";
@@ -14,7 +28,7 @@ import {
 	FilterValues,
 	SliderValues,
 } from "@/types/filter.types";
-import { LayoutGrid, AlignJustify } from "lucide-react";
+import { LayoutGrid, AlignJustify, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -43,6 +57,12 @@ export function ProductGrid({
 	const { data: profile } = useGetProfileData();
 	const [isFiltering, setIsFiltering] = useState(false);
 	const [viewLayout, setViewLayout] = useState<string>("grid");
+	// 4908: sort select. " " = BE default order («Best treff»). "lowest" /
+	// "highest" are the price values the old sort select sent; confirm that
+	// /proxy/searchList honours them. «Mest kjøpt» waits for BE (4859).
+	const [sortValue, setSortValue] = useState<string>(
+		() => searchParams.get("sort") ?? " ",
+	);
 	const observerTarget = useRef<HTMLDivElement>(null);
 	// `filtersState` and `categoryFiltersState` are populated by
 	// `useProductFilter` via `onFiltersUpdate` / `onCategoriesUpdate`. No
@@ -224,7 +244,9 @@ export function ProductGrid({
 				families={typeof totalFamilies === "number" ? totalFamilies : undefined}
 			/>
 			<div className="flex flex-col gap-8 pt-6 lg:flex-row">
-				<aside className="w-full pr-4 lg:w-1/4">
+				{/* 4908: desktop sidebar — hidden on mobile where the filters
+				    open in a bottom-up Sheet via the trigger below. */}
+				<aside className="hidden w-full pr-4 lg:block lg:w-1/4">
 				<Filter
 					filters={filtersState}
 					variant="default"
@@ -250,8 +272,51 @@ export function ProductGrid({
 			</aside>
 
 			<div className="flex-1">
+				{/* 4908: mobile-only filter trigger. The same Filter component
+				    renders inside a bottom-up Sheet so there's one source of
+				    truth for selected state + layout. */}
+				<Sheet>
+					<SheetTrigger asChild>
+						<button
+							type="button"
+							className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#C1C4C2] bg-white px-4 py-2 text-[14px] font-medium text-[#0F1912] hover:border-[#009640] lg:hidden">
+							<SlidersHorizontal className="h-4 w-4" />
+							{t("Filter.mobileTrigger")}
+						</button>
+					</SheetTrigger>
+					<SheetContent
+						side="bottom"
+						className="max-h-[85vh] overflow-y-auto">
+						<SheetHeader>
+							<SheetTitle>{t("Filter.mobileTitle")}</SheetTitle>
+						</SheetHeader>
+						<Filter
+							filters={filtersState}
+							variant="default"
+							size="default"
+							onFilterChange={(newFilters, newSliders) => {
+								onFilterChange(newFilters, newSliders);
+							}}
+							selectedFilters={selectedFilters}
+							categoryFilters={categoryFiltersState}
+							query={query}
+							categoryNumber={categoryNumber}
+							categoryName={categoryName}
+							handleCategoryChange={(newCategoryNumber, newCategoryName) =>
+								handleCategoryChange(
+									newCategoryNumber,
+									newCategoryName,
+									setFiltersState,
+								)
+							}
+							selectedCategoryIds={selectedCategoryIds}
+							onToggleCategory={toggleCategory}
+						/>
+					</SheetContent>
+				</Sheet>
+
 				<div className="mb-4 flex items-start gap-4">
-					<div className="flex w-[85%] items-start gap-3">
+					<div className="flex min-w-0 flex-1 items-start gap-3">
 						<span className="shrink-0 pt-[3px] text-[13px] font-medium whitespace-nowrap text-[#0F1912]">
 							{t("Search.productCount", { count: approxFamilies })}
 						</span>
@@ -306,7 +371,38 @@ export function ProductGrid({
 						})}
 						</div>
 					</div>
-					<div className="flex w-[15%] shrink-0 items-center justify-end">
+					<div className="flex shrink-0 items-center justify-end gap-2">
+					{Object.keys(selectedFilters).length > 0 && (
+						// 4908: clears attribute filters and sliders; selected
+						// categories stay (they have their own chips).
+						<button
+							type="button"
+							onClick={() => onFilterChange([], [])}
+							className="text-[13px] font-medium whitespace-nowrap text-[#009640] hover:underline">
+							{t("Filter.removeAll")}
+						</button>
+					)}
+					<Select
+						value={sortValue}
+						onValueChange={(value) => {
+							setSortValue(value);
+							handleSortChange(value);
+						}}>
+						<SelectTrigger
+							aria-label={t("Filter.sortLabel")}
+							className="h-7 w-[140px] text-[13px]">
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value=" ">{t("Filter.sort.bestMatch")}</SelectItem>
+							<SelectItem value="lowest">
+								{t("Filter.sort.priceLowHigh")}
+							</SelectItem>
+							<SelectItem value="highest">
+								{t("Filter.sort.priceHighLow")}
+							</SelectItem>
+						</SelectContent>
+					</Select>
 					<div
 						role="group"
 						aria-label="View layout"
