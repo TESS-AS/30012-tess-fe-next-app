@@ -39,6 +39,7 @@ export interface RFQRequestDialogProps {
 	profile: ProfileUser | null;
 	selectedIds: string[];
 	onRemoveId?: (id: string) => void;
+	onSent?: (receipt: { id: string; count: number }) => void;
 	className?: string;
 }
 
@@ -48,6 +49,7 @@ export function RFQRequestDialog({
 	profile,
 	selectedIds,
 	onRemoveId,
+	onSent,
 	className,
 }: RFQRequestDialogProps) {
 	const isEquinor =
@@ -255,7 +257,12 @@ export function RFQRequestDialog({
 			await axiosClient.post("/sendgrid/sendEmail", formData, {
 				params: { replyToCustomer: true },
 			});
-			setCaseId(generatedCaseId);
+			if (onSent) {
+				onSent({ id: generatedCaseId, count: selectedIds.length });
+				handleOpenChange(false);
+			} else {
+				setCaseId(generatedCaseId);
+			}
 		} finally {
 			setSubmitting(false);
 		}
