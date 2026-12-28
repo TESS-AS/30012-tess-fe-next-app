@@ -10,9 +10,13 @@ interface UseSearchQueryProps {
 export function useSearchQuery({ query, enabled = true }: UseSearchQueryProps) {
 	const searchQuery = useQuery({
 		queryKey: ["search", query],
-		queryFn: async (): Promise<SearchResponse> => {
+		// Passing React Query's signal lets it abort the request for an old
+		// prefix as soon as the next keystroke changes the key, so a fast typing
+		// burst doesn't keep stale requests in flight ahead of the current one.
+		queryFn: async ({ signal }): Promise<SearchResponse> => {
 			const response = await axiosClient.get<SearchResponse>(
 				`/proxy/search?st=${encodeURIComponent(query)}`,
+				{ signal },
 			);
 			return response.data;
 		},
