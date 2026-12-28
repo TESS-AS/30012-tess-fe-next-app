@@ -332,6 +332,7 @@ export function ProductGrid({
 								label="Kategori"
 								value={chip.name}
 								onRemove={() => removeCategory(chip.id)}
+								showLabelInline={false}
 							/>
 						))}
 						{Object.entries(selectedFilters).map(([key, values]) => {
