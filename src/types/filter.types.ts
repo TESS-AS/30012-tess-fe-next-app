@@ -42,6 +42,9 @@ export interface FilterDefinition {
 	attributeIdentifier: string;
 	values: FilterChildValue[];
 	slider?: SliderConfig;
+	/** 4908/4844: "chip" = CHIP attribute from PIM, shown as buttons at the
+	 *  top of the panel. Sent back to BE as a normal filter. */
+	display?: "chip";
 }
 
 // Generic filter key/value pair used when talking to the API

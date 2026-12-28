@@ -204,8 +204,26 @@ export function useProductFilter({
 					: Array.isArray(result?.sliders)
 						? result.sliders
 						: undefined;
+				// 4908/4844: CHIP + MENU attributes come as their own top-level
+				// lists next to filters/sliders. CHIPs render as pill buttons,
+				// MENUs as regular FILT checkbox groups (same data shape).
+				const chipsArray =
+					!Array.isArray(result) && Array.isArray(result?.chips)
+						? result.chips
+						: undefined;
+				const menusArray =
+					!Array.isArray(result) && Array.isArray(result?.menus)
+						? result.menus
+						: undefined;
 				if (filtersArray) {
-					onFiltersUpdate(normalizeFilterResponse(filtersArray, slidersArray));
+					onFiltersUpdate(
+						normalizeFilterResponse(
+							filtersArray,
+							slidersArray,
+							chipsArray,
+							menusArray,
+						),
+					);
 				}
 			} catch (err) {
 				if (cancelled) return;
@@ -316,6 +334,8 @@ export function useProductFilter({
 							const normalized = normalizeFilterResponse(
 								result.filters,
 								Array.isArray(result?.sliders) ? result.sliders : undefined,
+								Array.isArray(result?.chips) ? result.chips : undefined,
+								Array.isArray(result?.menus) ? result.menus : undefined,
 							);
 							onFiltersUpdate(normalized);
 						}
@@ -371,6 +391,8 @@ export function useProductFilter({
 					const normalized = normalizeFilterResponse(
 						result?.filters ?? [],
 						Array.isArray(result?.sliders) ? result.sliders : undefined,
+						Array.isArray(result?.chips) ? result.chips : undefined,
+						Array.isArray(result?.menus) ? result.menus : undefined,
 					);
 					setFiltersFn(normalized);
 
@@ -412,6 +434,7 @@ export function useProductFilter({
 				const normalized = normalizeFilterResponse(
 					result?.filters ?? [],
 					Array.isArray(result?.sliders) ? result.sliders : undefined,
+					Array.isArray(result?.chips) ? result.chips : undefined,
 				);
 				setFiltersFn(normalized);
 
