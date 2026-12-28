@@ -129,6 +129,13 @@ const HosesAndEquipments = dynamic(
 		})),
 	{ ssr: false },
 );
+const AllHosesPage = dynamic(
+	() =>
+		import("./(components)/all-hoses/all-hoses-page").then((m) => ({
+			default: m.AllHosesPage,
+		})),
+	{ ssr: false },
+);
 const MineBestillinger = dynamic(
 	() =>
 		import("./(components)/mine-bestillinger").then((m) => ({
@@ -311,6 +318,7 @@ export default function ProfilePage() {
 		const hoseTabs = new Set([
 			"hose-oversikt",
 			"hose-orders",
+			"hose-all",
 			"hose-inspections",
 			"hose-replacement",
 			"hose-risk-class",
@@ -358,7 +366,10 @@ export default function ProfilePage() {
 
 		// Cart "Se detaljer" deep-link: /profile?tab=hose-orders&hoseId=2366713
 		const hoseIdParam = searchParams.get("hoseId");
-		if (tabParam === "hose-orders" && hoseIdParam?.trim()) {
+		if (
+			(tabParam === "hose-orders" || tabParam === "hose-all") &&
+			hoseIdParam?.trim()
+		) {
 			setSelectedHexagonId(hoseIdParam.trim());
 		}
 
@@ -535,6 +546,7 @@ export default function ProfilePage() {
 			// Hose tabs
 			"hose-oversikt": t("ProfilePage.tabs.overview"),
 			"hose-orders": t("ProfilePage.tabs.hosesEquipment"),
+			"hose-all": t("ProfilePage.tabs.allHoses"),
 			"hose-inspections": t("ProfilePage.tabs.inspections"),
 			"hose-replacement": t("ProfilePage.tabs.hoseReplacement"),
 			"hose-risk-class": t("ProfilePage.tabs.riskClass"),
@@ -596,7 +608,10 @@ export default function ProfilePage() {
 			});
 		}
 
-		if (selectedHexagonId && activeTab === "hose-orders") {
+		if (
+			selectedHexagonId &&
+			(activeTab === "hose-orders" || activeTab === "hose-all")
+		) {
 			items.push({
 				href: "#",
 				label: selectedHexagonId,
@@ -822,6 +837,11 @@ export default function ProfilePage() {
 													{
 														href: "hose-orders",
 														label: t("ProfilePage.sidebar.hosesEquipment"),
+														icon: "/icons/profile/navbar/list.svg",
+													},
+													{
+														href: "hose-all",
+														label: t("ProfilePage.sidebar.allHoses"),
 														icon: "/icons/profile/navbar/list.svg",
 													},
 													// {
@@ -1057,6 +1077,35 @@ export default function ProfilePage() {
 						</TabsContent>
 
 						<TabsContent
+							value="hose-all"
+							className="mt-0">
+							{activeTab === "hose-all" &&
+								(selectedHexagonId ? (
+									<HoseDetailsPage
+										hexagonId={selectedHexagonId}
+										onBack={() => {
+											setSelectedHexagonId(null);
+											router.replace("/profile?tab=hose-all", {
+												scroll: false,
+											});
+										}}
+										hoseSystems={hoseSystems}
+									/>
+								) : (
+									<AllHosesPage
+										goToHose={(hoseId) => {
+											setSelectedHexagonId(hoseId);
+											router.replace(
+												`/profile?tab=hose-all&hoseId=${encodeURIComponent(hoseId)}`,
+												{ scroll: false },
+											);
+										}}
+										profile={profile}
+									/>
+								))}
+						</TabsContent>
+
+						<TabsContent
 							value="hose-inspections"
 							className="mt-0">
 							{activeTab === "hose-inspections" && <HoseInspections />}
@@ -1075,11 +1124,11 @@ export default function ProfilePage() {
 								<HoseOverview
 									hoseSystems={hoseSystems}
 									onOpenHoses={({ s1Code, s2Code, filter }) => {
-										const q = new URLSearchParams({ tab: "hose-orders" });
+										const q = new URLSearchParams({ tab: "hose-all" });
 										if (s1Code) q.set("s1", s1Code);
 										if (s2Code) q.set("s2", s2Code);
 										if (filter && filter !== "hoses") q.set("filter", filter);
-										setActiveTab("hose-orders");
+										setActiveTab("hose-all");
 										router.push(`/profile?${q.toString()}`, { scroll: false });
 									}}
 								/>
