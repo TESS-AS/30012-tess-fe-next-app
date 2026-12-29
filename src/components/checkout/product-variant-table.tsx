@@ -95,6 +95,12 @@ interface Attribute {
 	contentUnit?: string;
 }
 
+// Natural sort for item numbers: digit runs compare as numbers, so 16 < 100.
+const itemNumberCollator = new Intl.Collator("nb", {
+	numeric: true,
+	sensitivity: "base",
+});
+
 interface ProductVariantTableProps {
 	variants: ProductVariant[];
 	productNumber: string;
@@ -420,7 +426,12 @@ export default function ProductVariantTable({
 			}
 			return item.includes(tok) || uns.includes(tok);
 		});
-	});
+	})
+		// The API returns variants sorted as text (FS10291-10-100 before
+		// FS10291-10-16). Sort by item number with numeric collation instead.
+		.sort((a, b) =>
+			itemNumberCollator.compare(String(a.itemNumber), String(b.itemNumber)),
+		);
 
 	const resolveVariantWarehouse = (
 		variantItemNumber: string | number,
