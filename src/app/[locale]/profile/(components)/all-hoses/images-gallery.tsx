@@ -14,10 +14,14 @@ export function HoseImagesGallery({
 	hexagonId,
 	onClose,
 	onCount,
+	onImages,
+	initialIndex = 0,
 }: {
 	hexagonId: string;
 	onClose: () => void;
 	onCount?: (hexagonId: string, count: number) => void;
+	onImages?: (images: HoseMediaImage[]) => void;
+	initialIndex?: number;
 }) {
 	const t = useTranslations("AllHoses");
 	const closeRef = useRef<HTMLButtonElement>(null);
@@ -37,7 +41,9 @@ export function HoseImagesGallery({
 				if (cancelled) return;
 				const next = (data.categories ?? []).flatMap((c) => c.images ?? []);
 				setImages(next);
+				setIndex(Math.min(Math.max(0, initialIndex), Math.max(0, next.length - 1)));
 				onCount?.(hexagonId, next.length);
+				onImages?.(next);
 			})
 			.catch(() => {
 				if (!cancelled) setImages([]);
@@ -48,7 +54,7 @@ export function HoseImagesGallery({
 		return () => {
 			cancelled = true;
 		};
-	}, [hexagonId, onCount]);
+	}, [hexagonId, onCount, onImages, initialIndex]);
 
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
@@ -89,6 +95,7 @@ export function HoseImagesGallery({
 		setSelected(new Set());
 		setIndex((i) => Math.min(i, Math.max(0, next.length - 1)));
 		onCount?.(hexagonId, next.length);
+		onImages?.(next);
 		setReceipt(confirm.ids.length);
 		setConfirm(null);
 	};

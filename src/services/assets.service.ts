@@ -275,3 +275,81 @@ export const getHoseOverview = async (
 	if (Array.isArray(payload?.data)) return payload.data;
 	throw new Error("Unexpected hoseOverview response");
 };
+
+export interface HoseDocument {
+	documentId: string;
+	kind: "document" | "certificate";
+	name: string;
+	type: string;
+	certificateNumber?: string;
+	issuer?: "Customer" | "TESS";
+	date: string;
+	addedBy?: string;
+	url: string;
+}
+
+export interface HoseGeneration {
+	globalId: string;
+	hexagonId: string;
+	fromDate: string;
+	current: boolean;
+}
+
+export const getHoseDocuments = async (
+	hexagonId: string,
+): Promise<HoseDocument[]> => {
+	try {
+		const response = await axiosClient.get<HoseDocument[] | { data?: HoseDocument[] }>(
+			`/asset/getHoseDocuments`,
+			{ params: { hexagonId } },
+		);
+		const payload = response.data;
+		const rows = Array.isArray(payload) ? payload : (payload?.data ?? []);
+		return rows.map((row) => ({
+			...row,
+			kind: row.kind ?? (row.certificateNumber ? "certificate" : "document"),
+		}));
+	} catch {
+		return [];
+	}
+};
+
+export const uploadHoseDocument = async (
+	hexagonId: string,
+	kind: HoseDocument["kind"],
+	files: File[],
+	meta: { type: string; certificateNumber?: string },
+): Promise<void> => {
+	const form = new FormData();
+	form.append("hexagonId", hexagonId);
+	form.append("kind", kind);
+	form.append("type", meta.type);
+	if (meta.certificateNumber)
+		form.append("certificateNumber", meta.certificateNumber);
+	files.forEach((f) => form.append("files", f));
+	await axiosClient.post(`/asset/uploadHoseDocument`, form, {
+		headers: { "Content-Type": "multipart/form-data" },
+	});
+};
+
+export const updateHoseRecord = async (
+	hexagonId: string,
+	changes: Record<string, string | number | boolean | null>,
+): Promise<void> => {
+	await axiosClient.put(`/asset/updateHoseRecord`, { hexagonId, changes });
+};
+
+export const getHoseGenerations = async (
+	hexagonId: string,
+): Promise<HoseGeneration[]> => {
+	try {
+		const response = await axiosClient.get<
+			HoseGeneration[] | { data?: HoseGeneration[] }
+		>(`/asset/getHoseGenerations`, { params: { hexagonId } });
+		const payload = response.data;
+		if (Array.isArray(payload)) return payload;
+		return payload?.data ?? [];
+	} catch {
+		return [];
+	}
+};

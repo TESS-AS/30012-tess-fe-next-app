@@ -1061,6 +1061,26 @@ export default function ProfilePage() {
 											});
 										}}
 										hoseSystems={hoseSystems}
+										onFilterAllHoses={({ s1Code, s2Code }) => {
+											const q = new URLSearchParams({ tab: "hose-all" });
+											if (s1Code) q.set("s1", s1Code);
+											if (s2Code) q.set("s2", s2Code);
+											setSelectedHexagonId(null);
+											setActiveTab("hose-all");
+											router.push(`/profile?${q.toString()}`, { scroll: false });
+										}}
+										onScrapped={() => {
+											setSelectedHexagonId(null);
+											setActiveTab("hose-all");
+											router.replace("/profile?tab=hose-all", { scroll: false });
+										}}
+										onInspection={() => {
+											setSelectedHexagonId(null);
+											setActiveTab("hose-inspections");
+											router.push("/profile?tab=hose-inspections", {
+												scroll: false,
+											});
+										}}
 									/>
 								) : (
 									<HosesAndEquipments
@@ -1090,6 +1110,26 @@ export default function ProfilePage() {
 											});
 										}}
 										hoseSystems={hoseSystems}
+										onFilterAllHoses={({ s1Code, s2Code }) => {
+											const q = new URLSearchParams({ tab: "hose-all" });
+											if (s1Code) q.set("s1", s1Code);
+											if (s2Code) q.set("s2", s2Code);
+											setSelectedHexagonId(null);
+											setActiveTab("hose-all");
+											router.push(`/profile?${q.toString()}`, { scroll: false });
+										}}
+										onScrapped={() => {
+											setSelectedHexagonId(null);
+											setActiveTab("hose-all");
+											router.replace("/profile?tab=hose-all", { scroll: false });
+										}}
+										onInspection={() => {
+											setSelectedHexagonId(null);
+											setActiveTab("hose-inspections");
+											router.push("/profile?tab=hose-inspections", {
+												scroll: false,
+											});
+										}}
 									/>
 								) : (
 									<AllHosesPage

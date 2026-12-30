@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { EquinorSupportDialog } from "@/components/ui/dialogs/equinor-support-dialog";
+import { PrintCertificatesDialog } from "@/components/ui/dialogs/print-certificates-dialog";
+import { PrintTagsDialog } from "@/components/ui/dialogs/print-tags-dialog";
 import { RFQRequestDialog } from "@/components/ui/dialogs/rfq-request-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -13,38 +14,46 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER } from "@/constants/checkout";
 import { useGetHoseDetails } from "@/hooks/useGetHoseDetails";
 import { useGetHoseHistory } from "@/hooks/useGetHoseHistory";
+import { useGetHoseMediaDrawer } from "@/hooks/useGetHoseMediaDrawer";
 import type { LocationNode } from "@/hooks/useGetHoseSystems";
 import { usePunchoutProfile } from "@/hooks/usePunchoutProfile";
 import { useAppContext } from "@/lib/appContext";
 import { isDirectPurchaseBlocked } from "@/lib/hose-purchase";
-import { postCartKit } from "@/services/carts.service";
 import {
-	ChevronLeft,
-	ChevronRight,
-	Download,
-	Ellipsis,
-	ShoppingCart,
-	SquarePen,
-} from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+	type HoseDocument,
+	type HoseGeneration,
+	getHoseDocuments,
+	getHoseGenerations,
+	updateHoseRecord,
+} from "@/services/assets.service";
+import { postCartKit } from "@/services/carts.service";
+import type { HoseMediaImage } from "@/types/assets.types";
+import { useQuery } from "@tanstack/react-query";
+import { Check, ChevronRight, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
-import { AssetIdSelector } from "./asset-id-selector";
-import { HoseActionsDropdown } from "./hose-actions-dropdown";
-import { AdditionalEquipmentAccordion } from "./hose-details-accordions/additional-equipment";
-import { DocumentsAccordion } from "./hose-details-accordions/documents";
-import { HistoricAccordion } from "./hose-details-accordions/historic";
-import { HoseAccordion } from "./hose-details-accordions/hose";
-import { InspectionsAccordion } from "./hose-details-accordions/inspections";
-import { OtherDetailsAccordion } from "./hose-details-accordions/other-details";
-import { S2EquipmentsAccordion } from "./hose-details-accordions/s2-equipments";
-import { StructureAccordion } from "./hose-details-accordions/structure";
-import ProductDetailsModal from "./product-details-modal";
+import { HoseImagesGallery } from "./all-hoses/images-gallery";
+import {
+	type HoseDetailAction,
+	HoseDetailsActions,
+} from "./hose-details/hose-details-actions";
+import { UploadDialog } from "./hose-details/hose-documents";
+import { HoseRecord, type RecordFilter } from "./hose-details/hose-record";
+import { formatDate, HoseTopCard } from "./hose-details/hose-top-card";
+import {
+	type FieldValue,
+	RECORD_SECTIONS,
+	type SectionKey,
+	missingBySection,
+	readValues,
+} from "./hose-details/record-config";
+import {
+	getStatusReasons,
+	type StatusReason,
+} from "./hose-details/status-reasons";
 
 interface Props {
 	hexagonId: string;
@@ -54,495 +63,451 @@ interface Props {
 		locations: LocationNode[];
 		selectedS1Code: string | undefined;
 	};
+	onFilterAllHoses?: (filter: { s1Code?: string; s2Code?: string }) => void;
+	onScrapped?: (posId: string) => void;
+	onInspection?: () => void;
 }
 
 export default function HoseDetailsPage({
 	hexagonId,
 	onBack,
-	hoseSystems,
+	onFilterAllHoses,
+	onScrapped,
+	onInspection,
 }: Props) {
-	const t = useTranslations("HoseDetailsPage");
+	const t = useTranslations("HoseRecord");
+	const tPage = useTranslations("HoseDetailsPage");
 	const { data: profile } = usePunchoutProfile();
 	const { setIsCartChanging, showCartNotification } = useAppContext();
-	const { hoseHistory, isLoading, error } = useGetHoseHistory(hexagonId);
-	const { hoseDetails, isLoading: isLoadingDetails } = useGetHoseDetails(
-		hexagonId,
-		profile?.defaultCustomerNumber,
+	const [viewHexagonId, setViewHexagonId] = useState(hexagonId);
+	const { hoseHistory } = useGetHoseHistory(viewHexagonId);
+	const {
+		hoseDetails: rawDetails,
+		isLoading,
+		refetch,
+	} = useGetHoseDetails(viewHexagonId, profile?.defaultCustomerNumber);
+	const hoseDetails = rawDetails ?? undefined;
+	const { data: media, refetch: refetchMedia } = useGetHoseMediaDrawer(
+		viewHexagonId,
+		true,
 	);
-	const { locations, loading, selectedS1Code } = hoseSystems;
 
-	const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
-	const [isProductModalOpen, setIsProductModalOpen] = useState(false);
-	const [selectedItemNumber, setSelectedItemNumber] = useState<
-		string | undefined
-	>(undefined);
-	const [isEditMode, setIsEditMode] = useState(false);
-	const [selectedAssetId, setSelectedAssetId] = useState(
-		hoseDetails?.hoseLine?.assetId?.toString() || "",
-	);
-	const [isAddingToCart, setIsAddingToCart] = useState(false);
+	const docsQuery = useQuery({
+		queryKey: ["hose-documents", viewHexagonId],
+		queryFn: () => getHoseDocuments(viewHexagonId),
+		retry: false,
+		enabled: !!viewHexagonId,
+	});
+	const gensQuery = useQuery({
+		queryKey: ["hose-generations", hexagonId],
+		queryFn: () => getHoseGenerations(hexagonId),
+		retry: false,
+		enabled: !!hexagonId,
+	});
+
+	const [isEditing, setIsEditing] = useState(false);
+	const [filter, setFilter] = useState<RecordFilter>("all");
+	const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
+	const [upload, setUpload] = useState<HoseDocument["kind"] | null>(null);
 	const [supportOpen, setSupportOpen] = useState(false);
 	const [rfqOpen, setRfqOpen] = useState(false);
+	const [printOpen, setPrintOpen] = useState(false);
+	const [printTagsOpen, setPrintTagsOpen] = useState(false);
+	const [scrapOpen, setScrapOpen] = useState(false);
+	const [isAddingToCart, setIsAddingToCart] = useState(false);
+	const [selectedGlobalId, setSelectedGlobalId] = useState("");
+	const [saveReceipt, setSaveReceipt] = useState<number | null>(null);
+	const [rfqReceipt, setRfqReceipt] = useState<{ id: string; count: number } | null>(
+		null,
+	);
+	const [savedPatch, setSavedPatch] = useState<Record<string, FieldValue>>({});
+	const [galleryImages, setGalleryImages] = useState<HoseMediaImage[] | null>(
+		null,
+	);
+	const sectionRefs = useRef<Partial<Record<SectionKey, HTMLElement | null>>>(
+		{},
+	);
+	const scrapCancelRef = useRef<HTMLButtonElement>(null);
 
-	const hosePurchaseBlocked = isDirectPurchaseBlocked(hoseDetails?.hoseLine);
-	const directPurchaseTooltipText =
-		"Slangen er ikke tilgjengelig for direktekjøp. Send forespørsel for pris og levering.";
+	const line = hoseDetails?.hoseLine;
+	const posId = line?.hexagonId ?? viewHexagonId;
+	const values = useMemo(
+		() => ({
+			...readValues(hoseDetails, profile?.defaultCompanyName),
+			...savedPatch,
+		}),
+		[hoseDetails, profile?.defaultCompanyName, savedPatch],
+	);
+	const missingCount = Object.values(missingBySection(values)).reduce(
+		(n, m) => n + (m?.length ?? 0),
+		0,
+	);
+	const reasons = getStatusReasons(hoseDetails, missingCount);
+	const images =
+		galleryImages ?? (media?.categories ?? []).flatMap((c) => c.images);
+	const imageCount = galleryImages?.length ?? media?.totalCount ?? images.length;
+	const purchaseBlocked = isDirectPurchaseBlocked(line);
 
-	// Update selectedAssetId when hoseDetails loads
-	const title = hoseDetails?.hoseLine?.itemDescription
-		? `${hexagonId} · ${hoseDetails.hoseLine.itemDescription}`
-		: `${hexagonId}`;
+	useEffect(() => {
+		setViewHexagonId(hexagonId);
+		setSelectedGlobalId("");
+		setSavedPatch({});
+		setGalleryImages(null);
+		setIsEditing(false);
+	}, [hexagonId]);
 
-	const keyInfo = {
-		location: hoseDetails?.hoseLine?.s2?.s2Name || "—",
-		assetId: hoseDetails?.hoseLine?.assetId?.toString() || "—",
-		images: 0, // TODO: Get from API when available
-		status: [
-			{
-				label: hoseDetails?.hoseLine?.currentStatus || "Unknown",
-				ok: hoseDetails?.hoseLine?.currentStatus === "Processed",
-			},
-			{
-				label: hoseDetails?.hoseLine?.state || "UNKNOWN",
-				ok: hoseDetails?.hoseLine?.state === "GOOD",
-			},
-		],
-	};
+	useEffect(() => {
+		setGalleryImages(null);
+	}, [viewHexagonId]);
 
-	const assetIdOptions = hoseDetails?.hoseLine?.assetId
-		? [
-				{
-					value: hoseDetails.hoseLine.assetId.toString(),
-					label: hoseDetails.hoseLine.assetId.toString().padStart(27, "0"),
-					status: hoseDetails.hoseLine.currentStatus || "Unknown",
-				},
-			]
-		: [];
+	const onGalleryCount = useCallback((_id: string, count: number) => {
+		void count;
+	}, []);
+	const onGalleryImages = useCallback((next: HoseMediaImage[]) => {
+		setGalleryImages(next);
+	}, []);
 
-	const documents = [
-		{ id: "doc1", name: "Dokument 1" },
-		{ id: "doc2", name: "Dokument 2" },
-	];
+	const currentId = line?.assetId ? String(line.assetId) : "";
+	const generations: HoseGeneration[] =
+		gensQuery.data && gensQuery.data.length
+			? gensQuery.data
+			: currentId
+				? [
+						{
+							globalId: currentId,
+							hexagonId: hexagonId,
+							fromDate: "",
+							current: true,
+						},
+					]
+				: [];
+	const activeGlobalId =
+		selectedGlobalId || generations.find((g) => g.current)?.globalId || currentId;
+	const viewingPrevious = generations.find(
+		(g) => g.globalId === activeGlobalId && !g.current,
+	);
 
 	const handleAddToCart = async () => {
-		if (hosePurchaseBlocked) return;
-		if (!hoseDetails?.hoseLine?.hexagonId || !profile) {
-			toast.error("Missing required information to add to cart");
-			return;
-		}
-
+		if (purchaseBlocked || !line?.hexagonId || !profile) return;
 		setIsAddingToCart(true);
 		try {
-			const items = [
+			await postCartKit([
 				{
-					hexagonId: parseInt(hoseDetails.hoseLine.hexagonId),
+					hexagonId: parseInt(line.hexagonId),
 					quantity: 1,
 					warehouseNumber: profile.defaultWarehouseNumber || "",
 					companyNumber: profile.defaultCompanyNumber || "",
 				},
-			];
-
-			await postCartKit(items);
-
+			]);
 			setIsCartChanging(true);
 			setTimeout(() => setIsCartChanging(false), 100);
-			if (profile.defaultCustomerNumber !== "184200") {
-				showCartNotification({
-					itemName: hoseDetails.hoseLine.hexagonId,
-					itemNumber: hoseDetails.hoseLine.hexagonId,
-					quantity: 1,
-				});
-			}
-		} catch (error) {
-			toast.error("Failed to add item to cart");
+			toast.success(t("addedToCart", { posId }));
+			showCartNotification({
+				itemName: posId,
+				itemNumber: posId,
+				quantity: 1,
+			});
+		} catch {
+			toast.error(t("addToCartFailed"));
 		} finally {
 			setIsAddingToCart(false);
 		}
 	};
 
-	const toggleRow = (id: string) => {
-		setExpandedRows((prev) => {
-			const newSet = new Set(prev);
-			if (newSet.has(id)) {
-				newSet.delete(id);
-			} else {
-				newSet.add(id);
-			}
-			return newSet;
+	const handleReason = (r: StatusReason) => {
+		if (r.target === "missing") {
+			setFilter("missing");
+			return;
+		}
+		sectionRefs.current.maintenance?.scrollIntoView({
+			behavior: "smooth",
+			block: "start",
 		});
 	};
 
-	if (isLoadingDetails) {
+	const handleSave = async (changes: Record<string, FieldValue>) => {
+		const n = Object.keys(changes).length;
+		try {
+			await updateHoseRecord(
+				posId,
+				changes as Record<string, string | number | boolean | null>,
+			);
+			setSavedPatch((prev) => ({ ...prev, ...changes }));
+			setSaveReceipt(n);
+			setIsEditing(false);
+			refetch?.();
+		} catch {
+			toast.error(t("saveFailed"));
+			throw new Error("save failed");
+		}
+	};
+
+	const handleExport = () => {
+		const rows = RECORD_SECTIONS.flatMap((s) =>
+			s.fields.map((f) => [s.label.en, f.label.en, values[f.key] ?? ""]),
+		);
+		const csv = [["Section", "Field", "Value"], ...rows]
+			.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";"))
+			.join("\n");
+		const url = URL.createObjectURL(
+			new Blob(["\ufeff" + csv], { type: "text/csv" }),
+		);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = `hose-${posId}.csv`;
+		a.click();
+		URL.revokeObjectURL(url);
+	};
+
+	const handleAction = (a: HoseDetailAction) => {
+		if (a === "inspection") onInspection?.();
+		else if (a === "contactSupport") setSupportOpen(true);
+		else if (a === "submitRfq" || a.startsWith("report")) setRfqOpen(true);
+		else if (a === "printVisualTags" || a === "printTag") setPrintTagsOpen(true);
+		else if (a === "printTessCertificate" || a === "printCustomerCertificate")
+			setPrintOpen(true);
+		else if (a === "scrap") setScrapOpen(true);
+	};
+
+	const confirmScrap = () => {
+		sessionStorage.setItem("allHosesScrapReceipt", posId);
+		setScrapOpen(false);
+		if (onScrapped) onScrapped(posId);
+		else onBack();
+	};
+
+	if (isLoading) {
 		return (
-			<div className="mx-auto space-y-4">
-				<div className="flex items-center justify-between rounded-md">
-					<Button
-						variant="ghost"
-						onClick={onBack}
-						className="gap-2 px-0 text-[#0F1912] hover:bg-transparent hover:text-[#003D1A]">
-						<ChevronLeft className="h-5 w-5" />
-						Gå tilbake til listen
-					</Button>
-
-					<div className="flex items-center gap-3">
-						<Skeleton className="h-[40px] w-[190px] rounded-md" />
-						<Skeleton className="h-[40px] w-[140px] rounded-md" />
-						<Skeleton className="h-[40px] w-[125px] rounded-md" />
-					</div>
-				</div>
-
-				<div className="rounded-md bg-white px-6 py-4">
-					<div className="space-y-4">
-						<Skeleton className="h-7 w-[260px]" />
-						<Skeleton className="h-5 w-[420px]" />
-						<div className="space-y-3">
-							{[1, 2, 3, 4, 5, 6].map((i) => (
-								<div
-									key={i}
-									className="flex items-center justify-between border-b border-[#E8EAE9] py-3">
-									<Skeleton className="h-4 w-[220px]" />
-									<Skeleton className="h-4 w-[90px]" />
-								</div>
-							))}
-						</div>
-					</div>
-				</div>
+			<div className="space-y-4">
+				<Skeleton className="h-5 w-[420px]" />
+				<Skeleton className="h-[180px] w-full rounded-md" />
+				<Skeleton className="h-[420px] w-full rounded-md" />
 			</div>
 		);
 	}
 
-	return (
-		<div className="mx-auto space-y-4">
-			<div className="flex items-center justify-between rounded-md">
-				<Button
-					variant="ghost"
-					onClick={onBack}
-					className="gap-2 px-0 text-[#0F1912] hover:bg-transparent hover:text-[#003D1A]">
-					<ChevronLeft className="h-5 w-5" />
-					Gå tilbake til listen
-				</Button>
-
-				<div className="flex items-center gap-3">
-					<Button
-						disabled={
-							profile?.defaultCustomerNumber ===
-							SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER
-						}
-						onClick={() => setIsEditMode(!isEditMode)}
-						className="border-[#C1C4C2] bg-white text-[#0F1912]"
-						variant="outline">
-						<SquarePen />
-						{isEditMode ? "Avbryt" : "Rediger slangedetaljer"}
-					</Button>
-					{hosePurchaseBlocked ? (
-						<TooltipProvider>
-							<Tooltip>
-								<TooltipTrigger asChild>
-									<span tabIndex={0}>
-										<Button
-											onClick={handleAddToCart}
-											disabled
-											className="border-[#C1C4C2] bg-white text-[#0F1912]"
-											variant="outline">
-											<ShoppingCart />
-											{isAddingToCart ? t("adding") : t("addToCart")}
-										</Button>
-									</span>
-								</TooltipTrigger>
-								<TooltipContent>
-									<p>{directPurchaseTooltipText}</p>
-								</TooltipContent>
-							</Tooltip>
-						</TooltipProvider>
-					) : (
+	const addToCartButton = (
+		<TooltipProvider>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<span tabIndex={purchaseBlocked ? 0 : -1}>
 						<Button
 							onClick={handleAddToCart}
-							disabled={isAddingToCart || !hoseDetails}
-							className="border-[#C1C4C2] bg-white text-[#0F1912]"
-							variant="outline">
+							disabled={purchaseBlocked || isAddingToCart || !hoseDetails}
+							className="bg-[#1C6D2C] text-white hover:bg-[#165A24]">
 							<ShoppingCart />
-							{isAddingToCart ? t("adding") : t("addToCart")}
+							{isAddingToCart ? tPage("adding") : tPage("addToCart")}
 						</Button>
-					)}
-					<HoseActionsDropdown
-						selectedCount={1}
-						isAddingToCart={isAddingToCart}
-						disableAddToCart={hosePurchaseBlocked}
-						onAddToCart={handleAddToCart}
-						onContactSupport={() => setSupportOpen(true)}
-						onSendRfq={() => setRfqOpen(true)}
-						onReportReplacement={() => console.log("Report replacement")}
-						onDiscardEquipment={() => console.log("Discard equipment")}
-						onPrintCertificate={() => console.log("Print certificate")}
-						onPrintTags={() => console.log("Print tags")}
-						onPrintTestCertificates={() => {}}
-						onExport={() => console.log("Export")}
-						triggerButton={
-							<Button
-								className="border-[#C1C4C2] bg-white text-[#0F1912]"
-								variant="outline">
-								<Ellipsis /> Handlinger
-							</Button>
-						}
-						align="end"
-					/>
-				</div>
-			</div>
-			{/* <div className="rounded-lg bg-white shadow">
-				<div className="border-b border-[#E8EAE9] px-6 py-3">
-					<Button
-						variant="ghost"
-						onClick={onBack}
-						className="gap-2 px-0 text-[#0F1912] hover:bg-transparent hover:text-[#003D1A]">
-						<ChevronLeft className="h-5 w-5" />
-						{t("backToList")}
-					</Button>
-				</div>
+					</span>
+				</TooltipTrigger>
+				{purchaseBlocked && (
+					<TooltipContent>{t("purchaseBlocked")}</TooltipContent>
+				)}
+			</Tooltip>
+		</TooltipProvider>
+	);
 
-				<div className="flex items-stretch justify-between gap-4 px-6 py-4">
-					<div className="flex flex-1 flex-col border-r border-[#E8EAE9] pr-4">
-						<h3 className="mb-2 font-bold text-[#0F1912]">
-							{t("hoseEquipment")}
-						</h3>
-						<p className="text-sm text-[#5A615D]">{title}</p>
-					</div>
-
-					<div className="flex flex-1 flex-col border-r border-[#E8EAE9] pr-4">
-						<h3 className="mb-2 font-bold text-[#0F1912]">
-							{t("keyInformation")}
-						</h3>
-						<div className="space-y-1">
-							<div className="flex items-center gap-2 text-sm text-[#5A615D]">
-								<svg
-									width="16"
-									height="16"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth="2">
-									<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-									<circle
-										cx="12"
-										cy="10"
-										r="3"
-									/>
-								</svg>
-								{keyInfo.location}
-							</div>
-							<AssetIdSelector
-								value={selectedAssetId}
-								options={assetIdOptions}
-								onValueChange={setSelectedAssetId}
-							/>
-						</div>
-					</div>
-
-					<div className="flex flex-1 flex-col border-r border-[#E8EAE9] pr-4">
-						<div className="mb-2 flex items-center justify-between">
-							<h3 className="mb-2 font-bold text-[#0F1912]">{t("images")}</h3>
-							<Link
-								href="#"
-								className="flex items-center text-sm text-emerald-700 hover:underline">
-								{t("viewAll")} <ChevronRight className="h-4 w-4" />
-							</Link>
-						</div>
-						<div className="flex items-center gap-2">
-							<div className="flex gap-2">
-								{[1, 2, 3].map((i) => (
-									<div
-										key={i}
-										className="h-14 w-14 overflow-hidden rounded-md bg-[#F3F4F3]"
-									/>
-								))}
-							</div>
-							<span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-md bg-[#F3F4F3] text-sm text-[#0F1912]">
-								+{keyInfo.images}
-							</span>
-						</div>
-					</div>
-
-					<div className="flex flex-1 flex-col">
-						<h3 className="mb-2 font-bold text-[#0F1912]">{t("status")}</h3>
-						<div className="space-y-2">
-							{keyInfo.status.map((s, idx) => (
-								<div
-									key={idx}
-									className="flex items-center justify-between gap-2">
-									<span className="text-sm text-[#0F1912]">{s.label}</span>
-									<div
-										className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full`}>
-										{s.ok ? (
-											<Image
-												src="/icons/check-filled.svg"
-												alt="checked"
-												width={20}
-												height={20}
-											/>
-										) : (
-											<Image
-												src="/icons/red-alert-filled.svg"
-												alt="alert"
-												width={20}
-												height={20}
-											/>
-										)}
-									</div>
-								</div>
-							))}
-						</div>
-					</div>
-				</div>
-				<div className="flex justify-end gap-4 rounded-b-lg bg-[#F8F9F8] px-6 py-3">
-					<Button
-						disabled={
-							profile?.defaultCustomerNumber ===
-							SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER
-						}
-						onClick={() => setIsEditMode(!isEditMode)}
-						className="border-[#C1C4C2] text-[#0F1912]"
-						variant="outline">
-						<SquarePen /> {isEditMode ? t("cancel") : t("edit")}
-					</Button>
-					{hosePurchaseBlocked ? (
-						<TooltipProvider>
-							<Tooltip>
-								<TooltipTrigger asChild>
-									<span tabIndex={0}>
-										<Button
-											onClick={handleAddToCart}
-											disabled
-											className="border-[#C1C4C2] text-[#0F1912]"
-											variant="outline">
-											<ShoppingCart />
-											{isAddingToCart ? t("adding") : t("addToCart")}
-										</Button>
-									</span>
-								</TooltipTrigger>
-								<TooltipContent>
-									<p>{directPurchaseTooltipText}</p>
-								</TooltipContent>
-							</Tooltip>
-						</TooltipProvider>
-					) : (
+	return (
+		<div className="space-y-4">
+			{rfqReceipt ? (
+				<div className="flex items-center gap-3 rounded-md border border-[#E8EAE9] bg-white px-4 py-3">
+					<span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#009640] text-white">
+						<Check className="h-4 w-4" />
+					</span>
+					<p className="text-sm font-semibold">
+						{t("rfqTitle")}
+					</p>
+					<p className="text-sm text-[#5A615D]">
+						{t("rfqBody", { count: rfqReceipt.count })}
+					</p>
+					<div className="ml-auto flex gap-2">
 						<Button
-							onClick={handleAddToCart}
-							disabled={isAddingToCart || !hoseDetails}
-							className="border-[#C1C4C2] text-[#0F1912]"
-							variant="outline">
-							<ShoppingCart /> {isAddingToCart ? t("adding") : t("addToCart")}
+							className="h-9 bg-[#009640] text-white"
+							onClick={() => {
+								window.location.href = "/profile?tab=hose-requests";
+							}}>
+							{t("rfqView")}
 						</Button>
-					)}
-					<Button
-						disabled
-						className="border-[#C1C4C2] text-[#0F1912]"
-						variant="outline">
-						<Download /> {t("export")}
-					</Button>
-					<HoseActionsDropdown
-						selectedCount={1}
-						isAddingToCart={isAddingToCart}
-						disableAddToCart={hosePurchaseBlocked}
-						onAddToCart={handleAddToCart}
-						onContactSupport={() => setSupportOpen(true)}
-						onSendRfq={() => setRfqOpen(true)}
-						onReportReplacement={() => console.log("Report replacement")}
-						onDiscardEquipment={() => console.log("Discard equipment")}
-						onPrintCertificate={() => console.log("Print certificate")}
-						onPrintTags={() => console.log("Print tags")}
-						onPrintTestCertificates={() => {}}
-						onExport={() => console.log("Export")}
-						triggerButton={
-							<Button
-								className="border-[#C1C4C2] text-[#0F1912]"
-								variant="outline">
-								<Ellipsis /> {t("more")}
-							</Button>
-						}
-						align="end"
-					/>
+						<Button
+							variant="outline"
+							onClick={() => setRfqReceipt(null)}>
+							{t("close")}
+						</Button>
+					</div>
 				</div>
-			</div> */}
+			) : null}
+			{saveReceipt != null ? (
+				<div className="rounded-md border border-[#009640] bg-[#DCF7E0] px-4 py-3 text-sm text-[#005522]">
+					<p className="font-semibold">{t("saved", { n: saveReceipt })}</p>
+					<p>{t("savedHint")}</p>
+				</div>
+			) : null}
 
-			<div className="rounded-md bg-white px-6 py-4">
-				<Accordion
-					type="multiple"
-					defaultValue={["s2-utstyr", "slange"]}
-					className="space-y-3">
-					<S2EquipmentsAccordion
-						isEditMode={isEditMode}
-						hoseDetails={hoseDetails}
-					/>
+			<nav
+				aria-label="breadcrumb"
+				className="flex flex-wrap items-center gap-1 text-sm text-[#5A615D]">
+				<span>{t("crumbs.home")}</span>
+				<ChevronRight className="h-4 w-4" />
+				<span>{t("crumbs.hm")}</span>
+				<ChevronRight className="h-4 w-4" />
+				<button
+					type="button"
+					onClick={onBack}
+					className="text-[#0B6B34] hover:underline">
+					{t("crumbs.allHoses")}
+				</button>
+				<ChevronRight className="h-4 w-4" />
+				<span className="text-[#0F1912]">{line?.itemDescription || posId}</span>
+			</nav>
 
-					<HoseAccordion
-						isEditMode={isEditMode}
-						setIsProductModalOpen={(isOpen, itemNumber) => {
-							setIsProductModalOpen(isOpen);
-							setSelectedItemNumber(itemNumber);
-						}}
-						hoseDetails={hoseDetails}
-						isLoading={isLoadingDetails}
-					/>
-
-					<AdditionalEquipmentAccordion
-						isEditMode={isEditMode}
-						hoseDetails={hoseDetails}
-					/>
-
-					{profile?.defaultCustomerNumber !==
-						SHOW_ONLY_HOSE_MANAGEMENT_CUSTOMER_NUMBER && (
-						<>
-							<OtherDetailsAccordion
-								isEditMode={isEditMode}
-								hoseDetails={hoseDetails}
-							/>
-							<InspectionsAccordion
-								isEditMode={isEditMode}
-								hoseDetails={hoseDetails}
-							/>
-
-							<DocumentsAccordion
-								documents={documents}
-								isEditMode={isEditMode}
-							/>
-
-							<StructureAccordion
-								isEditMode={isEditMode}
-								s1Codes={locations}
-							/>
-
-							<HistoricAccordion
-								historyData={hoseHistory}
-								expandedRows={expandedRows}
-								toggleRow={toggleRow}
-								isEditMode={isEditMode}
-							/>
-						</>
-					)}
-				</Accordion>
-			</div>
-
-			<ProductDetailsModal
-				isOpen={isProductModalOpen}
-				onClose={() => {
-					setIsProductModalOpen(false);
-					setSelectedItemNumber(undefined);
+			<HoseTopCard
+				details={hoseDetails}
+				reasons={reasons}
+				images={images}
+				imageCount={imageCount}
+				generations={generations}
+				selectedGlobalId={activeGlobalId}
+				onSelectGeneration={(id) => {
+					setSelectedGlobalId(id);
+					const gen = generations.find((g) => g.globalId === id);
+					if (gen?.hexagonId) setViewHexagonId(gen.hexagonId);
+					setIsEditing(false);
 				}}
-				hoseDetails={hoseDetails ?? null}
-				itemNumber={selectedItemNumber}
+				onOpenGallery={(index) => setGalleryIndex(index)}
+				onReasonClick={handleReason}
+				onFilterAllHoses={(f) => onFilterAllHoses?.(f)}
+				onEdit={() => setIsEditing(true)}
+				onExport={handleExport}
+				isEditing={isEditing}
+				editDisabled={!!viewingPrevious}
+				addToCartButton={addToCartButton}
+				actionsMenu={
+					<HoseDetailsActions
+						posId={posId}
+						onAction={handleAction}
+						disabled={{ copy: true }}
+					/>
+				}
 			/>
+
+			{viewingPrevious && (
+				<div className="rounded-md border border-[#F59E0B] bg-[#FFFBEB] px-4 py-3 text-sm">
+					<p className="font-semibold">{t("generation.bannerTitle")}</p>
+					<p>
+						{t("generation.bannerText", {
+							id: viewingPrevious.globalId,
+							date: formatDate(viewingPrevious.fromDate),
+						})}{" "}
+						<button
+							type="button"
+							className="text-[#0B6B34] underline"
+							onClick={() => {
+								setSelectedGlobalId("");
+								setViewHexagonId(hexagonId);
+							}}>
+							{t("generation.back")}
+						</button>
+					</p>
+				</div>
+			)}
+
+			<HoseRecord
+				details={hoseDetails}
+				values={values}
+				history={Array.isArray(hoseHistory) ? hoseHistory : []}
+				documents={docsQuery.data ?? []}
+				isEditing={isEditing}
+				filter={filter}
+				onFilterChange={setFilter}
+				onStartEdit={() => !viewingPrevious && setIsEditing(true)}
+				onCancelEdit={() => setIsEditing(false)}
+				onSave={handleSave}
+				onUpload={setUpload}
+				sectionRefs={sectionRefs}
+			/>
+
+			{upload && (
+				<UploadDialog
+					kind={upload}
+					hexagonId={posId}
+					open={!!upload}
+					onOpenChange={(o) => !o && setUpload(null)}
+					onUploaded={() => docsQuery.refetch()}
+				/>
+			)}
+
+			{galleryIndex != null ? (
+				<HoseImagesGallery
+					hexagonId={viewHexagonId}
+					initialIndex={galleryIndex}
+					onCount={onGalleryCount}
+					onImages={onGalleryImages}
+					onClose={() => {
+						setGalleryIndex(null);
+						void refetchMedia();
+					}}
+				/>
+			) : null}
+
+			{scrapOpen ? (
+				<div className="fixed inset-0 z-50 flex items-center justify-center">
+					<button
+						type="button"
+						aria-label={t("cancel")}
+						className="absolute inset-0 bg-black/40"
+						onClick={() => setScrapOpen(false)}
+					/>
+					<div
+						role="dialog"
+						aria-modal="true"
+						className="relative w-[440px] max-w-[calc(100%-2rem)] rounded-lg bg-white p-6 shadow-lg">
+						<h2 className="text-lg font-semibold">{t("scrapTitle")}</h2>
+						<p className="mt-2 text-sm text-[#5A615D]">
+							{t("scrapBody", { id: posId })}
+						</p>
+						<div className="mt-6 flex justify-end gap-2">
+							<button
+								ref={scrapCancelRef}
+								type="button"
+								onClick={() => setScrapOpen(false)}
+								className="inline-flex h-9 items-center rounded-md border border-[#5A615D] px-4 text-sm text-[#5A615D]">
+								{t("cancel")}
+							</button>
+							<Button
+								className="bg-[#C81E1E] text-white hover:bg-[#a81818]"
+								onClick={confirmScrap}>
+								{t("scrapConfirm")}
+							</Button>
+						</div>
+					</div>
+				</div>
+			) : null}
 
 			<EquinorSupportDialog
 				open={supportOpen}
 				onOpenChange={setSupportOpen}
 				profile={profile ?? null}
-				selectedIds={[hexagonId]}
+				selectedIds={[posId]}
+				initialMessage={t("contactAbout", { posId })}
 			/>
-
 			<RFQRequestDialog
 				open={rfqOpen}
 				onOpenChange={setRfqOpen}
 				profile={profile ?? null}
-				selectedIds={[hexagonId]}
+				selectedIds={[posId]}
+				onSent={(info) => setRfqReceipt(info)}
+			/>
+			<PrintTagsDialog
+				open={printTagsOpen}
+				onOpenChange={setPrintTagsOpen}
+				selectedIds={[posId]}
+				previewUrl="/images/presentation.png"
+			/>
+			<PrintCertificatesDialog
+				open={printOpen}
+				onOpenChange={setPrintOpen}
+				selectedIds={[posId]}
+				pdfUrl="https://www.orimi.com/pdf-test.pdf"
 			/>
 		</div>
 	);

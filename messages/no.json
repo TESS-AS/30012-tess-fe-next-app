@@ -205,10 +205,6 @@
         "temperature": "Tåler valgt temperatur"
       },
       "products": {
-        "57435": {
-          "name": "HYDRAULIKKSLANGE 57435, 2 LAG",
-          "description": "Hydraulikkslange for hydraulikksystemer. Innvendig sort nitril, innlegg 2 lag stålfletting, utvendig sort nitril/PVC. Kuplinger type G. Standard ISO 18752 B; overgår EN 857 2C."
-        },
         "533": {
           "name": "HYDRAULIKKSLANGE 533, 2 LAG",
           "description": "Hydraulikkslange for hydraulikksystemer. Innvendig sort nitril, innlegg 2 lag stålfletting, utvendig sort nitril/PVC. Kuplinger type G. Standard ISO 18752 B; overgår EN 857 2C."
@@ -224,6 +220,10 @@
         "57434": {
           "name": "HYDRAULIKKSLANGE 57434, 1 LAG",
           "description": "Hydraulikkslange for hydraulikksystemer. Innvendig sort nitril, innlegg 1 lag stålfletting, utvendig sort nitril/PVC. Kuplinger type G. Standard ISO 18752 A; overgår EN 857 1SC."
+        },
+        "57435": {
+          "name": "HYDRAULIKKSLANGE 57435, 2 LAG",
+          "description": "Hydraulikkslange for hydraulikksystemer. Innvendig sort nitril, innlegg 2 lag stålfletting, utvendig sort nitril/PVC. Kuplinger type G. Standard ISO 18752 B; overgår EN 857 2C."
         }
       }
     },
@@ -2219,6 +2219,10 @@
       "confirm": "Skrap ID-er",
       "toast": "{count} POS ID-er skrapet"
     },
+    "scrapReceipt": {
+      "title": "POS ID {id} skrapet",
+      "body": "Fjernet fra aktiv slangestyring."
+    },
     "receipt": {
       "title": "RFQ {id} sendt til TESS",
       "body": "{count} slanger. Du finner den i Mine RFQ-er.",
@@ -2426,5 +2430,151 @@
     },
     "mobileTrigger": "Filtre",
     "mobileTitle": "Filtre"
+  },
+  "HoseRecord": {
+    "topCard": {
+      "hose": "Slange/utstyr",
+      "keyInfo": "Nøkkelinformasjon",
+      "images": "Bilder",
+      "status": "Status",
+      "viewAll": "Se alle",
+      "noImages": "Ingen bilder",
+      "showAllOn": "Vis alle slanger på {name}",
+      "generationCurrent": "{id} (gjeldende)",
+      "generationFrom": "{id} (fra {date})",
+      "generationTooltip": "Slangegenerasjon (Global ID)",
+      "deliveredActive": "Levert, aktiv",
+      "edit": "Rediger",
+      "export": "Eksporter"
+    },
+    "reasons": {
+      "failedInspection": "Feilet inspeksjon",
+      "notFound": "Ikke funnet ved siste inspeksjon",
+      "inspectionOverdue": "Inspeksjon forfalt",
+      "replacementOverdue": "Utskifting forfalt",
+      "inspectionRemarks": "Inspeksjon med anmerkninger",
+      "missingInfo": "Mangler informasjon"
+    },
+    "actions": {
+      "button": "Handlinger",
+      "title": "Slange {posId}",
+      "groups": {
+        "hose": "Slange",
+        "request": "Forespørsel",
+        "report": "Rapporter",
+        "print": "Skriv ut"
+      },
+      "items": {
+        "inspection": "Inspeksjon",
+        "copy": "Kopier",
+        "printTag": "Skriv ut merkelapp",
+        "contactSupport": "Kontakt TESS support",
+        "submitRfq": "Send forespørsel (RFQ)",
+        "reportReplacement": "Rapporter slangebytte",
+        "reportReplacementWithTest": "Rapporter slangebytte med trykktest",
+        "reportPressureTest": "Rapporter trykktest",
+        "printTessCertificate": "Skriv ut TESS trykktestsertifikat",
+        "printCustomerCertificate": "Skriv ut kundens trykktestsertifikat",
+        "printVisualTags": "Skriv ut visuelle ID-merker (strekkode)",
+        "scrap": "Kasser ID-er"
+      }
+    },
+    "tabs": {
+      "record": "Slangekort",
+      "documents": "Dokumenter ({n})",
+      "history": "Historikk ({n})"
+    },
+    "filter": {
+      "placeholder": "Velg filter",
+      "all": "Alle felt",
+      "required": "* Påkrevde felt",
+      "missing": "Mangler ({n})"
+    },
+    "hideEmpty": "Skjul tomme felt",
+    "collapseAll": "Lukk alle",
+    "expandAll": "Åpne alle",
+    "nMissing": "{n} mangler",
+    "requiredTooltip": "Felt merket med * må fylles ut",
+    "missingTooltip": "Mangler informasjon",
+    "systemField": "Systemfelt – kan ikke endres",
+    "clickToEdit": "Klikk for å redigere",
+    "isRequired": "{field} er påkrevd",
+    "viewDetails": "Se detaljer",
+    "hoseType": {
+      "material": "Materiale",
+      "dimension": "Dimensjon",
+      "type": "Type",
+      "maxPressure": "Maks trykk"
+    },
+    "yes": "Ja",
+    "no": "Nei",
+    "months": "{n} måneder",
+    "minutes": "{n} minutter",
+    "failed": "Feilet",
+    "dueToday": "Forfaller i dag",
+    "monthsOverdue": "{n} måneder forfalt",
+    "cancel": "Avbryt",
+    "saveChanges": "Lagre endringer",
+    "changeToSave": "Endre et felt for å lagre",
+    "saved": "{n, plural, one {# endring lagret} other {# endringer lagret}}",
+    "savedHint": "Slangekortet er oppdatert.",
+    "saveFailed": "Kunne ikke lagre. Lagring av slangekort er ikke tilgjengelig ennå.",
+    "addedToCart": "Slange {posId} lagt i handlekurven",
+    "addToCartFailed": "Kunne ikke legge slangen i handlekurven",
+    "purchaseBlocked": "Slangen er ikke tilgjengelig for direktekjøp. Send forespørsel for pris og levering.",
+    "crumbs": {
+      "home": "Hjem",
+      "hm": "Hose Management",
+      "allHoses": "Alle slanger"
+    },
+    "generation": {
+      "bannerTitle": "Du ser på en tidligere slangegenerasjon",
+      "bannerText": "Global ID {id}, fra {date}. Feltene viser verdiene for denne generasjonen.",
+      "back": "Tilbake til gjeldende slange"
+    },
+    "rfqTitle": "RFQ sendt til TESS",
+    "rfqBody": "{count} slanger. Du finner den i Mine RFQ-er.",
+    "rfqView": "Vis i Mine RFQ-er",
+    "close": "Lukk",
+    "scrapTitle": "Kasser ID-er?",
+    "scrapBody": "Slange {id} blir merket for kassering. Dette fjerner den fra aktiv slangestyring.",
+    "scrapConfirm": "Kasser ID-er",
+    "contactAbout": "Spørsmål om slange {posId}",
+    "docs": {
+      "certNo": "Sert.nr.",
+      "type": "Type",
+      "description": "Beskrivelse",
+      "date": "Dato",
+      "latest": "Siste",
+      "printCertificate": "Skriv ut sertifikat",
+      "uploadCertificate": "Last opp sertifikat",
+      "document": "Dokument",
+      "addedBy": "Lagt til av",
+      "download": "Last ned",
+      "uploadDocument": "Last opp dokument",
+      "noCertificates": "Ingen sertifikater",
+      "noDocuments": "Ingen dokumenter",
+      "dropHint": "Dra filer hit eller",
+      "browse": "bla gjennom",
+      "fileHint": "PDF, JPG, PNG, DOCX, XLSX · maks 20 MB per fil",
+      "certType": "Sertifikattype",
+      "docType": "Dokumenttype",
+      "choose": "Velg",
+      "cancel": "Avbryt",
+      "uploaded": "Lastet opp",
+      "uploadFailed": "Opplasting feilet",
+      "tooLarge": "Filer over 20 MB ble ikke lagt til"
+    },
+    "history": {
+      "intro": "Arbeidsordre for denne slangen – inspeksjoner, slangebytter og trykktester. Nyeste først.",
+      "woNo": "AO-nr.",
+      "woDescription": "AO-beskrivelse",
+      "woType": "AO-type",
+      "woStatus": "AO-status",
+      "completed": "Fullført",
+      "completedStatus": "Fullført",
+      "inProgress": "Pågår",
+      "empty": "Ingen arbeidsordre"
+    }
   }
 }

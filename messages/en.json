@@ -203,10 +203,6 @@
         "temperature": "Withstands selected temperature"
       },
       "products": {
-        "57435": {
-          "name": "HYDRAULIKKSLANGE 57435, 2 LAG",
-          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
-        },
         "533": {
           "name": "HYDRAULIKKSLANGE 533, 2 LAG",
           "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
@@ -222,6 +218,10 @@
         "57434": {
           "name": "HYDRAULIKKSLANGE 57434, 1 LAG",
           "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 1 layer steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 A; exceeds EN 857 1SC."
+        },
+        "57435": {
+          "name": "HYDRAULIKKSLANGE 57435, 2 LAG",
+          "description": "Hydraulic hose for hydraulic systems. Inner black nitrile, reinforcement 2 layers steel braid, outer black nitrile/PVC. Couplings type G. Standard ISO 18752 B; exceeds EN 857 2C."
         }
       }
     },
@@ -2217,6 +2217,10 @@
       "confirm": "Scrap IDs",
       "toast": "{count} POS IDs scrapped"
     },
+    "scrapReceipt": {
+      "title": "POS ID {id} scrapped",
+      "body": "Removed from active hose management."
+    },
     "receipt": {
       "title": "RFQ {id} sent to TESS",
       "body": "{count} hoses. You’ll find it in My RFQs.",
@@ -2424,5 +2428,151 @@
     },
     "mobileTrigger": "Filters",
     "mobileTitle": "Filters"
+  },
+  "HoseRecord": {
+    "topCard": {
+      "hose": "Hose/equipment",
+      "keyInfo": "Key information",
+      "images": "Images",
+      "status": "Status",
+      "viewAll": "View all",
+      "noImages": "No images",
+      "showAllOn": "Show all hoses on {name}",
+      "generationCurrent": "{id} (current)",
+      "generationFrom": "{id} (from {date})",
+      "generationTooltip": "Hose generation (Global ID)",
+      "deliveredActive": "Delivered, active",
+      "edit": "Edit",
+      "export": "Export"
+    },
+    "reasons": {
+      "failedInspection": "Failed inspection",
+      "notFound": "Not found at last inspection",
+      "inspectionOverdue": "Inspection overdue",
+      "replacementOverdue": "Replacement overdue",
+      "inspectionRemarks": "Inspection with remarks",
+      "missingInfo": "Missing information"
+    },
+    "actions": {
+      "button": "Actions",
+      "title": "Hose {posId}",
+      "groups": {
+        "hose": "Hose",
+        "request": "Request",
+        "report": "Report",
+        "print": "Print"
+      },
+      "items": {
+        "inspection": "Inspection",
+        "copy": "Copy",
+        "printTag": "Print tag",
+        "contactSupport": "Contact TESS support",
+        "submitRfq": "Submit RFQ",
+        "reportReplacement": "Report hose replacements",
+        "reportReplacementWithTest": "Report hose replacements with pressure test",
+        "reportPressureTest": "Report pressure test",
+        "printTessCertificate": "Print TESS pressure test certificate",
+        "printCustomerCertificate": "Print customer pressure test certificate",
+        "printVisualTags": "Print visual ID tags (barcode)",
+        "scrap": "Scrap IDs"
+      }
+    },
+    "tabs": {
+      "record": "Record view",
+      "documents": "Documents ({n})",
+      "history": "History ({n})"
+    },
+    "filter": {
+      "placeholder": "Select filter",
+      "all": "All fields",
+      "required": "* Required fields",
+      "missing": "Missing ({n})"
+    },
+    "hideEmpty": "Hide empty fields",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all",
+    "nMissing": "{n} missing",
+    "requiredTooltip": "Fields marked with * must be filled in",
+    "missingTooltip": "Missing information",
+    "systemField": "System field – cannot be edited",
+    "clickToEdit": "Click to edit",
+    "isRequired": "{field} is required",
+    "viewDetails": "View details",
+    "hoseType": {
+      "material": "Material",
+      "dimension": "Dimension",
+      "type": "Type",
+      "maxPressure": "Max pressure"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "months": "{n} months",
+    "minutes": "{n} minutes",
+    "failed": "Failed",
+    "dueToday": "Due today",
+    "monthsOverdue": "{n} months overdue",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "changeToSave": "Change a field to save",
+    "saved": "{n, plural, one {# change saved} other {# changes saved}}",
+    "savedHint": "The hose record is updated.",
+    "saveFailed": "Could not save. Saving the hose record is not available yet.",
+    "addedToCart": "Hose {posId} added to cart",
+    "addToCartFailed": "Could not add the hose to the cart",
+    "purchaseBlocked": "This hose can't be bought directly. Send a request for price and delivery.",
+    "crumbs": {
+      "home": "Home",
+      "hm": "Hose Management",
+      "allHoses": "All hoses"
+    },
+    "generation": {
+      "bannerTitle": "You are viewing a previous hose generation",
+      "bannerText": "Global ID {id}, from {date}. The fields show the values for this generation.",
+      "back": "Back to current hose"
+    },
+    "rfqTitle": "RFQ sent to TESS",
+    "rfqBody": "{count} hoses. You’ll find it in My RFQs.",
+    "rfqView": "View in My RFQs",
+    "close": "Close",
+    "scrapTitle": "Scrap IDs?",
+    "scrapBody": "Hose {id} will be marked for scrapping. This removes it from active hose management.",
+    "scrapConfirm": "Scrap IDs",
+    "contactAbout": "Question about hose {posId}",
+    "docs": {
+      "certNo": "Cert. no.",
+      "type": "Type",
+      "description": "Description",
+      "date": "Date",
+      "latest": "Latest",
+      "printCertificate": "Print certificate",
+      "uploadCertificate": "Upload certificate",
+      "document": "Document",
+      "addedBy": "Added by",
+      "download": "Download",
+      "uploadDocument": "Upload document",
+      "noCertificates": "No certificates",
+      "noDocuments": "No documents",
+      "dropHint": "Drag files here or",
+      "browse": "browse",
+      "fileHint": "PDF, JPG, PNG, DOCX, XLSX · max 20 MB per file",
+      "certType": "Certificate type",
+      "docType": "Document type",
+      "choose": "Choose",
+      "cancel": "Cancel",
+      "uploaded": "Uploaded",
+      "uploadFailed": "Upload failed",
+      "tooLarge": "Files over 20 MB were not added"
+    },
+    "history": {
+      "intro": "Work orders for this hose – inspections, hose replacements and pressure tests. Newest first.",
+      "woNo": "WO no.",
+      "woDescription": "WO description",
+      "woType": "WO type",
+      "woStatus": "WO status",
+      "completed": "Completed",
+      "completedStatus": "Completed",
+      "inProgress": "In progress",
+      "empty": "No work orders"
+    }
   }
 }
