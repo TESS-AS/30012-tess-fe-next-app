@@ -47,6 +47,7 @@ import {
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
+	useGetAssortmentDetail,
 	useGetAssortmentStructure,
 	useGetCustomGroups,
 	useGetItemsForAssortment,
@@ -73,6 +74,8 @@ import {
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
+import { DownloadCatalogueButton } from "../DownloadCatalogueDialog";
+
 export interface OpprettOgTilpassDrawerProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
@@ -96,6 +99,7 @@ export function OpprettOgTilpassDrawer({
 	const structureQuery = useGetAssortmentStructure(
 		open ? assortmentNumber : null,
 	);
+	const detailQuery = useGetAssortmentDetail(open ? assortmentNumber : null);
 	const customGroupsQuery = useGetCustomGroups(open ? assortmentNumber : null);
 	const saveMutation = useSaveCustomGroups();
 
@@ -256,6 +260,14 @@ export function OpprettOgTilpassDrawer({
 						Tessix-katalogen inn i nye grupper på høyre side.
 					</SheetDescription>
 					<div className="flex items-center gap-2 text-[#5A615D]">
+						{assortmentNumber ? (
+							<DownloadCatalogueButton
+								assortmentNumber={assortmentNumber}
+								catalogueName={
+									detailQuery.data?.assortmentName || assortmentNumber
+								}
+							/>
+						) : null}
 						<button
 							type="button"
 							onClick={() => setIsFullscreen((v) => !v)}
