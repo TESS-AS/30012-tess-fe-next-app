@@ -71,6 +71,7 @@ import {
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
+import { DownloadCatalogueButton } from "./DownloadCatalogueDialog";
 import { OpprettOgTilpassDrawer } from "./sections/OpprettOgTilpassDrawer";
 
 interface AssortmentListItem {
@@ -548,7 +549,7 @@ function DetailHeaderCard({
 					</dd>
 				</div>
 			</dl>
-			<div className="mt-3">
+			<div className="mt-3 flex flex-wrap items-start gap-2">
 				<Button
 					variant="outlineGreen"
 					size="sm"
@@ -557,6 +558,10 @@ function DetailHeaderCard({
 					<Settings2 className="h-4 w-4" />
 					{tk("adjust")}
 				</Button>
+				<DownloadCatalogueButton
+					assortmentNumber={listRow.assortmentNumber}
+					catalogueName={name}
+				/>
 			</div>
 		</section>
 	);
