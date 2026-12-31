@@ -140,4 +140,37 @@ export interface PostAgentMessagePayload {
 	content: string;
 	conversationId?: number | null;
 	clientMessageId?: string | null;
+	/** IDs of attachments uploaded via POST /agent/attachments that should
+	 *  be submitted with this turn. BE's send-message controller doesn't
+	 *  read this yet (as of 2026-12-29), but the FE sends it now so the
+	 *  flow is end-to-end the moment BE wires it. Only `ready`-status
+	 *  attachments should be included. */
+	attachmentIds?: number[];
+}
+
+/** Status lifecycle of an attachment uploaded via POST /agent/attachments.
+ *  Only `ready` may be submitted with a message; `pending_scan` is the
+ *  initial state after upload while Microsoft Defender scans the file. */
+export type AgentAttachmentStatus =
+	| "uploading"
+	| "pending_scan"
+	| "ready"
+	| "rejected"
+	| "failed"
+	| "expired";
+
+/** Attachment metadata returned by POST /agent/attachments and
+ *  GET /agent/attachments/:attachmentId. Mirrors the Agent swagger shape
+ *  in 30011-TESS-APIproxy-ts `src/features/agent/agentSwagger.ts`. */
+export interface AgentAttachment {
+	attachmentId: string;
+	filename: string;
+	fileExtension: string;
+	contentType: string;
+	fileSizeBytes: number;
+	status: AgentAttachmentStatus;
+	createdAt: string;
+	uploadedAt?: string | null;
+	scannedAt?: string | null;
+	expiresAt: string;
 }
