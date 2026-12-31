@@ -137,7 +137,9 @@ export function AiAgent({ compact = false }: AiAgentProps = {}) {
 					/>
 				</div>
 				<MessageInput
-					onSend={(content) => void chat.sendMessage(content)}
+					onSend={(content, attachmentIds) =>
+						void chat.sendMessage(content, attachmentIds)
+					}
 					onStop={chat.stop}
 					isStreaming={chat.isStreaming}
 				/>

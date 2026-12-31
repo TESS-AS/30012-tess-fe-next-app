@@ -35,7 +35,7 @@ interface UseAgentChatResult {
 	datasets: Record<number, Record<string, unknown>[]>;
 	isStreaming: boolean;
 	error: string | null;
-	sendMessage: (content: string) => Promise<void>;
+	sendMessage: (content: string, attachmentIds?: number[]) => Promise<void>;
 	stop: () => void;
 	loadConversation: (id: number) => Promise<void>;
 	reset: () => void;
@@ -211,7 +211,7 @@ export function useAgentChat(
 	}, []);
 
 	const sendMessage = useCallback(
-		async (content: string) => {
+		async (content: string, attachmentIds?: number[]) => {
 			const trimmed = content.trim();
 			if (!trimmed || isStreaming) return;
 
@@ -232,6 +232,7 @@ export function useAgentChat(
 					content: trimmed,
 					conversationId,
 					clientMessageId: userBubbleId,
+					attachmentIds,
 					signal: controller.signal,
 					onEvent: applyEvent,
 				});
