@@ -32,6 +32,7 @@ export interface EquinorSupportDialogProps {
 	profile: ProfileUser | null;
 	selectedIds: string[];
 	onRemoveId?: (id: string) => void;
+	initialMessage?: string;
 	className?: string;
 }
 
@@ -43,17 +44,22 @@ export function EquinorSupportDialog({
 	profile,
 	selectedIds,
 	onRemoveId,
+	initialMessage,
 	className,
 }: EquinorSupportDialogProps) {
 	const [contactMethod, setContactMethod] =
 		React.useState<HoseContactMethod | "">("");
 	const [contactValue, setContactValue] = React.useState("");
-	const [message, setMessage] = React.useState("");
+	const [message, setMessage] = React.useState(initialMessage ?? "");
 	const [urgent, setUrgent] = React.useState(false);
 	const [submitting, setSubmitting] = React.useState(false);
 	const [caseId, setCaseId] = React.useState<string | null>(null);
 
 	// Prefill contact value when method changes
+	React.useEffect(() => {
+		if (open && initialMessage) setMessage(initialMessage);
+	}, [open, initialMessage]);
+
 	React.useEffect(() => {
 		if (!profile) return;
 		if (contactMethod === "phone") {
@@ -66,7 +72,7 @@ export function EquinorSupportDialog({
 	const resetForm = () => {
 		setContactMethod("");
 		setContactValue("");
-		setMessage("");
+		setMessage(initialMessage ?? "");
 		setUrgent(false);
 		setCaseId(null);
 		setSubmitting(false);

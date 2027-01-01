@@ -168,6 +168,7 @@ export function AllHosesPage({ goToHose, profile }: Props) {
 	});
 	const [selected, setSelected] = useState<Set<string>>(new Set());
 	const [scrapped, setScrapped] = useState<Set<string>>(new Set());
+	const [scrapReceipt, setScrapReceipt] = useState<string | null>(null);
 	const [filterOpen, setFilterOpen] = useState(false);
 	const [columnsOpen, setColumnsOpen] = useState(false);
 	const [systemOpen, setSystemOpen] = useState(false);
@@ -219,6 +220,14 @@ export function AllHosesPage({ goToHose, profile }: Props) {
 		setSavedExtras(next);
 		localStorage.setItem(storageKey, JSON.stringify(next));
 	};
+
+	useEffect(() => {
+		const id = sessionStorage.getItem("allHosesScrapReceipt");
+		if (!id) return;
+		sessionStorage.removeItem("allHosesScrapReceipt");
+		setScrapped((prev) => new Set(prev).add(id));
+		setScrapReceipt(id);
+	}, []);
 
 	useEffect(() => {
 		const s1 = searchParams.get("s1")?.trim() || "";
@@ -631,6 +640,23 @@ export function AllHosesPage({ goToHose, profile }: Props) {
 				<div
 					className="flex min-w-0 flex-col overflow-x-hidden rounded-lg border border-[#E8EAE9] bg-white"
 					style={{ minHeight: "calc(100vh - 220px)" }}>
+					{scrapReceipt ? (
+						<div className="flex items-center gap-3 border-b border-[#E8EAE9] px-4 py-3">
+							<span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#009640] text-white">
+								<Check className="h-4 w-4" />
+							</span>
+							<p className="text-sm font-semibold text-[#0F1912]">
+								{t("scrapReceipt.title", { id: scrapReceipt })}
+							</p>
+							<p className="text-sm text-[#5A615D]">{t("scrapReceipt.body")}</p>
+							<Button
+								variant="outline"
+								className="ml-auto h-9"
+								onClick={() => setScrapReceipt(null)}>
+								{t("close")}
+							</Button>
+						</div>
+					) : null}
 					{receipt ? (
 						<div className="flex items-center gap-3 border-b border-[#E8EAE9] px-4 py-3">
 							<span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#009640] text-white">
