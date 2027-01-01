@@ -23,6 +23,11 @@ export interface StreamAgentMessageOptions {
 	content: string;
 	conversationId?: number | null;
 	clientMessageId?: string | null;
+	/** IDs of `ready` attachments uploaded via POST /agent/attachments.
+	 *  Forwarded to BE verbatim; BE wiring on the send-message controller
+	 *  is the pending piece — the FE sends this now so the flow is
+	 *  end-to-end the moment BE picks it up. */
+	attachmentIds?: number[];
 	onEvent: (event: AgentSseEvent) => void;
 	signal?: AbortSignal;
 }
@@ -68,6 +73,7 @@ export async function streamAgentMessage({
 	content,
 	conversationId = null,
 	clientMessageId = null,
+	attachmentIds,
 	onEvent,
 	signal,
 }: StreamAgentMessageOptions): Promise<void> {
@@ -75,6 +81,9 @@ export async function streamAgentMessage({
 		content,
 		conversationId,
 		clientMessageId,
+		...(attachmentIds && attachmentIds.length > 0
+			? { attachmentIds }
+			: {}),
 	};
 
 	const response = await fetch(`${baseURL}/agent/conversation`, {

@@ -256,7 +256,9 @@ export async function patchAssortment(
  *  (400) when the KSU is not a top-level root. BE rejects (409) with
  *  `{ users: number }` when any user has this KSU as their
  *  `default_assortment_id` — caller must surface that count to the user. */
-export async function deleteAssortment(assortmentNumber: string): Promise<void> {
+export async function deleteAssortment(
+	assortmentNumber: string,
+): Promise<void> {
 	await axiosClient.delete(
 		`/assortment/${encodeURIComponent(assortmentNumber)}`,
 	);
@@ -334,4 +336,276 @@ export async function saveCustomGroups(
 		`/assortment/${encodeURIComponent(assortmentNumber)}/customGroups`,
 		{ groups },
 	);
+}
+
+/** 4838 — customer catalogue PDF. The file is built by a BE job. */
+export interface CatalogPdfCategory {
+	categoryNumber: string;
+	name: string;
+	itemCount: number;
+}
+
+export interface CatalogPdfOptions {
+	categories: CatalogPdfCategory[];
+	itemCount: number;
+	/** Max items that may be generated without first narrowing categories. */
+	itemLimit: number | null;
+	customerName?: string | null;
+}
+
+export interface CatalogPdfRequest {
+	categoryNumbers: string[];
+	includeAgreementPrices: boolean;
+	offerNumber?: string;
+	validUntil?: string;
+	contactPerson?: string;
+}
+
+export type CatalogPdfStatus = "queued" | "running" | "ready" | "failed";
+
+export interface CatalogPdfJob {
+	jobId: string;
+	status: CatalogPdfStatus;
+	downloadUrl?: string | null;
+	fileName?: string | null;
+	cached?: boolean;
+	error?: string | null;
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+	return value && typeof value === "object"
+		? (value as Record<string, unknown>)
+		: {};
+}
+
+function readNumber(value: unknown): number | null {
+	const n = typeof value === "number" ? value : Number(value);
+	return Number.isFinite(n) ? n : null;
+}
+
+function normalizeStatus(value: unknown): CatalogPdfStatus {
+	const s = String(value ?? "").toLowerCase();
+	if (["ready", "completed", "done", "success"].includes(s)) return "ready";
+	if (["failed", "error"].includes(s)) return "failed";
+	if (["running", "processing", "building"].includes(s)) return "running";
+	return "queued";
+}
+
+function normalizeJob(payload: unknown): CatalogPdfJob {
+	const row = asRecord(payload);
+	const nested = asRecord(row.data);
+	const src = row.jobId || row.id || row.status ? row : nested;
+	return {
+		jobId: String(src.jobId ?? src.id ?? ""),
+		status: normalizeStatus(src.status),
+		downloadUrl:
+			(src.downloadUrl as string | undefined) ??
+			(src.url as string | undefined) ??
+			null,
+		fileName: (src.fileName as string | undefined) ?? null,
+		cached: Boolean(src.cached),
+		error: (src.error as string | undefined) ?? null,
+	};
+}
+
+function normalizeCategories(payload: unknown): CatalogPdfCategory[] {
+	const row = asRecord(payload);
+	const list = Array.isArray(payload)
+		? payload
+		: Array.isArray(row.categories)
+			? row.categories
+			: Array.isArray(row.data)
+				? row.data
+				: [];
+	return list.map((item, index) => {
+		const c = asRecord(item);
+		return {
+			categoryNumber: String(
+				c.categoryNumber ?? c.assortmentNumber ?? c.id ?? index,
+			),
+			name: String(c.name ?? c.assortmentName ?? c.nameNo ?? ""),
+			itemCount: readNumber(c.itemCount ?? c.productCount ?? c.count) ?? 0,
+		};
+	});
+}
+
+/** Proposed: GET /assortment/:number/catalogPdf/options.
+ *  Categories are returned without waiting for item counts, so the dialog
+ *  can render the list while counts load. */
+export async function getCatalogPdfOptions(
+	assortmentNumber: string,
+): Promise<CatalogPdfOptions> {
+	try {
+		const { data } = await axiosClient.get(
+			`/assortment/${encodeURIComponent(assortmentNumber)}/catalogPdf/options`,
+			{ timeout: 4000 },
+		);
+		const row = asRecord(data);
+		const categories = normalizeCategories(data);
+		if (categories.length > 0) {
+			return {
+				categories,
+				itemCount:
+					readNumber(row.itemCount ?? row.productCount) ??
+					categories.reduce((n, c) => n + c.itemCount, 0),
+				itemLimit: readNumber(
+					row.itemLimit ?? row.maxItems ?? row.catalogPdfItemLimit,
+				),
+				customerName: (row.customerName as string | undefined) ?? null,
+			};
+		}
+	} catch {
+		/* fall back to the catalogue structure */
+	}
+	const structure = await getAssortmentStructure(assortmentNumber);
+	return {
+		categories: structure.map((node) => ({
+			categoryNumber: node.assortmentNumber,
+			name: node.nameNo || node.assortmentName,
+			itemCount: 0,
+		})),
+		itemCount: 0,
+		itemLimit: null,
+		customerName: null,
+	};
+}
+
+export async function fillCatalogPdfCounts(
+	assortmentNumber: string,
+	options: CatalogPdfOptions,
+): Promise<CatalogPdfOptions> {
+	if (
+		options.categories.length > 0 &&
+		options.categories.some((category) => category.itemCount > 0)
+	) {
+		return options;
+	}
+	const structure = await getAssortmentStructure(assortmentNumber);
+	const counts = await countItemsByRootCategory(assortmentNumber, structure);
+	const matched = options.categories.some((category) =>
+		counts.byRoot.has(category.categoryNumber),
+	);
+	const categories = matched
+		? options.categories.map((category) => ({
+				...category,
+				itemCount: counts.byRoot.get(category.categoryNumber) ?? 0,
+			}))
+		: structure.map((node) => ({
+				categoryNumber: node.assortmentNumber,
+				name: node.nameNo || node.assortmentName,
+				itemCount: counts.byRoot.get(node.assortmentNumber) ?? 0,
+			}));
+	return {
+		...options,
+		categories,
+		itemCount:
+			options.itemCount ||
+			counts.total ||
+			categories.reduce((n, c) => n + c.itemCount, 0),
+	};
+}
+
+async function countItemsByRootCategory(
+	assortmentNumber: string,
+	structure: { assortmentNumber: string; children?: unknown[] }[],
+): Promise<{ byRoot: Map<string, number>; total: number }> {
+	const rootOf = new Map<string, string>();
+	const walk = (
+		nodes: { assortmentNumber: string; children?: unknown[] }[],
+		root: string,
+	) => {
+		for (const node of nodes) {
+			rootOf.set(node.assortmentNumber, root);
+			if (Array.isArray(node.children))
+				walk(
+					node.children as { assortmentNumber: string; children?: unknown[] }[],
+					root,
+				);
+		}
+	};
+	for (const node of structure) walk([node], node.assortmentNumber);
+
+	const byRoot = new Map<string, number>();
+	let total = 0;
+	try {
+		let page = 1;
+		const pageSize = 100;
+		while (page < 50) {
+			const res = await getItemsForAssortment(assortmentNumber, page, pageSize);
+			total = res.total ?? total;
+			for (const item of res.items ?? []) {
+				const root = rootOf.get(item.categoryNumber) ?? item.categoryNumber;
+				byRoot.set(root, (byRoot.get(root) ?? 0) + 1);
+			}
+			if (!res.items?.length || page * pageSize >= (res.total ?? 0)) break;
+			page += 1;
+		}
+	} catch {
+		/* counts stay empty when the items endpoint is unavailable */
+	}
+	return { byRoot, total };
+}
+
+/** Proposed: POST /assortment/:number/catalogPdf/cache — same options as create.
+ *  Returns a ready job when a PDF for these options still matches the catalogue. */
+export async function findCachedCatalogPdf(
+	assortmentNumber: string,
+	body: CatalogPdfRequest,
+): Promise<CatalogPdfJob | null> {
+	try {
+		const { data } = await axiosClient.post(
+			`/assortment/${encodeURIComponent(assortmentNumber)}/catalogPdf/cache`,
+			body,
+		);
+		const job = normalizeJob(data);
+		if (job.status === "ready" && (job.downloadUrl || job.jobId)) return job;
+		return null;
+	} catch {
+		return null;
+	}
+}
+
+/** Proposed: POST /assortment/:number/catalogPdf */
+export async function startCatalogPdfJob(
+	assortmentNumber: string,
+	body: CatalogPdfRequest,
+): Promise<CatalogPdfJob> {
+	const { data } = await axiosClient.post(
+		`/assortment/${encodeURIComponent(assortmentNumber)}/catalogPdf`,
+		body,
+	);
+	return normalizeJob(data);
+}
+
+/** Proposed: GET /assortment/:number/catalogPdf/:jobId */
+export async function getCatalogPdfJob(
+	assortmentNumber: string,
+	jobId: string,
+): Promise<CatalogPdfJob> {
+	const { data } = await axiosClient.get(
+		`/assortment/${encodeURIComponent(assortmentNumber)}/catalogPdf/${encodeURIComponent(jobId)}`,
+	);
+	return normalizeJob(data);
+}
+
+export async function downloadCatalogPdf(
+	job: CatalogPdfJob,
+	fallbackName: string,
+): Promise<void> {
+	const filename = job.fileName || fallbackName;
+	if (job.downloadUrl && /^https?:\/\//i.test(job.downloadUrl)) {
+		const link = document.createElement("a");
+		link.href = job.downloadUrl;
+		link.download = filename;
+		link.rel = "noreferrer";
+		document.body.appendChild(link);
+		link.click();
+		document.body.removeChild(link);
+		return;
+	}
+	const path =
+		job.downloadUrl ||
+		`/assortment/catalogPdf/${encodeURIComponent(job.jobId)}/file`;
+	const { blob } = await fetchAssortmentExcel(path, filename);
+	triggerBlobDownload(blob, filename);
 }
